@@ -68,7 +68,7 @@ const Hero = () => {
               </div>
               <div 
                 aria-hidden
-                className="absolute -bottom-3 -right-3 w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[19rem] lg:h-[19rem] rounded-2xl -z-0 pointer-events-none"
+                className="absolute -bottom-3 -right-3 w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem] rounded-2xl -z-0 pointer-events-none"
                 style={{ background: 'var(--gradient-accent)', opacity: 0.15 }}
               />
               {/* Badge under photo */}
