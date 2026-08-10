@@ -5,7 +5,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import Reveal from "@/components/Reveal";
 
 // Below-the-fold sections are lazy loaded to keep the initial bundle small.
-const Services = lazy(() => import("@/components/Services"));
+
 const Automations = lazy(() => import("@/components/Automations"));
 const FeaturedCaseStudy = lazy(() => import("@/components/FeaturedCaseStudy"));
 const ToolsPlatforms = lazy(() => import("@/components/ToolsPlatforms"));
@@ -25,7 +25,7 @@ const Index = () => {
       <main className="relative z-10">
         <Hero />
         <Suspense fallback={null}>
-          <Reveal eager><Services /></Reveal>
+          
           <Reveal eager><FeaturedCaseStudy /></Reveal>
           <Reveal><Automations /></Reveal>
           <Reveal><About /></Reveal>
