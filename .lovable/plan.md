@@ -1,29 +1,18 @@
-# Rebrand to Gold / Black
+# Fix desktop spacing: too much empty space, content too small
 
-Shift the site from the electric indigo/cyan palette to a luxury gold-on-black identity, keeping the same layout, sections, and animations.
+On wide desktop (1280px+), content is capped at 1152px (`container-narrow` = `max-w-6xl`), leaving large side margins, and section vertical padding is generous. This makes the layout feel sparse and the content small.
 
-## New palette
+## Changes
 
-- Background: near-black charcoal (near #0A0A0B) instead of deep navy
-- Primary / CTA: rich gold (near #D4AF37)
-- Accent: warm champagne gold (near #F2D479) for highlights and glows
-- Text: warm off-white on black; muted text in warm grey
-- Light mode: warm ivory background, deep charcoal text, gold primary (kept readable)
+1. **Widen the content container (`src/index.css`)**
+   - `container-narrow`: `max-w-6xl` → `max-w-7xl` (1280px). Cards, grids, and case studies fill more of the viewport; paragraph text keeps its existing `max-w-2xl` cap so line length stays readable.
 
-## What changes
+2. **Tighten vertical rhythm (`src/index.css`)**
+   - `section-padding`: `py-14 sm:py-20 md:py-28` → `py-12 sm:py-16 md:py-20 lg:py-24`. Less vertical air between sections on desktop without crowding mobile.
 
-1. **Design tokens (`src/index.css`)** - replace background, card, primary, accent, cta, border, ring, and all gradient/shadow tokens in both `:root` and `.dark` with the gold/black values. Gradients become gold-to-champagne sweeps; glows become gold.
-2. **Animated background (`src/components/AnimatedBackground.tsx`)** - recolor the floating orbs from indigo/cyan/purple to gold/amber/bronze tones at lower opacity so they read as warm light, not colored haze.
-3. **Kinetic grid (`src/components/KineticGrid.tsx`)** - swap the hardcoded palettes: dark bg to near-black, grid lines/nodes to faint gold; light mode to ivory with warm grey lines; cursor/ripple accent to gold.
-4. **Branded loader (`src/components/BrandedLoader.tsx`)** - update its accent color to gold.
-5. **M logo (`public/logo.svg`)** - recolor the existing monogram gradient from cyan-to-indigo to a gold-to-champagne/bronze sweep so the logo matches the new identity. This is a direct edit to the SVG's gradient stops, not a regeneration.
-6. **Desktop spacing pass** - "too much space in web view" points to oversized vertical rhythm on large screens. Trim `section-padding` top/bottom and inter-section margins on `md`+ breakpoints so the desktop flow reads tighter without crowding mobile.
-7. **Sweep for stragglers** - check components for any remaining hardcoded blue/cyan classes and move them onto the semantic tokens.
+3. **Scale up the hero on large screens (`src/components/Hero.tsx`)**
+   - Profile photo: `lg:w-[19rem] lg:h-[19rem]` → `lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem]` so the portrait reads larger on desktop.
+   - Bump the H1: `lg:text-5xl` → `lg:text-6xl` (xl stays `6xl`) so the headline fills more of the column.
 
 ## Not changing
-
-Logo monogram shape, portrait, tool icons, screenshots, and section layout stay as they are.
-
-## Technical notes
-
-All values stay HSL in `index.css` and flow through the existing Tailwind semantic classes, so no component class renaming is needed beyond the hardcoded canvas colors.
+No rebrand, no color changes, no layout restructure. Mobile sizing untouched. Sections keep their existing internal grid layouts.
