@@ -23,7 +23,7 @@ const Hero = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold leading-[1.1] mb-4 sm:mb-6 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl font-extrabold leading-[1.1] mb-4 sm:mb-6 tracking-tight">
               I Automate Businesses with{" "}
               <span className="text-gradient glow-text">AI & Smart Workflows</span>
             </h1>
@@ -54,7 +54,7 @@ const Hero = () => {
           <div className="flex justify-center lg:justify-end lg:-mt-8 w-full">
             <div className="flex flex-col items-center max-w-full">
               <div className="relative mb-10 max-w-full">
-              <div className="w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[19rem] lg:h-[19rem] rounded-2xl overflow-hidden border border-border shadow-lg relative z-10">
+              <div className="w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem] rounded-2xl overflow-hidden border border-border shadow-lg relative z-10">
                 <img
                   src={marwinImage}
                   alt="Marwin G. Emia - AI Automation Specialist"
@@ -68,7 +68,7 @@ const Hero = () => {
               </div>
               <div 
                 aria-hidden
-                className="absolute -bottom-3 -right-3 w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[19rem] lg:h-[19rem] rounded-2xl -z-0 pointer-events-none"
+                className="absolute -bottom-3 -right-3 w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem] rounded-2xl -z-0 pointer-events-none"
                 style={{ background: 'var(--gradient-accent)', opacity: 0.15 }}
               />
               {/* Badge under photo */}
