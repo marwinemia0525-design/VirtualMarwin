@@ -4,7 +4,7 @@ import ghlLogo from "@/assets/ghl-logo.webp";
 
 const heroTools = [
   { name: "GoHighLevel", imgSrc: ghlLogo },
-  { name: "n8n", iconUrl: "/icons/n8n.svg" },
+  { name: "n8n", iconUrl: "/icons/n8n.svg", label: "n8n" },
   { name: "Make.com", iconUrl: "/icons/make.svg" },
   { name: "Zapier", iconUrl: "/icons/zapier.svg" },
 ];
@@ -91,7 +91,14 @@ const Hero = () => {
                     {tool.imgSrc ? (
                       <img src={tool.imgSrc} alt={tool.name} className="h-10 sm:h-14 w-auto object-contain" loading="lazy" />
                     ) : tool.iconUrl ? (
-                      <img src={tool.iconUrl} alt={tool.name} className="w-11 h-11 sm:w-14 sm:h-14" loading="lazy" />
+                      tool.label ? (
+                        <span className="flex items-center gap-1.5 sm:gap-2">
+                          <img src={tool.iconUrl} alt={tool.name} className="w-7 h-7 sm:w-9 sm:h-9" loading="lazy" />
+                          <span className="text-lg sm:text-2xl font-extrabold tracking-tight" style={{ color: "#EA4B71" }}>{tool.label}</span>
+                        </span>
+                      ) : (
+                        <img src={tool.iconUrl} alt={tool.name} className="w-11 h-11 sm:w-14 sm:h-14" loading="lazy" />
+                      )
                     ) : null}
                   </div>
                 ))}
