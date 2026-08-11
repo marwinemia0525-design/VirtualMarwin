@@ -19,7 +19,7 @@ const Hero = () => {
           <div>
             <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full glass-panel text-accent mb-4 sm:mb-6">
               <Sparkles size={12} className="text-accent" />
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">AI Automation & Systems Architect</span>
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">AI Workflow & Automation Specialist</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             </div>
 

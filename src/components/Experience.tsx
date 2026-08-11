@@ -4,16 +4,16 @@ import { Briefcase, ExternalLink } from "lucide-react";
 const experiences = [
   {
     title: "AI Workflow & Automation Specialist",
-    company: "Technical Virtual Assistants PH",
+    company: "Tara Ai Community (formerly Technical Virtual Assistants PH)",
     period: "2025 — Present",
-    description: "Building AI-powered automation workflows for businesses using no-code and low-code platforms. Backed by a supportive community of TechVA experts across diverse fields — accessible 24/7 through our exclusive Zoom tambayan — and personally mentored by Kuya RJ, the n8n Ambassador in the Philippines.",
+    description: "Building AI-powered automation workflows for businesses using no-code and low-code platforms, backed by a community of TechVA experts across diverse fields, accessible 24/7 through our exclusive Zoom tambayan, and personally mentored by RJ Villamer, the first n8n Ambassador in the Philippines.",
     highlights: ["Make.com", "n8n", "Zapier", "GoHighLevel", "OpenAI API", "Claude", "Gemini"],
   },
   {
     title: "Branch Manager & Operations Lead",
     company: "Desmark Corp & Premio Corp",
     period: "2017 — 2024",
-    description: "Managed full branch operations for 7+ years across multiple locations, exceeding sales targets by 20% and improving collection efficiency by 18% through process optimization.",
+    description: "Managed full branch operations for 7+ years across multiple locations, exceeding sales targets and improving collection efficiency by up to 10% through process optimization.",
     highlights: ["Operations Management", "Team Leadership", "Process Optimization"],
   },
 ];

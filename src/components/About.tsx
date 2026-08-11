@@ -100,13 +100,13 @@ const About = () => {
             {/* Bio */}
             <div className="space-y-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
               <p>
-                I'm Marwin Emia, an AI & Workflow Automation Specialist with hands-on expertise in building multi-step pipelines using n8n, Make.com, Zapier, GoHighLevel, and AI integrations (ChatGPT, Claude, Gemini, Grok).
+                What sets me apart is where my automation judgment comes from. I spent 7+ years running full branch operations: budgets, staff, collections, and reporting, before I ever touched a workflow tool. I know what a business actually needs automated, because I used to be the one drowning in the manual version of the work.
               </p>
               <p>
-                I design end-to-end automation systems - from lead capture flows and CRM automations to smart workflows that remove the manual grind from business operations. With 7+ years in branch operations and collection management, I now help clients turn repetitive tasks into intelligent, scalable systems that save time and drive real growth.
+                I'm Marwin Emia, an AI & Workflow Automation Specialist building multi-step pipelines with n8n, Make.com, Zapier, GoHighLevel, and AI integrations (ChatGPT, Claude, Gemini, Grok), from lead capture flows and CRM automations to full operational systems.
               </p>
               <p>
-                Leveraging cutting-edge AI tools, I create powerful automations that don't just save time - they actively help businesses attract leads, nurture prospects, and scale efficiently. My work is rooted in practical, results-driven solutions that are built to last.
+                That judgment is already running in production. At Desmark Digos, I built and maintain a live payment monitoring system: five interconnected n8n workflows that classify incoming payment screenshots with AI, cross-check them against a Google Sheets aging ledger, and alert collectors in real time. It's not a demo, it's the system my own branch runs on every day.
               </p>
             </div>
 
