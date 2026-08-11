@@ -12,7 +12,7 @@ export default defineMcp({
   instructions:
     "MCP server for Marwin Emia's AI Automation portfolio. Requires an authenticated access token. Use these tools to learn about Marwin's services, case studies, technology stack, and how to book a call.",
   auth: auth.oauth.issuer({
-    issuer: `${import.meta.env.VITE_SUPABASE_URL}/auth/v1`,
+    issuer: "https://eszukrxvcahyxsdybxyx.supabase.co/auth/v1",
     acceptedAudiences: ["authenticated"],
     resourceName: "Marwin Emia — Portfolio MCP",
   }),
