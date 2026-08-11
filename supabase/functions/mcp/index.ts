@@ -3,7 +3,7 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.22.0";
 
 // src/lib/mcp/tools/get-profile.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.0";
@@ -127,7 +127,12 @@ var mcp_default = defineMcp({
   name: "marwin-portfolio-mcp",
   title: "Marwin Emia \u2014 Portfolio MCP",
   version: "0.1.0",
-  instructions: "Public MCP server for Marwin Emia's AI Automation portfolio. Use these tools to learn about Marwin's services, case studies, technology stack, and how to book a call.",
+  instructions: "MCP server for Marwin Emia's AI Automation portfolio. Requires an authenticated access token. Use these tools to learn about Marwin's services, case studies, technology stack, and how to book a call.",
+  auth: auth.oauth.issuer({
+    issuer: "https://eszukrxvcahyxsdybxyx.supabase.co/auth/v1",
+    acceptedAudiences: ["authenticated"],
+    resourceName: "Marwin Emia \u2014 Portfolio MCP"
+  }),
   tools: [get_profile_default, list_services_default, list_case_studies_default, list_tools_stack_default, get_contact_default]
 });
 

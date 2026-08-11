@@ -1,4 +1,4 @@
-import { defineMcp } from "@lovable.dev/mcp-js";
+import { auth, defineMcp } from "@lovable.dev/mcp-js";
 import getProfile from "./tools/get-profile";
 import listServices from "./tools/list-services";
 import listCaseStudies from "./tools/list-case-studies";
@@ -10,6 +10,11 @@ export default defineMcp({
   title: "Marwin Emia — Portfolio MCP",
   version: "0.1.0",
   instructions:
-    "Public MCP server for Marwin Emia's AI Automation portfolio. Use these tools to learn about Marwin's services, case studies, technology stack, and how to book a call.",
+    "MCP server for Marwin Emia's AI Automation portfolio. Requires an authenticated access token. Use these tools to learn about Marwin's services, case studies, technology stack, and how to book a call.",
+  auth: auth.oauth.issuer({
+    issuer: "https://eszukrxvcahyxsdybxyx.supabase.co/auth/v1",
+    acceptedAudiences: ["authenticated"],
+    resourceName: "Marwin Emia — Portfolio MCP",
+  }),
   tools: [getProfile, listServices, listCaseStudies, listToolsStack, getContact],
 });
