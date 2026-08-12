@@ -433,7 +433,7 @@ const Automations = () => {
           <span className="text-accent font-semibold text-xs uppercase tracking-[0.2em] mb-3 sm:mb-4 block">
             Portfolio
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">My Work</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">Project Gallery</h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
             Real projects and systems I've built for businesses — click to explore details.
           </p>

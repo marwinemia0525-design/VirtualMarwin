@@ -66,10 +66,12 @@ const FeaturedCaseStudy = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: easing }}
+          className="text-center mb-10 sm:mb-16"
         >
-          <span className="text-accent font-semibold text-xs uppercase tracking-[0.2em] mb-4 block">
-            Featured Case Studies
+          <span className="text-accent font-semibold text-xs uppercase tracking-[0.2em] mb-3 sm:mb-4 block">
+            Case Studies
           </span>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">AI Automation Case Studies</h2>
         </motion.div>
         <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
           {caseStudies.map((cs, i) => (
