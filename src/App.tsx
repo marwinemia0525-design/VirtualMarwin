@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import CustomCursor from "@/components/CustomCursor";
 import KineticGrid from "@/components/KineticGrid";
 import PointerFX from "@/components/PointerFX";
+import SVGFollower from "@/components/SVGFollower";
 import RouteProgress from "@/components/RouteProgress";
 import FloatingCV from "@/components/FloatingCV";
 import FloatingROI from "@/components/FloatingROI";
@@ -35,6 +36,7 @@ const App = () => (
         <ScrollProgress />
         <CustomCursor />
         <PointerFX />
+        <SVGFollower />
         <FloatingCV />
         <FloatingROI />
         <Toaster />
