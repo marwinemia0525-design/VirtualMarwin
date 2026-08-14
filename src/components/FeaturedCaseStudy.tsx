@@ -17,14 +17,14 @@ const caseStudies = [
     to: "/case-studies/healthcare-front-desk",
     icon: Stethoscope,
     title: "An AI front desk that books patients in 30 seconds",
-    text: "A healthcare speed-to-lead system for a demo clinic: web form and conversational AI intake, LLM triage with human-review fallback, real calendar booking, verified against execution logs — 16 real bugs found and fixed along the way.",
+    text: "A healthcare speed-to-lead system for a demo clinic: web form and conversational AI intake, LLM triage with human-review fallback, real calendar booking, verified against execution logs, with 16 real bugs found and fixed along the way.",
     steps: ["Patient Submits Form", "GHL Dedupe Lookup", "Claude Triage", "Booked + Alert Sent"],
   },
   {
     to: "/case-studies/dwinvideo",
     icon: Clapperboard,
     title: "DwinVideo: an AI-operated video editing pipeline",
-    text: "Raw talking-head in, branded short out. Transcription-driven cuts, karaoke captions, motion graphics as code, -14 LUFS audio mastering, and a premium bespoke edit tier — run end-to-end by an AI agent watching a Drive folder.",
+    text: "Raw talking-head in, branded short out. Transcription-driven cuts, karaoke captions, motion graphics as code, -14 LUFS audio mastering, and a premium bespoke edit tier, run end-to-end by an AI agent watching a Drive folder.",
     steps: ["Raw Video Dropped (Drive)", "Transcribe + Auto-Cut", "Captions + Graphics", "Final.mp4 Delivered"],
   },
   {

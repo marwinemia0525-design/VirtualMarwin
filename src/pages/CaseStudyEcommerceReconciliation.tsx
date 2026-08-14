@@ -95,7 +95,7 @@ const CaseStudyEcommerceReconciliation = () => {
         {/* Hero */}
         <header className="mb-10 sm:mb-14">
           <span className="text-accent font-semibold text-xs uppercase tracking-[0.2em] mb-4 block">
-            Case Study · AI &amp; Workflow Automation
+            Case Study · Ops &amp; Financial Systems Automation
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
             A monthly close automation that tells a bookkeeper{" "}

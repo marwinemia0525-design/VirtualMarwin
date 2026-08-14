@@ -29,7 +29,7 @@ const Hero = () => {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Hi, I'm Marwin Emia — an AI & Workflow Automation Specialist who designs GoHighLevel, n8n, Make.com, and Zapier systems with AI integrations (ChatGPT, Claude, Gemini, Grok) that save time, streamline operations, and drive real business growth. I help agencies and growing businesses turn manual work into reliable, scalable systems.
+              Hi, I'm Marwin Emia, an AI & Workflow Automation Specialist. I design GoHighLevel, n8n, Make.com, and Zapier systems with AI integrations (ChatGPT, Claude, Gemini, Grok) that save time, streamline operations, and drive real business growth: systems that turn manual work into reliable, scalable processes.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
@@ -73,7 +73,7 @@ const Hero = () => {
               />
               {/* Badge under photo */}
               <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full bg-card/90 backdrop-blur-sm border border-border shadow-lg">
-                <p className="text-[10px] sm:text-xs font-semibold text-accent whitespace-nowrap">AI Automation Specialist</p>
+                <p className="text-[10px] sm:text-xs font-semibold text-accent whitespace-nowrap">AI Workflow & Automation Specialist</p>
               </div>
               </div>
 

@@ -124,7 +124,7 @@ const CaseStudyDwinVideo = () => {
           </div>
           <p className="text-xs text-muted-foreground mt-2">
             Cuts land in a reviewable <code className="font-mono text-accent">edl.json</code> before
-            rendering — an AI-assisted edit the operator can veto line-by-line, never a black box.
+            rendering, an AI-assisted edit the operator can veto line-by-line, never a black box.
           </p>
         </section>
 

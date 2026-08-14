@@ -12,7 +12,7 @@ const metrics = [
   { value: "<24", unit: "h", label: "from first line of config to a verified live phone call" },
   { value: "65", unit: "s", label: "caller qualified, escalated & warm-transferred to a human" },
   { value: "<60", unit: "s", label: "web lead → scored → booked → loan officer alerted" },
-  { value: "~$0.11", unit: "", label: "cost of the full qualified call — every call becomes a CRM record" },
+  { value: "~$0.11", unit: "", label: "cost of the full qualified call, every call becomes a CRM record" },
 ];
 
 const flows = [

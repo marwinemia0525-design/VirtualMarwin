@@ -435,7 +435,7 @@ const Automations = () => {
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-3 sm:mb-4">Project Gallery</h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-            Real projects and systems I've built for businesses — click to explore details.
+            Real projects and systems I've built for businesses. Click to explore details.
           </p>
         </motion.div>
 
