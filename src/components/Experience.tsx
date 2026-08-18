@@ -18,7 +18,7 @@ const experiences = [
   },
 ];
 
-const CV_LINK = "https://docs.google.com/document/d/1FXLhVDD_bRN5gKGxVIapWPIDLRU9pKjP/edit?usp=drive_link&ouid=115721388269152851468&rtpof=true&sd=true";
+const CV_LINK = "https://drive.google.com/file/d/1UG6HdTkI5tAKUbdXyQCL3bGHY8eZi3Qy/view?usp=sharing";
 
 const Experience = () => {
   return (
