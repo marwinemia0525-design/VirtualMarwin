@@ -129,7 +129,7 @@ const Navbar = () => {
                   ROI Calculator
                 </a>
                 <a
-                  href="https://drive.google.com/file/d/1UG6HdTkI5tAKUbdXyQCL3bGHY8eZi3Qy/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1NOHqD0ggnzztQSckx_rH-0Jvh3aC3yhU/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsMobileMenuOpen(false)}
