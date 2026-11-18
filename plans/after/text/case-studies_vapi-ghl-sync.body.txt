@@ -1,0 +1,70 @@
+Back to portfolio
+CASE STUDY · VOICE AI & CRM INTEGRATION
+The voice agent worked. Then it created a second contact for your best customer.
+A Vapi to GoHighLevel call sync built in n8n. Every completed call is normalized, matched against the CRM by phone before anything is written, and either appended to the caller's existing record or filed as a new contact. The part that matters is the order of operations: search first, write second.
+Vapi Webhook (end-of-call-report) → 1 call event in
+Is End-of-Call Report? → other event types acknowledged and dropped
+Extract & Normalize Call Data → nested payload flattened to one record
+Payload Has Usable Data? → no phone or call id → exception branch
+Normalize Phone (E.164) → +15551234567
+GHL: Search Contact by Phone → the dedup lookup, before any write
+Existing Contact Found? → true → update · false → create
+GHL: Add Call Note to Contact → transcript, summary, recording, outcome
+Respond: Synced → reports which branch it took
+The path a matched repeat caller actually took through a live run.
+4
+call scenarios handled end to end
+0
+duplicate contacts created
+200
+always, so the voice platform never retries
+0
+LLM calls, deterministic by design
+THE PROBLEM
+The call ends and the data dies in a dashboard
+A voice agent generates a rich event on every conversation: who called, how long, what was said, what they wanted, whether it was transferred, whether anything needs a follow up. It sits in the voice platform's dashboard and never reaches the CRM the business actually runs on, unless somebody copies it across by hand. The naive fix, pushing every call straight into the CRM, is worse than doing nothing: a regular customer who calls four times becomes four contact records, and a CRM full of duplicates cannot be segmented, cannot be reported on, and quietly ruins every automation downstream of it.
+WHAT I BUILT
+Search before you write
+The whole build turns on one decision made in the right order. Before any contact is created, the workflow normalizes the caller's number to E.164 and searches the CRM for it. A hit updates that contact and appends the call as a note. A miss creates a new contact tagged as a voice AI lead. Either path converges on the same note append, so call history accumulates in one place regardless of how the caller entered the system.
+The phone format is the whole ballgame
+CRM phone search is exact string matching. A number arriving as (555) 123-4567 will not match a stored +15551234567, and the failure mode is not an error, it is a silent duplicate. So normalization to E.164 is its own explicit step before every lookup, with a documented assumption about the default country code rather than a buried one. This is the single most common way these integrations break in production.
+Refusing to write is a feature
+Some calls arrive with no caller identity at all: a web widget where the browser never had a number, a blocked caller ID, a dropped call sending a partial payload. The workflow deliberately does not create a contact for these. A record with no phone and no email can never be matched to the same person later, so it is not a lead, it is permanent clutter that pollutes every future dedup attempt. The exception is logged with its type and the raw payload instead, ready to route to a Slack channel or an inbox.
+Always answer 200, even when rejecting the data
+Voice platforms retry a webhook that does not get a fast success response. If the workflow returned an error on a payload it had already inspected and correctly decided to reject, the platform would resend that same broken payload on a loop. A handled exception is a successful outcome from the sender's point of view, so it returns 200 with a body explaining what was logged and why.
+PROOF, NOT PROMISES
+Four scenarios, four responses, one workflow
+These are the literal JSON bodies the live webhook returned, one run per scenario. The first two are the ones worth reading together: the same workflow, given two different phone numbers, took two different branches and reported which one it took.
+Repeat caller
+Known number, +15551234567
+{ "status": "synced", "contactId": "ghl_contact_001", "contactAction": "CONTACT_UPDATED", "outcome": "ready-to-schedule" }
+First-time caller
+Unknown number, +15559876543, transferred mid-call
+{ "status": "synced", "contactId": "ghl_contact_new_6543", "contactAction": "CONTACT_CREATED", "outcome": "emergency-transfer" }
+Incomplete payload
+Web widget call, no phone captured
+{ "status": "logged_exception", "exceptionType": "MISSING_PHONE" }
+Wrong event type
+A status-update event on the same URL
+{ "status": "ignored", "reason": "not an end-of-call-report event" }
+The note appended to the created contact was inspected on that same run. It carried the outcome, the duration, the appointment status, the AI summary, the recording URL, the full transcript, and the detail that matters most on an emergency call: Transferred: true to emergency-repair-line. Tags resolved to voice AI lead and needs follow up, and all three custom fields carried the right values.
+UNDER THE HOOD
+The stack, and why each piece
+LAYER CHOICE WHY
+Trigger n8n Webhook, set as the Vapi Server URL Vapi fires many event types at one URL, so the first node after the trigger filters for end-of-call-report and drops the rest
+Normalization Code node, flattens call / artifact / analysis Vapi nests the useful fields three levels deep and structured output is optional per assistant, so derived fields fall back to endedReason when it is missing
+Phone matching Explicit E.164 normalization before every lookup CRM phone search is exact string. A missing country code silently creates a duplicate instead of throwing an error, which is the worst kind of bug
+Dedup Search, then branch to update or create The CRM's upsert endpoint is one call instead of two, but it hides the match decision. Branching makes it visible and gives a hook to report matched versus new
+Call history Notes for transcript and summary, custom fields for outcome Notes append and timestamp, so history accumulates. A custom field is single value and would be overwritten by the next call, destroying the record
+GoHighLevel API Mocked to the documented v2 response shapes No client account exists yet. Each mock node carries the exact production HTTP config in its notes, so going live is a node swap plus a credential
+WHAT'S REAL AND WHAT ISN'T
+The honest boundary on this one
+Every branch this workflow owns has executed on a live n8n instance: the event filter, the payload extraction, the data quality gate, the phone normalization, the search and the update-versus-create decision, the note construction, and the exception path. The responses above are what came back.
+What has not been proven is GoHighLevel's real API behaviour. No client account was available, so the four CRM calls are mocked to GoHighLevel's documented v2 response shapes, with the exact production request config recorded in each node. That is enough to prove the dedup logic branches correctly, and it is not the same as having written a contact to a real CRM. Before a client go live, three things get verified against their account: the real search response envelope, that the custom fields exist on the contact object, and their duplicate-contact setting, which changes how matching behaves. Said plainly rather than dressed up, because a reviewer will find it in ten seconds and the claim is strong enough without it.
+WHERE IT GOES NEXT
+A credential and a webhook URL
+Going live is four steps that leave the logic untouched. Add the CRM API token as a credential and swap each mock node for the HTTP request already documented inside it. Create the three custom fields on the contact object. Point the voice assistant's server URL at the webhook and verify its signature before any business logic runs, so a forged call report cannot write into the CRM. Then add an idempotency check on the call id, so a retried webhook cannot append the same note twice.
+Running a voice agent that isn't talking to your CRM?
+I build the integration layer between voice AI and the CRM you already run on, with dedup that holds up on the fourth call from the same customer.
+Let's talk
+Built on synthetic call payloads; no real caller's data was used.

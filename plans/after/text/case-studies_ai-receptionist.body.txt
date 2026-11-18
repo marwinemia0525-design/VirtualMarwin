@@ -1,0 +1,71 @@
+Back to portfolio
+CASE STUDY · AI VOICE AUTOMATION
+An AI receptionist for a mortgage brokerage. Live on a real phone call in 24 hours.
+An Arizona mortgage brokerage was losing deals at the phone: unanswered calls, cold leads dying in the CRM, hot borrowers stuck in voicemail. Instead of writing a proposal, I built the system, and verified it with a live call the same day.
+first verified call · inbound PSTN · 1m 05s · $0.11
+LIVE
+STELLA
+"Thanks for calling, this is Stella. How can I help you with your home loan today?"
+CALLER
+"My rate lock expires Friday and I can't get hold of anyone, I need to talk to someone today."
+STELLA
+"I can help with that. Let me get you straight to our loan processor, can I grab your callback number in case we get disconnected?"
+SYSTEM
+escalate_to_processor ✓ → Slack alert to processor → live warm transfer → call logged, scored HOT 85%, consult auto-booked
+<24h
+from first line of config to a verified live phone call
+65s
+caller qualified, escalated & warm-transferred to a human
+<60s
+web lead → scored → booked → loan officer alerted
+~$0.11
+cost of the full qualified call, every call becomes a CRM record
+THE PROBLEM
+Mortgage is a speed-to-lead business
+The first lender to respond usually wins the deal. This brokerage had three leak points: inbound calls hitting voicemail after hours, qualified leads not landing on a loan officer's calendar fast enough, and hundreds of cold leads sitting silently in the CRM. Every one of those is a commission walking to a competitor.
+THE SYSTEM
+Three interlocking flows, one CRM as the system of record
+Orchestrated in n8n behind a Vapi voice agent.
+Flow A — Stella, the AI receptionist
+inbound call → qualify (intent + urgency) → hot? warm-transfer a live human · else book against real calendar slots → every call → end-of-call report
+Her first job isn't booking, it's recognizing a hot caller (a rate lock expiring, an investor with a closing deadline) and handing them to a loan processor while they're still on the line. She knows the brokerage's actual product shelf, and she's hard-ruled never to quote rates.
+Flow B — Speed-to-lead scoring
+any lead (web form · portal · Stella's calls) → AI scores hot/warm/cold + confidence + reason → hot: auto-book + alert · warm: personalized AI email · cold: reactivation queue
+Every conversation Stella has becomes a scored pipeline record with a transcript summary. No call ever dies in a notepad, and the loan officer's alert includes the exact angle to open with.
+Flow C — Cold lead reactivation
+CRM segment by last-touch → daily run → AI writes one email per lead, off what they originally asked about → responders return flagged "reactivated"
+The buried money. Not a blast: each message is written from that lead's own history, and anyone who replies re-enters the pipeline with context attached.
+24 HOURS, HOUR BY HOUR
+From first commit to a live warm transfer
+H 0–2
+Research. Read the brokerage's site, mapped their real product shelf (including hard-money investor loans, their most time-sensitive callers), identified the three leak points.
+H 2–10
+Backend. Built three n8n workflows: the voice-tool backend (4 webhook endpoints), speed-to-lead scoring with AI hot/warm/cold routing, and the reactivation engine. Log-first design, validated in 3–5 node increments.
+H 10–14
+Verification round one. Simulated every tool payload end-to-end; found and fixed a timezone bug, a key-ordering bug, and a dead OAuth credential before any caller could meet them.
+H 14–20
+Voice layer. Deployed the Vapi assistant via API from a version-controlled JSON definition: system prompt, tool schemas matched to the backend extractors, structured end-of-call data, warm-transfer config. Provisioned a real phone number.
+H 20–24
+Live verification. Dialed the number, played a rate-lock borrower: qualified in seconds, transfer fired, Slack alert landed mid-call, and on hang-up the caller appeared in the CRM as a Hot 85% lead with a consult auto-booked. Diagnosed a carrier-network WebRTC issue along the way and shipped a documented workaround.
+STACK
+What it runs on
+Vapi (voice)
+ElevenLabs (voice clone)
+n8n (orchestration)
+Claude (lead scoring & drafting)
+GPT-4o (call brain)
+GoHighLevel-ready CRM layer
+Google Calendar
+Slack alerts
+Deepgram (transcription)
+ENGINEERING CHOICES
+Built to fail safely, not just fail fast
+Log-first: the record exists before any outreach is attempted — even failed calls become traceable CRM entries, never silence.
+Compliance by prompt: the agent never quotes rates or fees, defers numbers to licensed staff, and answers honestly if asked whether it's an AI.
+Escalation over booking: time-sensitive callers reach a human live; the calendar is the fallback, not the goal.
+Everything as config: the assistant deploys from versioned JSON in one command: reproducible, reviewable, portable to the client's own accounts.
+Score with receipts: every AI lead score ships with a confidence number and a written reason, both logged for review.
+Want a phone line that never loses a lead?
+I build AI receptionists, speed-to-lead pipelines, and CRM automations that are verified live before you ever commit. This one took a day.
+Let's talk
+Client details anonymized — this system was built as a working test project for an Arizona mortgage brokerage. Metrics are from the actual verified calls, taken from platform logs.

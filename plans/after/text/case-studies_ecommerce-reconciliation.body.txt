@@ -1,0 +1,78 @@
+Back to portfolio
+CASE STUDY · OPS & FINANCIAL SYSTEMS AUTOMATION
+A monthly close automation that tells a bookkeeper exactly what's wrong, not just that something is.
+An ecommerce accounting reconciliation engine built in n8n: pulls Shopify orders, Stripe payouts, and QuickBooks Online ledger entries into one pass, matches every transaction against exact fee and deposit rules, and surfaces only the ones that need a human decision, with the reason attached, not a generic red flag.
+Shopify: Get Orders → 10 items in
+Stripe: Get Payouts → 9 items in
+QBO: Get Ledger Entries → 8 items in
+Merge Sources (append) → 27 items combined
+Reconcile Transactions → matched against fee, refund, and deposit rules
+Sheets: Reconciliation Detail → 10 rows out, one per order, status + flag reason
+Sheets: Summary KPIs → 1 roll up row: match rate, variance, unbooked deposits
+Item counts read off the nodes in a real run, not a diagram.
+10
+orders reconciled in one pass
+5
+distinct discrepancy types caught
+$72.77
+unbooked deposits surfaced
+0
+LLM calls, deterministic by design
+THE PROBLEM
+Three systems that should agree, and don't
+Ecommerce sellers running Shopify, Stripe, and QuickBooks Online are reconciling three ledgers that were never designed to talk to each other. Stripe pulls its fee out before the payout ever lands. A refund shows up in Shopify the moment a seller clicks the button, but the matching credit in QuickBooks might never get entered. The bookkeeper closing the books ends up with three browser tabs open, manually eyeballing which order matches which payout matches which ledger line. It's the same failure pattern every single month, and it doesn't scale past a handful of orders.
+WHAT I BUILT
+One pass, three sources, rules that don't guess
+The workflow pulls all three sources in parallel so any one of them can be swapped for a real API call without touching the other two. Shopify orders, Stripe payouts, and QuickBooks ledger entries all merge into one dataset, then run through a reconciliation pass that checks three specific things: does the Stripe fee match the expected 2.9% plus $0.30, does the Stripe net deposit match what QuickBooks actually recorded, and does every side of a transaction exist at all (an order with no payout, a payout with no ledger entry, a refund that still needs its QuickBooks credit confirmed).
+Detail first, summary second
+Every order gets one row in a Reconciliation Detail sheet: matched or flagged, and if flagged, exactly why. "FEE_MISMATCH ($5.42 variance vs expected 2.9% + $0.30)" tells a bookkeeper what to check first instead of just turning the row red. On top of that sits a Summary KPI roll up, orders processed, matched count, flagged count, match rate, total fee variance, total ledger variance, unbooked deposits, so an owner can see the health of the close in one row without opening the detail sheet at all.
+Built on mock data, on purpose
+Ten sample orders carry five different discrepancy types baked in deliberately, so the pipeline can be demoed and screenshotted without putting a real seller's financials on screen. Every mock node has a comment showing the exact production swap: Shopify Admin API, Stripe Balance Transactions API, QuickBooks Online or Xero Accounting API. Moving this from demo to a live seller's stack is a credential swap and a trigger change, not a rebuild.
+PROOF, NOT PROMISES
+The actual output of a real run
+Not a summary of what the system would do. This is what the reconciliation node wrote to the sheet, row for row, on the ten order dataset.
+RECONCILIATION DETAIL
+ORDER STATUS FLAG REASON
+O-1001 MATCHED none
+O-1002 MATCHED none
+O-1003 MATCHED none
+O-1004 FLAGGED REFUND_UNRECORDED (Shopify shows a refund, needs a QBO credit check)
+O-1005 FLAGGED MISSING_PAYOUT
+O-1006 FLAGGED FEE_MISMATCH ($5.42 variance vs expected 2.9% + $0.30)
+O-1007 MATCHED none
+O-1008 FLAGGED MISSING_LEDGER_ENTRY
+O-1009 FLAGGED LEDGER_MISMATCH ($27.00 variance vs Stripe net)
+O-1010 MATCHED none
+SUMMARY KPIS
+Orders processed 10
+Matched 5
+Flagged 5
+Match rate 50.0%
+Total fee variance $5.42
+Total ledger variance $27.00
+Unbooked deposits $72.77
+Reconciliation Detail sheet
+All 10 orders, one row each, status and flag reason spelled out in plain language, not an error code.
+Summary KPI sheet
+The roll up row a bookkeeper or owner actually opens first: match rate, total variance, unbooked deposits.
+n8n canvas
+The full five stage pipeline: three parallel source pulls, merge, reconcile, and a split output to both the detail log and the summary layer.
+UNDER THE HOOD
+The stack, and why each piece
+LAYER CHOICE WHY
+Orchestration n8n Modular source nodes built to be swapped independently; merge and reconcile logic kept separate from the data pull
+Matching logic Deterministic rules (Code node) Fee percentage, refund pairing, and deposit variance are exact math, not something worth spending an LLM call on
+Data sources Shopify Admin API, Stripe Balance Transactions API, QuickBooks Online / Xero Accounting API Production swap for the current mock nodes. Each source stays independently swappable, so a real credential replaces a mock node with no downstream changes
+Output Google Sheets (Detail + Summary KPIs) Two layers on purpose: the sheet a bookkeeper works from, and the sheet an owner glances at
+Alerting Slack or email when flagged_count > 0 (documented, not yet wired) A bookkeeper doesn't need a ping on a clean close, only when something needs a decision
+WHY THIS ONE'S DIFFERENT
+Built to prove judgment, not just plumbing
+This build doesn't reach for an LLM because it doesn't need one. Matching a Stripe fee against 2.9% plus $0.30 is exact arithmetic, and pretending otherwise just adds a point of failure and a cost per row for no reason.
+The judgment call here was scoping the automation to the 90% of the close that's mechanical, and leaving the last 10%, the actual decision on a flagged row, to the person who's accountable for the books. That's also why this page doesn't claim a live bug log or rehearsed timings like the other builds: this one hasn't been run against a real seller's data yet. Said plainly instead of dressed up.
+WHERE IT GOES NEXT
+From mock data to a real seller's stack
+The pipeline is source agnostic by design. Swapping in a live seller means three things: replace the three mock nodes with the documented API calls, replace the manual trigger with a schedule (daily, or timed to the actual monthly close) or a webhook, and wire the optional Slack or email alert so the owner only hears from the system when a row needs their judgment.
+Want your monthly close to stop being a manual cross check?
+I build reconciliation and ops automations that tell you exactly what's wrong and why, not just that something doesn't match.
+Let's talk
+Built on synthetic order data; no real seller's financials were used.

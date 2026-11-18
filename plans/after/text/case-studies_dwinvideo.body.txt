@@ -1,0 +1,83 @@
+Back to portfolio
+CASE STUDY · AI VIDEO AUTOMATION
+Raw talking-head in. Branded short out.
+DwinVideo is an end-to-end video production pipeline I built and operate: it transcribes a raw clip, cuts the filler and dead air, burns karaoke captions, composites branded motion graphics, masters the audio to platform loudness, and writes the YouTube chapters — from a single command, or automatically when a file lands in a watched Google Drive folder.
+$ python studio.py raw.mp4 --all
+1command
+raw clip to finished short
+-14LUFS
+audio master, verified -24.6 to -14.1
+18modules
+Python helpers behind one orchestrator
+11templates
+HTML/SVG motion graphics, all on-brand
+20min
+Drive watch cycle: drop a file, get it back edited
+THE PIPELINE
+Every stage a hand editor does, wired in sequence
+A short that takes an editor two to three hours by hand runs unattended in minutes. Each stage is its own module, so any step can run alone or be swapped out per project.
+raw.mp4
+Drive /to-edit/
+Transcribe
+faster-whisper, word timings
+Auto-cut
+filler, stutters, silence
+Captions
+karaoke, word-synced
+Graphics
+title card, lower third, end card
+Master
+-14 LUFS + de-hiss
+Package
+chapters, SEO description
+final.mp4
+Drive /edited/
+Cuts land in a reviewable edl.json before rendering, an AI-assisted edit the operator can veto line-by-line, never a black box.
+EDITING TIERS
+Templated when speed matters, bespoke when it counts
+The pipeline ships two edit tiers behind the same Drive-folder workflow — the tier is chosen per clip, by a filename flag or a one-line request.
+Standard — the studio pass
+Minutes per video · the default
+The full automated run: auto-cut, karaoke captions, title card, lower third, end card, mastered audio. Consistent, on-brand, fast — built for a steady posting cadence.
+Premium — the produced edit
+20–40+ minutes per video · flagged per clip
+A packaged premium skill turns the AI agent into a motion designer: it storyboards the video into content-aware sections, then builds bespoke GSAP compositions anchored to the words being spoken — whip transitions, stat cards that slam in on the numbers, keyword graphics choreographed to the voice.
+No two premium edits look alike, but every one stays inside the brand system.
+ARCHITECTURE
+Cloud brain, local render farm
+Heavy video work stays on local hardware where it's free and fast; coordination, content generation, and publishing live in the cloud. A shared Drive folder pair is the handshake between the two — no tunnels, no always-on servers.
+n8n orchestration
+Webhook intake — a content brief arrives as JSON and kicks off the run
+Claude-generated metadata — titles, descriptions, and platform copy in the channel's brand voice
+Slack notifications — every run reports in; approval steps planned next
+Multi-platform publish backbone — LinkedIn, Instagram Reels, YouTube Shorts, with the AI-disclosure flag YouTube requires
+Local pipeline + AI operator
+Drive watcher — a scheduled task checks the intake folder every 20 minutes
+Agent-operated editing — Claude Code reads the transcript, tunes the cut list, and runs the render
+Two quality tiers — fast templated pass or bespoke premium motion-graphics edit
+Round-trip delivery — the finished video lands back in the output folder for the cloud side to pick up
+CAPABILITIES
+What ships in the box
+Filler & silence removal
+Ums, uhs, restarts, and dead air cut against a tunable gap threshold — every cut lands in a reviewable EDL first.
+Karaoke captions
+Word-synced highlight captions generated straight from the same transcript that drives the cuts, so they can never drift.
+Graphics as code
+Title cards, lower thirds, keyword pop-ups, and end cards are HTML/CSS templates rendered to frames and composited with FFmpeg.
+Broadcast-standard audio
+Two-pass loudnorm masters to YouTube's -14 LUFS playback target with a light de-hiss pass — measured, not eyeballed.
+Repurposing built in
+Clip extraction, 9:16 vertical reframe, b-roll suggestions with ready download commands, and deterministic YouTube chapters.
+Agent-operated
+A scheduled watcher checks the Drive folder every 20 minutes; Claude Code reads the transcript, tunes the cut list, and runs the render.
+Python
+FFmpeg
+faster-whisper
+n8n
+rclone
+Google Drive API
+GSAP
+Claude Code as operator
+Want this for your content?
+The same architecture generalizes to any creator or business: swap the brand spec, point the watcher at your folder, and the pipeline produces your shorts in your visual identity — with a human approval gate wherever you want one.
+Let's talk

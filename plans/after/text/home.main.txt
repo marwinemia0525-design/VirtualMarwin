@@ -1,0 +1,165 @@
+Automation judgment,
+earned on the floor.
+"What sets me apart is where that instinct comes from: I spent 7+ years running full branch operations, budgets, staff, collections, and reporting, before I ever touched a workflow tool. I know what a business actually needs automated, because I used to be the one drowning in the manual version of the work."
+Download CV
+Book a Call
+50+ WORKFLOWS BUILT  ·  2,600+ EXECUTIONS  ·  N8N, GOHIGHLEVEL, MAKE.COM, ZAPIER
+Systems in Production
+Case studies and live infrastructure, filtered by who needs to see them first.
+All
+For Recruiters
+For Clients
+8 systems shown.
+Inbound Call (Vapi)
+AI Qualifies Lead
+Book or Transfer
+Logged to CRM
+CLIENT
+VAPI + N8N
+An AI receptionist, live on a real call in 24 hours
+Built and shipped a Vapi voice agent plus n8n speed-to-lead pipeline for a mortgage brokerage, verified with a live inbound call the same day: qualified, warm-transferred, and logged to the CRM as a hot lead in 65 seconds.
+Read the case study
+Patient Submits Form
+GHL Dedupe Lookup
+Claude Triage
+Booked + Alert Sent
+CLIENT
+GHL + CLAUDE
+An AI front desk that books patients in 30 seconds
+A healthcare speed-to-lead system for a demo clinic: web form and conversational AI intake, LLM triage with human-review fallback, real calendar booking, verified against execution logs, with 16 real bugs found and fixed along the way.
+Read the case study
+Raw Video Dropped (Drive)
+Transcribe + Auto-Cut
+Captions + Graphics
+Final.mp4 Delivered
+RECRUITER
+AI AGENT PIPELINE
+DwinVideo: an AI-operated video editing pipeline
+Raw talking-head in, branded short out. Transcription-driven cuts, karaoke captions, motion graphics as code, -14 LUFS audio mastering, and a premium bespoke edit tier, run end-to-end by an AI agent watching a Drive folder.
+Read the case study
+File Dropped (Drive)
+AI Drafts Copy (Claude)
+Human Approves (Telegram)
+Published (FB API)
+CLIENT + RECRUITER
+N8N
+A content pipeline that cannot publish without you
+Drop a file in a Drive folder, get an AI-written draft, review it, approve it on Telegram, and only then does it go live. Four n8n workflows on one shared queue, with four real bugs documented and an honest account of what is proven and what is not.
+Read the case study
+Pull Shopify + Stripe + QBO
+Merge Sources
+Reconcile (Code Node)
+Matched vs Flagged
+CLIENT + RECRUITER
+N8N
+A monthly close that closes itself, until it can't
+Built an n8n reconciliation engine that pulls Shopify orders, Stripe payouts, and QuickBooks Online ledger entries into one pass, matches them against exact fee and deposit rules, and flags only the transactions a bookkeeper actually needs to look at, each one with the specific reason attached.
+Read the case study
+Load Invoices + Payments
+Reconcile (Code Node)
+Matched vs Exception
+Logged to Audit Sheet
+CLIENT + RECRUITER
+N8N
+Invoice reconciliation that names the problem
+Every Stripe and PayPal payment matched against the open invoice ledger, sorted into one of six named exceptions ranked by severity, and written to a live audit log. Catches the partial payment, the currency mismatch, and the duplicate that would otherwise reach the customer as a double charge.
+Read the case study
+Vapi Webhook (Call Ends)
+Normalize + Search Contact
+Update or Create (GHL)
+Synced Response
+CLIENT
+VAPI + GHL
+Voice AI call data into the CRM, without duplicates
+A Vapi to GoHighLevel sync in n8n that searches by phone before it writes, so a repeat caller updates their existing record instead of becoming a second one. Handles transfers, blocked caller ID, and payloads too incomplete to safely store.
+Read the case study
+RECRUITER
+INFRASTRUCTURE
+Self-Hosted n8n Instance
+Live production, self-hosted on Render. Not a sandbox demo: a real instance I run and maintain myself.
+Open the live instance
+AI Workflow & Automation Specialist
+Automation Consultant for Agencies & Service Businesses
+I'm Marwin Emia, an AI & Workflow Automation Specialist building multi-step pipelines with n8n, Make.com, Zapier, GoHighLevel, and AI integrations (ChatGPT, Claude, Gemini, Grok), from lead capture flows and CRM automations to full operational systems.
+That judgment is already running in production. At Desmark Digos, I built and maintain a live payment monitoring system: five interconnected n8n workflows that classify incoming payment screenshots with AI, cross-check them against a Google Sheets aging ledger, and alert collectors in real time. It's not a demo, it's the system my own branch runs on every day.
+AI Workflow & Automation Specialist
+Tara Ai Community (formerly Technical Virtual Assistants PH)
+2025 — Present
+Branch Manager & Operations Lead
+Desmark Corp & Premio Corp
+2017 — 2024
+Email Me
+LinkedIn
+Book a Free Call
+Certifications & Verified Skills
+Proof of Skills & Continuous Learning
+VERIFY FLAGSHIP CREDENTIALS
+HighLevel CRM — Full Training
+Technical Virtual Assistants PH · May 2026
+AI Automation with n8n — Full Training
+Technical Virtual Assistants PH · May 2026
+No Code Automation with Zapier — Full Training
+Technical Virtual Assistants PH · March 2026
+No Code Automation with Make.com — Full Training
+Technical Virtual Assistants PH · April 2026
+OTHER CREDENTIALS
+Masterclass Virtual Assistant (MVA) — Completion
+Surge Marketplace · May 2025 · 40 Hours
+Masterclass Virtual Assistant (MVA) — Attendance
+Surge Marketplace · May 2025
+Best in Content Plan Award
+Surge Freelancing Marketplace · May 2025
+DavSur Free Virtual Assistant Workshop
+Digos City · September 2025
+Civil Service Eligibility — Professional Level
+CSC Region XI · Rating: 80.26% · March 2022
+ADDITIONAL CERTIFICATIONS
+Claude Code 101
+Anthropic Academy · June 25, 2026
+Claude Code in Action
+Anthropic Education · June 26, 2026
+Model Context Protocol: Advanced Topics
+Anthropic Education · June 27, 2026
+Introduction to Agent Skills
+Anthropic Education · June 27, 2026
+Introduction to Claude Cowork
+Anthropic Education · June 26, 2026
+In Practice: AI, Testing & Best Practices
+n8n Education Team · June 21, 2026
+Prompt Engineering — Full Training
+Technical Virtual Assistants PH · April 14, 2026
+WordPress Web Page Building and Maintenance
+Technical Virtual Assistants PH · May 6, 2026
+EDUCATION
+Bachelor of Arts
+Major in English
+Southeastern College of Padada
+2017
+What People Say
+Kind words from mentors and clients who reached out to work with me.
+"Marwin has shown strong dedication in learning automation and technical VA skills. His ability to understand workflows, build systems, and continuously improve makes him a promising automation specialist. He is reliable, resourceful, and committed to delivering quality work."
+Kuys RJ Villamer
+Mentor — Technical Virtual Assistants PH
+n8n Ambassador 🇵🇭
+"Marwin applies automation directly to his role as branch manager, from streamlining QR payment processing to identifying smarter ways to run daily operations."
+Aireen Lucero
+Area Manager
+"Marwin built our website and an AI agent for our Facebook page, giving us a professional online presence and a way to respond to customers automatically, any time of day."
+Rhea Caumpay
+Owner of FJ Alde Car Trading
+Let's Automate Your Business.
+Ready to streamline your business with AI automation? Let's work together.
+Schedule Call
+Email Me
+Hire Me on Upwork
+LinkedIn
+Name
+Email
+Message
+Send Message
+EMAIL
+marwinemia0525@gmail.com
+PHONE
++63 930 053 1734
+LOCATION
+Davao del Sur, Philippines

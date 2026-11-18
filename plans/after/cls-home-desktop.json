@@ -1,0 +1,19 @@
+{
+ "label": "after",
+ "mode": "desktop",
+ "clsAtLoadPlus4s": 0.001,
+ "shifts": 1,
+ "clsWorstWindow": 0.001,
+ "clsTotal": 0.001,
+ "top": [
+  {
+   "t": 2060,
+   "v": 0.000938944488223448,
+   "input": false,
+   "src": [
+    "NAV.hidden md:flex items-center gap-7 text-s",
+    "DIV.flex flex-wrap gap-2"
+   ]
+  }
+ ]
+}

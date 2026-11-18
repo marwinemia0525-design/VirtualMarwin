@@ -1,0 +1,82 @@
+{
+  "url": "http://localhost:4176/",
+  "when": "2026-11-18T16:14:25.013Z",
+  "formFactor": "mobile (Lighthouse default: Moto G Power emulation, simulated slow 4G, 4x CPU)",
+  "runs": [
+    {
+      "performance": 71,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 620,
+      "cls": 0,
+      "tbtMs": 2614,
+      "fcpMs": 620,
+      "speedIndexMs": 1147,
+      "lcpElement": null,
+      "a11yFailing": [],
+      "benchmarkIndex": 2133
+    },
+    {
+      "performance": 71,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 621,
+      "cls": 0,
+      "tbtMs": 2470,
+      "fcpMs": 621,
+      "speedIndexMs": 890,
+      "lcpElement": null,
+      "a11yFailing": [],
+      "benchmarkIndex": 2044.5
+    },
+    {
+      "performance": 83,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 665,
+      "cls": 0,
+      "tbtMs": 670,
+      "fcpMs": 665,
+      "speedIndexMs": 706,
+      "lcpElement": null,
+      "a11yFailing": [],
+      "benchmarkIndex": 1960.5
+    }
+  ],
+  "median": {
+    "performance": 71,
+    "accessibility": 100,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 621,
+    "cls": 0,
+    "tbtMs": 2470,
+    "fcpMs": 621,
+    "speedIndexMs": 890
+  },
+  "min": {
+    "performance": 71,
+    "accessibility": 100,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 620,
+    "cls": 0,
+    "tbtMs": 670,
+    "fcpMs": 620,
+    "speedIndexMs": 706
+  },
+  "max": {
+    "performance": 83,
+    "accessibility": 100,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 665,
+    "cls": 0,
+    "tbtMs": 2614,
+    "fcpMs": 665,
+    "speedIndexMs": 1147
+  }
+}

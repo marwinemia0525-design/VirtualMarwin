@@ -74,44 +74,45 @@ const Certifications = () => {
       <h2 className="font-display font-bold text-2xl sm:text-3xl">Certifications &amp; Verified Skills</h2>
       <p className="mt-2 text-sm sm:text-base text-muted-foreground">Proof of Skills &amp; Continuous Learning</p>
 
-      <div className="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-8">
-        <div>
-          <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Verify flagship credentials</h3>
-          <ul>
-            {flagship.map((c) => (
-              <LinkedRow key={c.url} c={c} />
-            ))}
-          </ul>
+      <div className="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-8 items-start">
+        <div className="space-y-8">
+          <div>
+            <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Verify flagship credentials</h3>
+            <ul>
+              {flagship.map((c) => (
+                <LinkedRow key={c.url} c={c} />
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Other credentials</h3>
+            <ul>
+              {unlinked.map((c) => (
+                <li key={c.title} className="flex flex-col gap-0.5 py-3 border-b border-[color:var(--hairline)]">
+                  <span className="text-sm font-semibold text-foreground">{c.title}</span>
+                  <span className="ops-mono text-[11px] text-[hsl(var(--ink-faint))]">{c.meta}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div>
-          <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Additional certifications</h3>
-          <ul>
-            {additional.map((c) => (
-              <LinkedRow key={c.url} c={c} />
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <div className="mt-10 grid md:grid-cols-2 gap-x-10 gap-y-8">
-        <div>
-          <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Other credentials</h3>
-          <ul>
-            {unlinked.map((c) => (
-              <li key={c.title} className="flex flex-col gap-0.5 py-3 border-b border-[color:var(--hairline)]">
-                <span className="text-sm font-semibold text-foreground">{c.title}</span>
-                <span className="ops-mono text-[11px] text-[hsl(var(--ink-faint))]">{c.meta}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Education</h3>
-          <div className="py-3">
-            <p className="text-sm font-semibold text-foreground">{education.degree}</p>
-            <p className="text-sm text-muted-foreground">{education.major}</p>
-            <p className="text-sm text-muted-foreground mt-1">{education.school}</p>
-            <p className="ops-mono text-[11px] text-[hsl(var(--ink-faint))] mt-1">{education.period}</p>
+        <div className="space-y-8">
+          <div>
+            <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Additional certifications</h3>
+            <ul>
+              {additional.map((c) => (
+                <LinkedRow key={c.url} c={c} />
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="ops-mono text-[11px] tracking-wide text-[hsl(var(--ink-faint))] uppercase">Education</h3>
+            <div className="py-3">
+              <p className="text-sm font-semibold text-foreground">{education.degree}</p>
+              <p className="text-sm text-muted-foreground">{education.major}</p>
+              <p className="text-sm text-muted-foreground mt-1">{education.school}</p>
+              <p className="ops-mono text-[11px] text-[hsl(var(--ink-faint))] mt-1">{education.period}</p>
+            </div>
           </div>
         </div>
       </div>

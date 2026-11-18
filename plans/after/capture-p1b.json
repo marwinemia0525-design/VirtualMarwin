@@ -1,0 +1,178 @@
+{
+  "base": "http://localhost:4173",
+  "when": "2026-11-18T16:09:55.480Z",
+  "routes": {
+    "/": {
+      "390": {
+        "firstPaintHidden": {
+          "count": 0,
+          "sample": []
+        },
+        "title": "Automate With Marwin | AI Workflow & Automation Specialist",
+        "htmlClass": "dark",
+        "hasCustomCursorClass": false,
+        "cursorNoneElements": 0,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "docHeight": 11049,
+        "canvasCount": 0,
+        "horizontalOverflow": false,
+        "consoleErrors": [
+          "EXT Failed to load resource: the server responded with a status of 407 (Proxy Authentication Required) @ https://www.clarity.ms/tag/z8f5hy4pfq"
+        ],
+        "pageErrors": [],
+        "failedSameOrigin": [],
+        "badStatus": [],
+        "externalBlockedHosts": [
+          "www.clarity.ms"
+        ]
+      },
+      "1440": {
+        "firstPaintHidden": {
+          "count": 0,
+          "sample": []
+        },
+        "title": "Automate With Marwin | AI Workflow & Automation Specialist",
+        "htmlClass": "dark",
+        "hasCustomCursorClass": false,
+        "cursorNoneElements": 0,
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "docHeight": 5902,
+        "canvasCount": 0,
+        "horizontalOverflow": false,
+        "consoleErrors": [
+          "EXT Failed to load resource: the server responded with a status of 407 (Proxy Authentication Required) @ https://www.clarity.ms/tag/z8f5hy4pfq"
+        ],
+        "pageErrors": [],
+        "failedSameOrigin": [],
+        "badStatus": [],
+        "externalBlockedHosts": [
+          "www.clarity.ms"
+        ]
+      },
+      "head": {
+        "title": "Automate With Marwin | AI Workflow & Automation Specialist",
+        "canonical": "https://marwinai.com/",
+        "metas": [
+          "viewport=width=device-width, initial-scale=1.0",
+          "theme-color=#0ea5e9",
+          "description=Marwin G. Emia — AI Automation Engineer, AI Workflow Engineer, and AI Operations Engineer designing production automations with n8n, Make.com, Zapier & GoHighLevel. Book a free call.",
+          "author=Marwin G. Emia",
+          "keywords=AI automation expert, automation specialist, virtual assistant, n8n automation, Make.com automation, GoHighLevel expert, workflow automation, CRM automation, no-code automation, AI integrations, executive virtual assistant",
+          "og:title=Automate With Marwin | AI Workflow & Automation Specialist",
+          "og:description=AI Automation Engineer, AI Workflow Engineer, and AI Operations Engineer building intelligent, reliable workflows with n8n, Make.com, Zapier, and GoHighLevel.",
+          "og:type=website",
+          "og:url=https://marwinai.com/",
+          "og:site_name=Automate With Marwin",
+          "og:image=https://marwinai.com/og-banner.png",
+          "og:image:width=1200",
+          "og:image:height=630",
+          "og:image:alt=Automate With Marwin, AI Workflow & Automation Specialist",
+          "robots=index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+          "twitter:card=summary_large_image",
+          "twitter:site=@marwinemia",
+          "twitter:title=Automate With Marwin | AI Workflow & Automation Specialist",
+          "twitter:description=AI Automation, Workflow, and Operations Engineer. n8n, Make.com, Zapier, GoHighLevel workflows that scale.",
+          "twitter:image=https://marwinai.com/og-banner.png"
+        ],
+        "jsonld": [
+          "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Person\",\n          \"@id\": \"https://marwinai.com/#person\",\n          \"name\": \"Marwin G. Emia\",\n                \"jobTitle\": \"AI Workflow & Automation Specialist\",\n          \"url\": \"https://marwinai.com/\",\n                  \"image\": \"https://marwinai.com/og-banner.png\",\n          \"email\": \"mailto:marwinemia0525@gmail.com\",\n          \"telephone\": \"+63-930-053-1734\",\n          \"address\": { \"@type\": \"PostalAddress\", \"addressRegion\": \"Davao del Sur\", \"addressCountry\": \"PH\" },\n          \"sameAs\": [\n            \"https://www.linkedin.com/in/marwin-emia-74a8aa366\",\n            \"https://www.upwork.com/freelancers/~0176000d5826043a12\"\n          ],\n          \"knowsAbout\": [\"AI Automation\",\"n8n\",\"Make.com\",\"Zapier\",\"GoHighLevel\",\"CRM Automation\",\"Workflow Automation\",\"No-Code Automation\",\"Virtual Assistance\"]\n        },\n        {\n          \"@type\": \"ProfessionalService\",\n          \"@id\": \"https://marwinai.com/#service\",\n          \"name\": \"Automate With Marwin\",\n          \"url\": \"https://marwinai.com/\",\n          \"image\": \"https://marwinai.com/logo.png\",\n                \"description\": \"AI workflow automation and systems integration using n8n, Make.com, Zapier, and GoHighLevel, with executive support as a complementary service.\",\n          \"provider\": { \"@id\": \"https://marwinai.com/#person\" },\n          \"areaServed\": \"Worldwide\",\n          \"serviceType\": [\"Workflow Automation\",\"CRM Automation\",\"AI Integrations\",\"Executive Virtual Assistance\",\"GoHighLevel Setup\"]\n        },\n        {\n          \"@type\": \"WebSite\",\n          \"@id\": \"https://marwinai.com/#website\",\n          \"url\": \"https://marwinai.com/\",\n          \"name\": \"Automate With Marwin\",\n          \"publisher\": { \"@id\": \"https://marwinai.com/#person\" },\n          \"inLanguage\": \"en\"\n        }\n      ]\n    }"
+        ],
+        "lang": "en",
+        "jsonldHash": "4c61c83cf0953696"
+      }
+    }
+  },
+  "keyboardHome": {
+    "tabStops": 59,
+    "withVisibleRing": 59,
+    "withoutRing": [],
+    "sample": [
+      {
+        "tag": "A",
+        "label": "Skip to content",
+        "visibleRing": true,
+        "w": 144,
+        "h": 40
+      },
+      {
+        "tag": "A",
+        "label": "Marwin Emia, top of page",
+        "visibleRing": true,
+        "w": 119,
+        "h": 28
+      },
+      {
+        "tag": "A",
+        "label": "Systems",
+        "visibleRing": true,
+        "w": 56,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "label": "About",
+        "visibleRing": true,
+        "w": 39,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "label": "Contact",
+        "visibleRing": true,
+        "w": 53,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "label": "ROI Calculator",
+        "visibleRing": true,
+        "w": 92,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "label": "Download CV",
+        "visibleRing": true,
+        "w": 85,
+        "h": 20
+      },
+      {
+        "tag": "A",
+        "label": "Book a Call",
+        "visibleRing": true,
+        "w": 96,
+        "h": 40
+      },
+      {
+        "tag": "A",
+        "label": "Download CV",
+        "visibleRing": true,
+        "w": 144,
+        "h": 46
+      },
+      {
+        "tag": "A",
+        "label": "Book a Call",
+        "visibleRing": true,
+        "w": 130,
+        "h": 46
+      },
+      {
+        "tag": "BUTTON",
+        "label": "All",
+        "visibleRing": true,
+        "w": 51,
+        "h": 44
+      },
+      {
+        "tag": "BUTTON",
+        "label": "For Recruiters",
+        "visibleRing": true,
+        "w": 127,
+        "h": 44
+      }
+    ]
+  }
+}

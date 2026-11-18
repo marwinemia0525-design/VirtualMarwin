@@ -1,0 +1,9 @@
+200 /
+200 /roi
+200 /case-studies/dwinvideo
+200 /case-studies/ai-receptionist
+200 /case-studies/healthcare-front-desk
+200 /case-studies/content-pipeline
+200 /case-studies/ecommerce-reconciliation
+200 /case-studies/invoice-reconciliation
+200 /case-studies/vapi-ghl-sync

@@ -132,7 +132,7 @@ const FeaturedCaseStudy = () => {
               <div className="aspect-video">
                 <OpsDiagram kind={cs.diagram} />
               </div>
-              <ol className="ops-mono flex flex-wrap gap-x-2 gap-y-1 px-5 sm:px-6 pb-4 text-[10.5px] tracking-wide text-[hsl(var(--ink-faint))] [counter-reset:step]">
+              <ol className="ops-mono flex flex-wrap content-start gap-x-2 gap-y-1 px-5 sm:px-6 pb-4 min-h-[4.5rem] text-[10.5px] tracking-wide text-[hsl(var(--ink-faint))] [counter-reset:step]">
                 {cs.steps.map((s) => (
                   <li key={s} className="after:content-['\2192'] after:ml-2 after:opacity-60 last:after:content-none last:text-[hsl(var(--ink-soft))]">
                     {s}
