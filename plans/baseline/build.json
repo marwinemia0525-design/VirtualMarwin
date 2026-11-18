@@ -1,0 +1,42 @@
+{
+  "tool": "vite build (scratch Linux copy of main c59f23c)",
+  "totalJs": {
+    "raw": 807503,
+    "gzip": 269606
+  },
+  "totalCss": {
+    "raw": 100991,
+    "gzip": 17187
+  },
+  "jsChunks": 41,
+  "entryJs": [
+    {
+      "file": "index.js",
+      "ext": ".js",
+      "raw": 211633,
+      "gzip": 68962
+    },
+    {
+      "file": "motion.js",
+      "ext": ".js",
+      "raw": 130646,
+      "gzip": 43821
+    },
+    {
+      "file": "react.js",
+      "ext": ".js",
+      "raw": 161765,
+      "gzip": 52782
+    }
+  ],
+  "css": [
+    {
+      "file": "index.css",
+      "ext": ".css",
+      "raw": 100991,
+      "gzip": 17187
+    }
+  ],
+  "initialHomeJs_note": "index + react + motion are the eager chunks; others lazy",
+  "indexHtmlBytes": 5783
+}

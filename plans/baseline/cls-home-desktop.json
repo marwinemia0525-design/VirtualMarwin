@@ -1,0 +1,28 @@
+{
+ "label": "home-scroll",
+ "mode": "desktop",
+ "clsAtLoadPlus4s": 0.013,
+ "shifts": 2,
+ "clsWorstWindow": 0.013,
+ "clsTotal": 0.013,
+ "top": [
+  {
+   "t": 2313,
+   "v": 0.012244838017686718,
+   "input": false,
+   "src": [
+    "DIV.flex flex-col items-center max-w-full",
+    "DIV.w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-6"
+   ]
+  },
+  {
+   "t": 2767,
+   "v": 0.0006808615707906488,
+   "input": false,
+   "src": [
+    "DIV.hidden md:flex items-center gap-6",
+    "A.btn-primary text-sm px-4 py-2"
+   ]
+  }
+ ]
+}

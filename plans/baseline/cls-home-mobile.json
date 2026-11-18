@@ -1,0 +1,19 @@
+{
+ "label": "home-scroll",
+ "mode": "mobile",
+ "clsAtLoadPlus4s": 0.016,
+ "shifts": 1,
+ "clsWorstWindow": 0.016,
+ "clsTotal": 0.016,
+ "top": [
+  {
+   "t": 2731,
+   "v": 0.016073469693644024,
+   "input": false,
+   "src": [
+    "DIV.flex flex-col items-center max-w-full",
+    "svg.[object SVGAnimatedString]"
+   ]
+  }
+ ]
+}

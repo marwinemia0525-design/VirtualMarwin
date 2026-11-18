@@ -1,0 +1,125 @@
+Download CV
+ROI Calculator
+Back to portfolio
+CASE STUDY · AI & WORKFLOW AUTOMATION
+An AI front desk that answers, triages, and books patients in thirty seconds.
+A healthcare speed-to-lead system built end-to-end for a demo clinic, Brightwell Health: web form and conversational AI intake, LLM triage with a human-review fallback, real calendar booking, and a CRM plus database plus Slack spine, every claim verified against execution logs, not chatbot transcripts.
+00.0s patient submits form "tooth pain since yesterday, need to be seen today"
+00.4s webhook → normalize → consent gate ✓ sms+email consent
+02.1s CRM dedupe lookup ✓ contact resolved
+06.8s Claude triage ✓ urgency=high service=dental confidence=0.95
+09.3s CRM updated ✓ tagged, staged "Ready to Book"
+11.0s database write ✓ lead + event rows (tenant-isolated)
+24.6s outreach email sent ✓ AI-drafted for THIS patient, not a template
+29.8s front desk alerted ✓ Slack — contact ID only, no PHI
+One real submission, rehearsal-verified timings. No human touched it.
+~30s
+form to fully-handled lead
+4
+production workflows in concert
+16
+real bugs found, fixed & documented
+24/7
+both intake doors always open
+WATCH IT WORK
+Three-part video walkthrough
+The execution trace above is real, but a Loom of the system running is worth more than a table. Three short recordings cover the build end to end.
+Part 1
+Part 2
+Part 3
+THE PROBLEM
+The clinic that responds first wins the patient
+Most clinics respond in hours: a front desk juggling phones, forms landing in an unwatched inbox, after-hours inquiries waiting until morning. Every hour of delay is patients booking elsewhere. The brief I set myself: a system where every inquiry, form or conversation, 3 PM or 3 AM, is triaged, logged, routed, and answered in under a minute, with humans pulled in exactly when judgment is needed and never for data entry.
+WHAT I BUILT
+One pipeline, two front doors
+Patients arrive two ways: some fill out the appointment form, some open the chat and just talk. Both roads feed the same speed-to-lead pipeline, so triage, logging, and follow-up behave identically no matter how a patient shows up.
+The form path
+A submission hits the intake webhook and gets normalized (the pipeline handles three different payload shapes), passes a consent gate, and is deduplicated against the CRM. Claude reads the patient's free-text reason, not keyword matching, and returns urgency (high, medium, low), a service line, and a confidence score. High-urgency leads get an urgent, same-day-slot email written by a second AI call about their specific complaint; routine inquiries get a gentler nurture note. The front desk's Slack alert fires last, deliberately carrying only a CRM contact ID and a link, no patient details in channels that don't need them.
+The chat path
+The AI receptionist discloses it's an AI in its first message, offers a human anytime, and carries a real conversation: it answers FAQs without hallucinating specifics, gives 911/ER guidance on emergency language, reads live open slots from the actual booking calendar, and books real appointments — contact created, calendar entry made, confirmation email sent, database updated. A booked chat patient is flagged already_booked so the pipeline sends a booking confirmation instead of redundant "come book with us" outreach.
+The humans stay in the loop, efficiently
+When triage confidence is below 0.5, the system doesn't guess: it alerts staff, while still logging the lead with the AI's low-confidence read so nothing is lost. And when front desk corrects the record in the CRM after a clarification call, a watcher workflow syncs their correction back to the reporting database in seconds. The human corrects once; every system follows.
+PROOF, NOT PROMISES
+The system, screenshot by screenshot
+Every claim above traces back to a real screen. Click any image to open it full size.
+Website Chat Widget
+The branded live chat widget — the always-on entry point for the AI front desk.
+AI Receptionist Agent
+The n8n AI Agent behind the widget, running a Claude model wired with four tools so it can act, not just answer: submit_lead, check_availability, book_appointment, escalate_to_human.
+Intake Form
+The GoHighLevel patient intake form — the second front door feeding the same speed-to-lead pipeline.
+Speed-to-Lead Pipeline
+The full multi-branch n8n orchestration: dedupe, consent gate, AI urgency/confidence scoring, and routing by tier with tailored outreach.
+Appointment Booked Handler
+Fires the moment a slot is booked, from any of three trigger paths: syncs the CRM stage, logs the event, and sends a confirmation email.
+Manual Lead Sync — CRM Side
+The CRM-side trigger staff use to re-tag a miscategorized lead after a clarification call.
+Manual Lead Sync — n8n Side
+The n8n side of the same workflow: the correction flows back into the CRM and database as the system of record.
+Calendar Setup
+The booking calendar the AI receptionist and staff both check and book against.
+Contacts Captured
+Every captured lead lands as a tagged contact — chat, form, or call, all in one place.
+Custom Fields Schema
+The custom field schema tracking AI confidence, urgency rating, consent, and pipeline stage for every record.
+Opportunities Pipeline
+The speed-to-lead opportunity pipeline board: Lead Intake → Ready to Book → Booked → Confirmed.
+Workflows Overview
+The CRM-side workflows list — the automation layer sitting alongside the n8n orchestration.
+Booking Calendar Trigger
+The CRM workflow watching the booking calendar, one of three trigger paths converging on the booked-appointment handler.
+Form Webhook Trigger
+The CRM workflow firing on intake form submission — the second of the three trigger paths.
+n8n Project Overview
+The full workflow map for the project, all living in one n8n project.
+Leads Table (Database)
+Every lead logged to a persistent database table, independent of the CRM UI and n8n execution logs, so reporting survives regardless of what happens inside any one tool.
+Slack Alerts
+High-urgency and low-confidence cases post directly to a dedicated Slack channel — staff see AI-booked confirmations and cases needing follow-up the moment they happen.
+UNDER THE HOOD
+The stack, and why each piece
+LAYER CHOICE WHY
+Orchestration n8n (self-hosted) 4 workflows, 70+ nodes; surgical partial updates; execution logs as the source of truth
+AI Claude (Anthropic API) Haiku-class model for triage & the chat agent — fast, cheap, and entirely sufficient for classification + tool use
+CRM GoHighLevel (v2 API) Contacts, 17 custom fields, 6-stage pipeline, calendar + booking widget
+Database Supabase (Postgres) Leads + events tables with row-level security for clinic-level tenant isolation; daily-metrics view for reporting
+Notifications Slack webhooks Differentiated alerts: high-urgency, low-confidence, AI-booked — each tells staff exactly what to do next
+Outreach Gmail API + Twilio-ready SMS Per-channel consent gating; SMS ships behind a dry-run flag until a number is provisioned
+THE ENGINEERING NOBODY SEES IN THE DEMO
+16 real bugs, found the hard way
+The demo looks effortless because the failure modes were found and fixed. A sample of the ones that matter:
+The real form payload was nothing like the test payload — and silently dropped every real patient.
+Synthetic tests sent nested JSON with snake_case keys and boolean consents. The real CRM form webhook sends a flat payload, fields keyed by display label, checkboxes as ["true"]. Every synthetic test passed while every real patient was rejected as "no consent." Caught by submitting the real form once and reading the raw webhook output, never trusting fixtures. The normalizer now handles all three payload shapes.
+Persistence ran twice for high-urgency leads.
+A lead with both consents fanned out to two outreach branches, dragging the database-write chain along with each: duplicate rows, double alerts. Fixed by decoupling persistence from outreach so it runs exactly once regardless of how many channels fire.
+A consent gate with AND instead of OR blocked legitimate leads.
+Email-only consenters were denied all outreach. Changed to OR at the gate, with each channel independently re-checking its own consent before sending.
+The AI agent claimed success while its tools silently failed.
+A broken tool node type still let the agent reply "you're all set!" This is why every result in this project is verified against execution logs, not chat output, and why there's a failsafe Slack alert if a booking succeeds but the downstream sync fails.
+Malformed AI responses crashed the workflow.
+A bare JSON.parse died whenever the model wrapped output in code fences. Now: fence-stripping, try/catch, and a parse-failure sentinel that routes the lead to human review with confidence 0 — a bad AI response becomes a review task, never a lost patient.
+Chat availability displayed times in the wrong timezone.
+Slot times now convert to clinic-local time and are verified side-by-side against the calendar UI.
+BUILT HIPAA-READY, CLAIMED HONESTLY
+A demo with synthetic data, architected for the day it isn't
+No PHI in Slack: Alerts carry a CRM contact ID and a link; staff click through to the system of record.
+AI disclosure up front: The receptionist's first message discloses AI processing before asking for any personal or health information.
+Tenant isolation at the database layer: Row-level security policies scope every read and write to the clinic.
+Secrets hygiene: Credentials out of docs folders, dead keys confirmed rotated, service-role keys only in the host's environment.
+The honest line I use with prospects: the architecture is HIPAA-ready; full compliance for production additionally requires signed BAAs with the AI and database vendors, a contracts step handled during onboarding, not a rebuild. Claiming readiness rather than compliance is itself part of the craft.
+VERIFIED PERFORMANCE
+Read from execution logs, not conversation
+BEAT MEASURED
+Form submission → triaged, logged, staff alerted, patient emailed 25–35 s
+Chat answer to a plain question 5–10 s
+Chat reads live calendar availability ~10 s
+Chat books a real appointment (calendar entry + confirmation) ~15 s
+Staff correction in CRM → reporting database synced ~7 s
+All timings from a full live rehearsal, read from execution logs. The system checks the logs, not the conversation — a principle, not a preference.
+WHERE IT GOES NEXT
+Everything around the appointment
+Intake, triage, booking, and confirmation run today. The scoped next layer is everything around the appointment: nurture sequences for not-ready-yet leads, post-visit follow-up, and no-show recovery. The pipeline is clinic-agnostic by design, onboarding another practice is a configuration change, not a rebuild.
+Want your front desk to never miss a patient?
+I build AI intake, triage, and booking systems that are verified against execution logs, not chatbot transcripts. Demo video available on request.
+Let's talk
+Brightwell Health is a fictional demo clinic; no real patient data was used.

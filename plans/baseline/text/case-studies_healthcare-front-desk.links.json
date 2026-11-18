@@ -1,0 +1,122 @@
+[
+ {
+  "href": "https://drive.google.com/file/d/1NOHqD0ggnzztQSckx_rH-0Jvh3aC3yhU/view?usp=sharing",
+  "text": "Download CV",
+  "target": "_blank"
+ },
+ {
+  "href": "/roi",
+  "text": "ROI Calculator",
+  "target": ""
+ },
+ {
+  "href": "/",
+  "text": "Back to portfolio",
+  "target": ""
+ },
+ {
+  "href": "https://www.loom.com/share/915c8a670b1e40f69c25e7295be70124",
+  "text": "Part 1",
+  "target": "_blank"
+ },
+ {
+  "href": "https://www.loom.com/share/0af2cc355ad74fe48f76f824438983b1",
+  "text": "Part 2",
+  "target": "_blank"
+ },
+ {
+  "href": "https://www.loom.com/share/f032efd5c03e43fd91ff4fc5d8d25237",
+  "text": "Part 3",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/01-website-chat-widget-CP-nornc.webp",
+  "text": "Website Chat Widget The branded live chat widget — the alway",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/02-ai-receptionist-agent-workflow-D7azaL4d.webp",
+  "text": "AI Receptionist Agent The n8n AI Agent behind the widget, ru",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/03-ghl-intake-form-60ND6vao.webp",
+  "text": "Intake Form The GoHighLevel patient intake form — the second",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/04-speed-to-lead-pipeline-DTr6ulpO.webp",
+  "text": "Speed-to-Lead Pipeline The full multi-branch n8n orchestrati",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/05-appointment-booked-handler-BSJPlq_b.webp",
+  "text": "Appointment Booked Handler Fires the moment a slot is booked",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/06-manual-lead-sync-ghl-workflow-CmW6UxyD.webp",
+  "text": "Manual Lead Sync — CRM Side The CRM-side trigger staff use t",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/07-manual-lead-sync-n8n-workflow-CTHjIzEu.webp",
+  "text": "Manual Lead Sync — n8n Side The n8n side of the same workflo",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/08-ghl-calendar-setup-BjmfpL42.webp",
+  "text": "Calendar Setup The booking calendar the AI receptionist and ",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/09-ghl-contacts-captured-CnkHJ-DI.webp",
+  "text": "Contacts Captured Every captured lead lands as a tagged cont",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/10-ghl-custom-fields-schema-DZIwJ6Zq.webp",
+  "text": "Custom Fields Schema The custom field schema tracking AI con",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/11-ghl-opportunities-pipeline-3TNdTeyl.webp",
+  "text": "Opportunities Pipeline The speed-to-lead opportunity pipelin",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/12-ghl-workflows-overview-CEKqhJm6.webp",
+  "text": "Workflows Overview The CRM-side workflows list — the automat",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/13-customer-booked-appointment-trigger-CkYTyu5I.webp",
+  "text": "Booking Calendar Trigger The CRM workflow watching the booki",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/14-form-webhook-trigger-anQEaXGc.webp",
+  "text": "Form Webhook Trigger The CRM workflow firing on intake form ",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/15-n8n-project-workflows-list-Hi8dkhtm.webp",
+  "text": "n8n Project Overview The full workflow map for the project, ",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/16-supabase-leads-table-CAzmVlor.webp",
+  "text": "Leads Table (Database) Every lead logged to a persistent dat",
+  "target": "_blank"
+ },
+ {
+  "href": "/assets/17-slack-high-urgency-alerts-DAiHApIc.webp",
+  "text": "Slack Alerts High-urgency and low-confidence cases post dire",
+  "target": "_blank"
+ },
+ {
+  "href": "/#contact",
+  "text": "Let's talk",
+  "target": ""
+ }
+]

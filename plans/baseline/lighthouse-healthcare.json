@@ -1,0 +1,121 @@
+{
+  "url": "http://localhost:4173/case-studies/healthcare-front-desk",
+  "when": "2026-11-18T15:50:15.545Z",
+  "formFactor": "mobile (Lighthouse default: Moto G Power emulation, simulated slow 4G, 4x CPU)",
+  "runs": [
+    {
+      "performance": 55,
+      "accessibility": 98,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3573,
+      "cls": 0.016,
+      "tbtMs": 7580,
+      "fcpMs": 622,
+      "speedIndexMs": 6148,
+      "lcpElement": null,
+      "a11yFailing": [
+        {
+          "id": "landmark-one-main",
+          "title": "Document does not have a main landmark.",
+          "score": 0,
+          "items": [
+            {
+              "selector": "html.dark",
+              "snippet": "<html lang=\"en\" class=\"dark\">",
+              "explanation": "Fix all of the following:\n  Document does not have a main landmark"
+            }
+          ]
+        }
+      ],
+      "benchmarkIndex": 2178
+    },
+    {
+      "performance": 59,
+      "accessibility": 98,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3499,
+      "cls": 0.016,
+      "tbtMs": 7091,
+      "fcpMs": 609,
+      "speedIndexMs": 3792,
+      "lcpElement": null,
+      "a11yFailing": [
+        {
+          "id": "landmark-one-main",
+          "title": "Document does not have a main landmark.",
+          "score": 0,
+          "items": [
+            {
+              "selector": "html.dark",
+              "snippet": "<html lang=\"en\" class=\"dark\">",
+              "explanation": "Fix all of the following:\n  Document does not have a main landmark"
+            }
+          ]
+        }
+      ],
+      "benchmarkIndex": 2418.5
+    },
+    {
+      "performance": 59,
+      "accessibility": 98,
+      "seo": 100,
+      "bestPractices": 96,
+      "lcpMs": 3566,
+      "cls": 0.016,
+      "tbtMs": 6262,
+      "fcpMs": 657,
+      "speedIndexMs": 3591,
+      "lcpElement": null,
+      "a11yFailing": [
+        {
+          "id": "landmark-one-main",
+          "title": "Document does not have a main landmark.",
+          "score": 0,
+          "items": [
+            {
+              "selector": "html.dark",
+              "snippet": "<html lang=\"en\" class=\"dark\">",
+              "explanation": "Fix all of the following:\n  Document does not have a main landmark"
+            }
+          ]
+        }
+      ],
+      "benchmarkIndex": 2284.5
+    }
+  ],
+  "median": {
+    "performance": 59,
+    "accessibility": 98,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 3566,
+    "cls": 0.016,
+    "tbtMs": 7091,
+    "fcpMs": 622,
+    "speedIndexMs": 3792
+  },
+  "min": {
+    "performance": 55,
+    "accessibility": 98,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 3499,
+    "cls": 0.016,
+    "tbtMs": 6262,
+    "fcpMs": 609,
+    "speedIndexMs": 3591
+  },
+  "max": {
+    "performance": 59,
+    "accessibility": 98,
+    "seo": 100,
+    "bestPractices": 96,
+    "lcpMs": 3573,
+    "cls": 0.016,
+    "tbtMs": 7580,
+    "fcpMs": 657,
+    "speedIndexMs": 6148
+  }
+}

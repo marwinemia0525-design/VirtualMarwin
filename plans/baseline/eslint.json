@@ -1,0 +1,92 @@
+{
+  "tool": "eslint . (repo config)",
+  "files": 111,
+  "errors": 12,
+  "warnings": 8,
+  "perFile": {
+    "src/components/ThemeProvider.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/badge.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/button.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/command.tsx": {
+      "errors": 1,
+      "warnings": 0,
+      "rules": {
+        "error @typescript-eslint/no-empty-object-type": 1
+      }
+    },
+    "src/components/ui/form.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/navigation-menu.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/sidebar.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/sonner.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "src/components/ui/textarea.tsx": {
+      "errors": 1,
+      "warnings": 0,
+      "rules": {
+        "error @typescript-eslint/no-empty-object-type": 1
+      }
+    },
+    "src/components/ui/toggle.tsx": {
+      "errors": 0,
+      "warnings": 1,
+      "rules": {
+        "warn react-refresh/only-export-components": 1
+      }
+    },
+    "supabase/functions/mcp/index.ts": {
+      "errors": 9,
+      "warnings": 0,
+      "rules": {
+        "error no-var": 9
+      }
+    },
+    "tailwind.config.ts": {
+      "errors": 1,
+      "warnings": 0,
+      "rules": {
+        "error @typescript-eslint/no-require-imports": 1
+      }
+    }
+  }
+}

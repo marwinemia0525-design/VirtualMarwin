@@ -1,0 +1,103 @@
+Download CV
+ROI Calculator
+Back to portfolio
+CASE STUDY · AI CONTENT PIPELINE
+Drop a file in a folder. Approve the post on your phone.
+Posting consistently takes two kinds of work that do not scale together: writing on-voice captions, and actually getting media off a phone and onto the page on schedule. Most AI content tools solve half of that. They write the copy, you still touch every file and every post, and nothing stops you publishing something you never read. This pipeline closes both halves and keeps a human in front of the publish button.
+Draft
+Ready
+Posting
+Posted
+/* the whole system is this state machine */
+4workflows
+independent n8n workflows, one shared queue
+1queue
+a Google Sheet every step reads and writes
+2human gates
+review in the queue, then approve on Telegram
+4real bugs
+found and fixed before they made a bad post
+2paths proven
+approve and disapprove, both verified live
+THE PIPELINE
+Four workflows that never step on each other
+There is no orchestrator handing work down a chain. Four independent n8n workflows and one local routine share a single content queue, and each one only ever acts on rows in a specific state. Any step can be skipped, redone by hand, or run out of order, and the system still behaves, because the queue is the only thing they agree on.
+Drop a file
+Google Drive folder
+Watch
+daily, opens a Draft row
+Write
+AI copy plus hashtags
+Review
+human edits, sets Ready
+Approve
+Telegram, approve or not
+Publish
+Facebook Graph API
+Posted row
+real post id written back
+The AI steps can only ever produce a Draft. Nothing the automation writes can flip itself to Ready. That decision is always a person.
+WRITING THE COPY
+Two paths, because a video is not an image
+An image can be described by a vision model in the cloud. A video cannot, not honestly, because a caption written from thumbnails is a guess. So the video half runs locally against the real transcript and posts its result back to the cloud through a webhook.
+Images: cloud vision
+Runs daily in n8n
+Claude looks at the actual image and writes copy plus hashtags in a fixed voice. The prompt carries explicit rules against overclaiming: describe only what is visually verifiable, never imply a client engagement that does not exist, never invent a detail the image does not show. Those rules exist because an early run produced copy that read like paid client work. That is the exact line the hand-written drafts had always been careful not to cross.
+Video: local transcript
+Runs on the machine, returns over a webhook
+The hosted n8n instance has no speech model, so this half runs locally. It pulls the video down, transcribes it with faster-whisper (borrowed from my video editing pipeline), writes copy from what was actually said, and posts the result to an intake webhook that files it on the right queue row. Same voice rules, same review gate, same everything downstream.
+THE GATE
+Two human checkpoints, not one
+Every automated content system I have seen has one review step. This one has two, because they catch different things.
+1. Review in the queue
+The AI draft sits in the sheet. Read it, rewrite it, throw it out. Nothing moves until a person sets the row to Ready by hand.
+2. Approve on Telegram
+The publisher sends the exact final copy to Telegram and waits. Approve publishes it. Disapprove parks the row and moves on. Both outcomes are handled, so there is no dead end either way.
+Then, proof written back
+On success the real post id from the platform goes back into the queue. Every post is traceable to the row that produced it. On failure the row records why, and an alert goes out.
+The waiting step has a hard three day limit. An unanswered approval times out and resumes instead of holding an execution open forever with nothing visibly wrong.
+WHAT BROKE
+Four bugs caught before they could make a bad post
+Not one of these was caught by reading a status badge. Two of the four happened on runs that reported success outright. Every one was found by opening the saved output and checking what it actually said.
+The right id under the wrong field name
+Facebook's /photos response returns both id (the photo object) and post_id (the shape used everywhere else). The queue was saving id unconditionally, so every photo post recorded an id that pointed at nothing useful. Now it reads post_id first and falls back to id for the text path, which only ever returns the correct shape.
+A failure path that crashed instead of alerting
+Forcing a broken Drive link proved the download step had no error output wired. Instead of routing to the failure handler, it killed the whole execution, left the row stuck mid-publish, and sent no alert. That is the exact silent failure the design exists to prevent. Fixed, re-run, and confirmed on a real execution.
+A green run that wrote garbage
+The vision model returns a content block array, not a flat string. Reading it wrong produced the literal text [object Object] in the copy column on a run that reported success. Caught by opening the sheet and looking, not by trusting the status badge.
+A validator that passed and a runtime that did not
+A Sheets append step was missing its explicit column schema. It validated clean and failed only at runtime with a required-field error. Same bug had already been found and fixed in a sibling workflow days earlier, and this instance was missed. Fixed and verified with a real execution that queued two new files correctly.
+EXTENDING IT
+Multi-image posts, added without touching what already worked
+The system was built for single images and video first. Multi-image posts came later and needed three genuinely new things: file discovery that treats a folder of images as one post instead of several, a way to tell those queue items apart from every other kind, and a completely different publishing sequence (upload each image unpublished, collect the ids, then assemble one post from all of them).
+All of it went in as an isolated branch alongside the proven path. The single image and video routes were not modified. The biggest piece went through an independent review pass before deploying it, specifically to catch the class of bug listed above, which it did.
+And it is not proven yet
+It passes every offline check available: topology and node parameter validation against the platform's own schemas with zero errors, plus a syntax check on every line of code in it. None of that exercises the grouping logic, the accumulated state, or the platform calls against real data.
+So it is written down as unverified and it stays that way until a real multi-image post publishes. Rounding that up to "done" would be the same failure the whole system is designed against.
+HONEST STATUS
+Proven, and not yet proven
+Pulled directly from the live instance rather than from any changelog, because activation state on this project has drifted from what a document claimed more than once. Verified 30 July 2026.
+Text posts published for real, with the post id written back to the queue
+Photo posts published for real, after the post id bug was fixed
+Approve path verified on a live execution: post goes out, row marked Posted
+Disapprove path verified on a live execution: nothing publishes, row parked cleanly
+Failure path verified: a forced download error routes to the handler and alerts
+Video publishing is wired and statically checked, but has not published a real post yet
+Multi-image posts are built and pass every offline check, not yet deployed or run live
+The publisher reads as switched off right now, so nothing can post until someone turns it back on
+Self-built and self-run against my own page, which is why the status can be this specific. The same discipline shows up in every project here: documented bugs, an honest activation state, and a person in front of anything that goes live.
+THE STACK
+Built on ordinary parts
+n8n
+Google Sheets
+Google Drive
+Claude vision
+Groq
+faster-whisper
+Telegram approvals
+Facebook Graph API
+Claude Code as operator
+Nothing exotic. The value is not in the parts, it is in the state machine holding them together and in refusing to let any of them publish on their own.
+Want a review-gated pipeline for your business?
+The same architecture works for content, leads, invoices, or anything else where the work should be automatic but the decision to send it should not be. Swap the source, swap the destination, keep the gate.
+Book a free call

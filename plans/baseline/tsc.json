@@ -1,0 +1,9 @@
+{
+  "tool": "tsc --noEmit",
+  "tsconfig.app.json": {
+    "errors": 0
+  },
+  "tsconfig.node.json": {
+    "errors": 0
+  }
+}
