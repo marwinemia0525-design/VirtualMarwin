@@ -1,112 +1,51 @@
-import { Calendar, Eye, Sparkles } from "lucide-react";
 import marwinImage from "@/assets/marwin-emia.webp";
-import ghlLogo from "@/assets/ghl-logo.webp";
 
-const heroTools = [
-  { name: "GoHighLevel", imgSrc: ghlLogo },
-  { name: "n8n", iconUrl: "/icons/n8n.svg", label: "n8n" },
-  { name: "Make.com", iconUrl: "/icons/make.svg" },
-  { name: "Zapier", iconUrl: "/icons/zapier.svg" },
-];
+const CALENDLY = "https://calendly.com/marwinemia0525/30min";
+const CV = "https://drive.google.com/file/d/1NOHqD0ggnzztQSckx_rH-0Jvh3aC3yhU/view?usp=sharing";
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden min-h-[100svh] flex items-center justify-center">
-      <div className="container-narrow relative z-10 px-4 sm:px-6 md:px-12 pt-20 pb-8 sm:pt-24 sm:pb-12 md:pt-28 md:pb-16">
-        {/* Main hero content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          {/* Left side - Text */}
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full glass-panel text-accent mb-4 sm:mb-6">
-              <Sparkles size={12} className="text-accent" />
-              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider">AI Workflow & Automation Specialist</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            </div>
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 sm:pt-20 pb-14 sm:pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-10 lg:gap-14 items-start">
+        <div>
+          <h1 className="font-display font-extrabold leading-[1.02] text-[clamp(2.5rem,6vw,4.75rem)] tracking-[-0.02em]">
+            Automation judgment,
+            <br />
+            <span className="text-accent">earned on the floor.</span>
+          </h1>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-6xl font-extrabold leading-[1.1] mb-4 sm:mb-6 tracking-tight">
-              I Automate Businesses with{" "}
-              <span className="text-gradient glow-text">AI & Smart Workflows</span>
-            </h1>
+          <blockquote className="ops-measure mt-7 text-lg sm:text-xl leading-[1.7] text-muted-foreground">
+            "What sets me apart is where that instinct comes from: I spent 7+ years running full branch operations, budgets, staff, collections, and reporting, before I ever touched a workflow tool. I know what a business actually needs automated, because I used to be the one drowning in the manual version of the work."
+          </blockquote>
 
-            <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl mb-6 sm:mb-8 leading-relaxed">
-              Hi, I'm Marwin Emia, an AI & Workflow Automation Specialist. I design GoHighLevel, n8n, Make.com, and Zapier systems with AI integrations (ChatGPT, Claude, Gemini, Grok) that save time, streamline operations, and drive real business growth: systems that turn manual work into reliable, scalable processes.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
-              <a
-                href="https://calendly.com/marwinemia0525/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cta w-full sm:w-auto"
-                data-magnetic
-              >
-                <Calendar size={16} />
-                Book a Free Call
-              </a>
-              <a href="#automations" className="btn-secondary w-full sm:w-auto">
-                <Eye size={16} />
-                View Work
-              </a>
-            </div>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={CV} target="_blank" rel="noopener noreferrer" className="ops-btn ops-btn-solid">
+              Download CV
+            </a>
+            <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="ops-btn ops-btn-outline">
+              Book a Call
+            </a>
           </div>
 
-          {/* Right side - Photo */}
-          <div className="flex justify-center lg:justify-end lg:-mt-8 w-full">
-            <div className="flex flex-col items-center max-w-full">
-              <div className="relative mb-10 max-w-full">
-              <div className="w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem] rounded-2xl overflow-hidden border border-border shadow-lg relative z-10">
-                <img
-                  src={marwinImage}
-                  alt="Marwin G. Emia - AI Automation Specialist"
-                  loading="eager"
-                  decoding="async"
-                  {...({ fetchpriority: "high" } as Record<string, string>)}
-                  className="w-full h-full object-cover object-center"
-                  width={304}
-                  height={304}
-                />
-              </div>
-              <div 
-                aria-hidden
-                className="absolute -bottom-3 -right-3 w-48 h-48 xs:w-56 xs:h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-[22rem] lg:h-[22rem] xl:w-[24rem] xl:h-[24rem] rounded-2xl -z-0 pointer-events-none"
-                style={{ background: 'var(--gradient-accent)', opacity: 0.15 }}
-              />
-              {/* Badge under photo */}
-              <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-20 px-4 py-2 rounded-full bg-card/90 backdrop-blur-sm border border-border shadow-lg">
-                <p className="text-[10px] sm:text-xs font-semibold text-accent whitespace-nowrap">AI Workflow & Automation Specialist</p>
-              </div>
-              </div>
-
-              {/* Tool logos row */}
-              <div
-                className="flex items-center justify-center gap-6 sm:gap-8 px-5 py-3 rounded-2xl"
-                style={{ background: 'radial-gradient(ellipse at center, hsla(var(--accent), 0.06) 0%, transparent 70%)' }}
-              >
-                {heroTools.map((tool, i) => (
-                  <div
-                    key={tool.name}
-                    className="opacity-95 hover:opacity-100 hover:scale-[1.08] transition-all duration-300 hover:drop-shadow-[0_0_8px_hsla(var(--accent),0.4)]"
-                    title={tool.name}
-                  >
-                    {tool.imgSrc ? (
-                      <img src={tool.imgSrc} alt={tool.name} className="h-10 sm:h-14 w-auto object-contain" loading="lazy" />
-                    ) : tool.iconUrl ? (
-                      tool.label ? (
-                        <span className="flex items-center gap-1.5 sm:gap-2">
-                          <img src={tool.iconUrl} alt={tool.name} className="w-7 h-7 sm:w-9 sm:h-9" loading="lazy" />
-                          <span className="text-lg sm:text-2xl font-extrabold tracking-tight" style={{ color: "#EA4B71" }}>{tool.label}</span>
-                        </span>
-                      ) : (
-                        <img src={tool.iconUrl} alt={tool.name} className="w-11 h-11 sm:w-14 sm:h-14" loading="lazy" />
-                      )
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <p className="ops-mono mt-10 text-[11px] sm:text-xs tracking-wide leading-loose text-[hsl(var(--ink-faint))]">
+            50+ WORKFLOWS BUILT&nbsp;&nbsp;·&nbsp;&nbsp;2,600+ EXECUTIONS&nbsp;&nbsp;·&nbsp;&nbsp;N8N, GOHIGHLEVEL, MAKE.COM, ZAPIER
+          </p>
         </div>
 
+        <div className="justify-self-start lg:justify-self-end">
+          <div className="w-44 h-44 sm:w-56 sm:h-56 lg:w-72 lg:h-72 rounded-xl overflow-hidden border border-[color:var(--card-line)] shadow-[8px_8px_0_0_rgb(0_0_0/0.45),0_0_0_1px_hsl(var(--accent)/0.18)]">
+            <img
+              src={marwinImage}
+              alt="Marwin G. Emia - AI Automation Specialist"
+              loading="eager"
+              decoding="async"
+              {...({ fetchpriority: "high" } as Record<string, string>)}
+              className="w-full h-full object-cover object-center"
+              width={304}
+              height={304}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

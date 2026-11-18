@@ -106,7 +106,7 @@ const performance = [
 
 const CaseStudyHealthcareFrontDesk = () => {
   return (
-    <div className="relative z-10 min-h-screen bg-transparent text-foreground">
+    <div className="relative min-h-screen text-foreground">
       <div className="container-narrow px-4 sm:px-6 py-10 sm:py-16 max-w-5xl mx-auto">
         <Link
           to="/"
@@ -122,7 +122,7 @@ const CaseStudyHealthcareFrontDesk = () => {
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
             An AI front desk that answers, triages, and{" "}
-            <span className="text-gradient bg-gradient-to-r from-[hsl(var(--primary))] to-[hsl(var(--accent))] bg-clip-text text-transparent">
+            <span className="text-accent">
               books patients in thirty seconds.
             </span>
           </h1>
@@ -135,7 +135,7 @@ const CaseStudyHealthcareFrontDesk = () => {
         </header>
 
         {/* Execution trace */}
-        <div className="card-glass overflow-hidden mb-3 bg-card/80">
+        <div className="card-glass overflow-hidden mb-3">
           <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-loose overflow-x-auto">
             {trace.map((row) => (
               <div key={row.t} className="whitespace-nowrap">

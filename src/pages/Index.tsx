@@ -1,40 +1,35 @@
 import { lazy, Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import AnimatedBackground from "@/components/AnimatedBackground";
-import Reveal from "@/components/Reveal";
+import FeaturedCaseStudy from "@/components/FeaturedCaseStudy";
 
-// Below-the-fold sections are lazy loaded to keep the initial bundle small.
-
-const Automations = lazy(() => import("@/components/Automations"));
-const FeaturedCaseStudy = lazy(() => import("@/components/FeaturedCaseStudy"));
-const ToolsPlatforms = lazy(() => import("@/components/ToolsPlatforms"));
+// Phase 1 redesign: AnimatedBackground, Reveal, Automations, Experience,
+// AdditionalCertifications and ToolsPlatforms are unmounted, not deleted.
+// Nothing here starts at opacity 0: every section is visible on first paint.
 const About = lazy(() => import("@/components/About"));
-const Experience = lazy(() => import("@/components/Experience"));
 const Certifications = lazy(() => import("@/components/Certifications"));
-const AdditionalCertifications = lazy(() => import("@/components/AdditionalCertifications"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-transparent relative z-10">
-      <AnimatedBackground />
+    <div className="min-h-screen relative">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-card focus:text-foreground focus:px-4 focus:py-2 focus:rounded"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="relative z-10">
+      <main id="main">
         <Hero />
+        <FeaturedCaseStudy />
         <Suspense fallback={null}>
-          
-          <Reveal eager><FeaturedCaseStudy /></Reveal>
-          <Reveal><Automations /></Reveal>
-          <Reveal><About /></Reveal>
-          <Reveal><Experience /></Reveal>
-          <Reveal><Certifications /></Reveal>
-          <Reveal><AdditionalCertifications /></Reveal>
-          <Reveal><ToolsPlatforms /></Reveal>
-          <Reveal><Testimonials /></Reveal>
-          <Reveal><Contact /></Reveal>
+          <About />
+          <Certifications />
+          <Testimonials />
+          <Contact />
         </Suspense>
       </main>
       <Suspense fallback={null}>
