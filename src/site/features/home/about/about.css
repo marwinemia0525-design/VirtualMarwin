@@ -1,0 +1,192 @@
+/*
+ * Home About, "The floor". The cutout stands on a hairline
+ * floor; the lead overlaps its space. Below 761px of column the picture drops under the lead.
+ */
+
+.ab {
+  --s-gutter: clamp(16px, 3.5vw, 56px);
+  container-type: inline-size;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 128px) var(--s-gutter);
+  /* The phone top bar is sticky, so a jump to #about lands below it. */
+  scroll-margin-top: 56px;
+}
+@media (min-width: 1024px) {
+  .ab {
+    scroll-margin-top: 0;
+  }
+}
+
+.ab__lede {
+  margin: 18px 0 0;
+  max-width: 52ch;
+  color: var(--s-ink-2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ---------- The story beside the portrait ---------- */
+
+.ab__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: clamp(28px, 5cqi, 72px);
+  margin-top: clamp(40px, 7vh, 64px);
+  padding-top: clamp(28px, 5vh, 44px);
+  border-top: 1px solid var(--s-line-strong);
+}
+.ab__lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(19px, 1.9cqi, 26px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.ab__lead > span {
+  display: block;
+  margin-top: 1.1em;
+  color: var(--s-ink-2);
+  font-size: 0.82em;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+.ab__pic {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  justify-self: end;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-radius-xl);
+}
+.ab__pic > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+@media (max-width: 760px) {
+  .ab__stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ab__pic {
+    justify-self: start;
+    max-width: 320px;
+  }
+}
+
+/* ---------- Roles ---------- */
+
+.ab__roles {
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--s-line);
+}
+.ab__role {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--s-line);
+}
+.ab__role > b {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ab__role > span {
+  color: var(--s-ink-2);
+  font-size: 15px;
+}
+.ab__period {
+  color: var(--s-ink-3);
+  font-family: var(--s-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+@media (max-width: 760px) {
+  .ab__role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ab__cred-head {
+  margin: clamp(40px, 7vh, 64px) 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ab__cred-edu {
+  margin: 0 0 18px;
+  color: var(--s-ink-3);
+  font-family: var(--s-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.ab__creds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab__cred {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-radius-lg, 14px);
+  background: var(--s-surface);
+  color: var(--s-ink);
+  transition: border-color 0.2s;
+}
+a.ab__cred:hover {
+  border-color: var(--s-accent);
+}
+a.ab__cred:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+.ab__cred-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.ab__cred-copy > b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ab__cred-copy > small {
+  color: var(--s-ink-3);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ab__cred > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--s-ink-3);
+}
+
+.ab__role-desc {
+  grid-column: 1 / -1;
+  max-width: 78ch;
+  margin: 4px 0 0;
+  color: var(--s-ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+}

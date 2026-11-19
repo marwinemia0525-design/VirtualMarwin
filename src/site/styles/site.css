@@ -1,0 +1,83 @@
+/* Fonts for the new shell. Geist (variable) and IBM Plex Mono, both OFL, self-hosted. */
+@font-face { font-family: 'Geist'; src: url('/fonts/geist-var.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('/fonts/ibm-plex-mono-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+/*
+ * Shell styles. Scoped to .app so the legacy pages (ROI calculator, case studies), which render
+ * inside the shell, keep their own Tailwind typography.
+ */
+.app {
+  --s-font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --s-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--s-font-sans);
+  color: var(--s-ink);
+  min-height: 100dvh;
+  position: relative;
+}
+.app :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+.app :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-weight: 600;
+  transform: translateY(calc(-100% - 24px));
+  transition: transform var(--s-dur-fast) var(--s-ease-spring);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+}
+.app-main:focus {
+  outline: none;
+}
+
+/* Square outline button (the hero CTA). Fills with the accent on hover. */
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 30px;
+  border: 1px solid var(--s-line-strong);
+  color: var(--s-ink);
+  font-family: var(--s-font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.btn-line:hover {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+.btn-line svg {
+  transition: transform var(--s-dur-press) ease-out;
+}
+.btn-line:active svg {
+  transform: translate(2px, -2px);
+}
+
+html[data-scroll-locked='true'] {
+  overflow: hidden;
+}
+.only-light {
+  display: none;
+}
