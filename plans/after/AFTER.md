@@ -23,9 +23,13 @@ Branch `redesign/phase-1`. Same method and limits as `plans/baseline/BASELINE.md
 - Testimonials: all text lines present. Not carried over: the three avatar initials (KRV, AL, RC), which were decoration.
 - Healthcare page body: 123 lines vs 125 baseline. The only difference is the two floating widget labels `Download CV` and `ROI Calculator` (FloatingCV and FloatingROI are unmounted). 0 changes to page text.
 - The other six case study pages: same two floating labels gone, nothing else.
-- Added copy I wrote (no dashes): section sub line "Case studies and live infrastructure, filtered by who needs to see them first.", heading "Systems in Production", filter labels, audience and tool chips, the n8n instance card text, hero proof line.
+- Added copy I wrote (no dashes): section sub line "Case studies and live infrastructure, filtered by who needs to see them first.", heading "Systems in Production", filter labels, audience and tool chips, hero proof line.
 - Dashes: no new en or em dash written. Carried over unchanged from existing data: `2025 — Present`, `2017 — 2024`, seven certification titles, and the RJ Villamer role line.
 
 ## Fix made during gating
 
 First Healthcare run showed CLS 0.208 (baseline 0.016): the Exo 2 700 heading swapped in late and re-wrapped the page. Added a preload for `exo-2-latin-700-normal.woff2` in `index.html`. After the fix: Healthcare CLS 0.013. Counts as one gate attempt that did not fail the Phase 1 gate list (the CLS gate applies to the homepage).
+
+## Update
+
+The Self-Hosted n8n Instance card and its Render link were removed after Marwin confirmed there is no live Render instance. The grid now holds the 7 case studies. `OpsDiagram` keeps an unused `pulse` variant.

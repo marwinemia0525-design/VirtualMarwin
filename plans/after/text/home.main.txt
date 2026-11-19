@@ -9,7 +9,7 @@ Case studies and live infrastructure, filtered by who needs to see them first.
 All
 For Recruiters
 For Clients
-8 systems shown.
+7 systems shown.
 Inbound Call (Vapi)
 AI Qualifies Lead
 Book or Transfer
@@ -73,11 +73,6 @@ VAPI + GHL
 Voice AI call data into the CRM, without duplicates
 A Vapi to GoHighLevel sync in n8n that searches by phone before it writes, so a repeat caller updates their existing record instead of becoming a second one. Handles transfers, blocked caller ID, and payloads too incomplete to safely store.
 Read the case study
-RECRUITER
-INFRASTRUCTURE
-Self-Hosted n8n Instance
-Live production, self-hosted on Render. Not a sandbox demo: a real instance I run and maintain myself.
-Open the live instance
 AI Workflow & Automation Specialist
 Automation Consultant for Agencies & Service Businesses
 I'm Marwin Emia, an AI & Workflow Automation Specialist building multi-step pipelines with n8n, Make.com, Zapier, GoHighLevel, and AI integrations (ChatGPT, Claude, Gemini, Grok), from lead capture flows and CRM automations to full operational systems.

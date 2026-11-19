@@ -80,8 +80,6 @@ const caseStudies: SystemCard[] = [
   },
 ];
 
-const N8N_URL = "https://n8n-automatewithmarwin2026-30r8.onrender.com/";
-
 const filters: { value: Audience; label: string }[] = [
   { value: "all", label: "All" },
   { value: "recruiter", label: "For Recruiters" },
@@ -91,11 +89,10 @@ const filters: { value: Audience; label: string }[] = [
 const FeaturedCaseStudy = () => {
   const [filter, setFilter] = useState<Audience>("all");
 
-  const n8nVisible = filter === "all" || filter === "recruiter";
   const visibleCases = caseStudies.filter(
     (c) => filter === "all" || c.audience.split(" ").includes(filter),
   );
-  const count = visibleCases.length + (n8nVisible ? 1 : 0);
+  const count = visibleCases.length;
 
   return (
     <section id="case-study" className="border-t border-[color:var(--hairline)] max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
@@ -157,34 +154,6 @@ const FeaturedCaseStudy = () => {
             </div>
           </article>
         ))}
-
-        {n8nVisible && (
-          <article className="ops-card relative overflow-hidden flex flex-col">
-            <div className="ops-card-media">
-              <div className="aspect-video">
-                <OpsDiagram kind="pulse" />
-              </div>
-            </div>
-            <div className="p-5 sm:p-6 flex flex-col flex-1">
-              <div className="flex flex-wrap gap-1.5 mb-3" aria-hidden="true">
-                <span className="ops-chip">RECRUITER</span>
-                <span className="ops-chip">INFRASTRUCTURE</span>
-              </div>
-              <h3 className="font-display font-bold text-lg">Self-Hosted n8n Instance</h3>
-              <p className="mt-3 text-sm leading-[1.65] text-muted-foreground flex-1">
-                Live production, self-hosted on Render. Not a sandbox demo: a real instance I run and maintain myself.
-              </p>
-              <a
-                href={N8N_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ops-link mt-4 inline-flex items-center gap-1 text-sm font-semibold after:absolute after:inset-0 after:content-['']"
-              >
-                Open the live instance
-              </a>
-            </div>
-          </article>
-        )}
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:4173",
-  "when": "2026-11-18T16:09:55.480Z",
+  "base": "http://localhost:4177",
+  "when": "2026-11-19T02:10:39.869Z",
   "routes": {
     "/": {
       "390": {
@@ -14,7 +14,7 @@
         "cursorNoneElements": 0,
         "scrollWidth": 390,
         "clientWidth": 390,
-        "docHeight": 11049,
+        "docHeight": 10603,
         "canvasCount": 0,
         "horizontalOverflow": false,
         "consoleErrors": [
