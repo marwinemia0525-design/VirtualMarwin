@@ -1,5 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { CALENDLY } from "@/site/components/case/Case";
 
 const NotFound = () => {
   const location = useLocation();
@@ -19,14 +21,14 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="flex min-h-[70svh] items-center justify-center px-6">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-6 text-lg text-muted-foreground">Page not found.</p>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link to="/#work" className="btn-line">See the case studies</Link>
-          <a href="https://calendly.com/marwinemia0525/30min" target="_blank" rel="noopener noreferrer" className="btn-line">Book a call</a>
-        </div>
+    <div className="cx nf">
+      <h1 className="nf__code">404</h1>
+      <p className="nf__text">Page not found.</p>
+      <div className="nf__actions">
+        <Link to="/#work" className="btn-line cx-btn-line">See the case studies</Link>
+        <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="cx-btn">
+          Book a call <ArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </div>
   );

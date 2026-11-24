@@ -3,7 +3,7 @@ import RouteProgress from "@/components/RouteProgress";
 import { lazy, Suspense, type ReactNode } from "react";
 import { AppShell } from "@/site/app/AppShell";
 import { HomePage } from "@/site/features/home/HomePage";
-import NotFound from "./pages/NotFound";
+const NotFound = lazy(() => import("./pages/NotFound"));
 const RoiCalculator = lazy(() => import("./pages/RoiCalculator"));
 const CaseStudyDwinVideo = lazy(() => import("./pages/CaseStudyDwinVideo"));
 const CaseStudyReceptionist = lazy(() => import("./pages/CaseStudyReceptionist"));

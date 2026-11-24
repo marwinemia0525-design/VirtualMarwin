@@ -1,0 +1,447 @@
+/*
+ * WireMap: the case study system diagrams. Nodes are 1px --s-line boxes on --s-surface, Geist titles,
+ * Plex Mono labels at 12px. The main path is the only accent: its connectors are blue, and a small
+ * packet runs along it once when the diagram scrolls into view (never under reduced motion).
+ * Desktop: rows that wrap inside the column. Phones (< 640px): one vertical run, branches indented.
+ */
+
+.wm {
+  --wm-gap: 14px;
+  --wm-line: var(--s-line-strong);
+  --wm-main: color-mix(in srgb, var(--s-accent) 80%, transparent);
+  margin: 0;
+}
+.wm ol,
+.wm ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wm-lanes {
+  display: grid;
+  gap: 26px;
+}
+.wm-lane__title {
+  margin-bottom: 12px;
+  color: var(--s-ink-3);
+  font-family: var(--cx-mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* ---------- sequences ---------- */
+.wm-seq {
+  display: flex;
+  align-items: center;
+}
+.wm-seq--main {
+  flex-wrap: wrap;
+  row-gap: 18px;
+}
+.wm-item {
+  display: flex;
+  align-items: center;
+  flex: 1 1 168px;
+  min-width: 0;
+}
+.wm-seq--main > .wm-item {
+  flex: 1 1 calc(100% * var(--wm-s, 1) / var(--wm-cols, 4) - 1px);
+}
+@container (max-width: 820px) {
+  .wm-seq--main > .wm-item {
+    flex-basis: calc(100% * min(var(--wm-s, 1), var(--wm-cols-md, 3)) / var(--wm-cols-md, 3) - 1px);
+  }
+}
+.wm-seq--branch > .wm-item {
+  flex: 1 1 0;
+}
+.wm-nodewrap {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+.wm-item--split > .wm-nodewrap {
+  flex: 0.65 1 0;
+}
+.wm-seq--branch .wm-node {
+  padding: 10px 11px 11px;
+}
+.wm-item--split > .wm-branches {
+  flex: var(--wm-bs, 1) 1 0;
+}
+
+/* ---------- edges ---------- */
+.wm-edge {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0 2px;
+}
+.wm-edge.has-label {
+  min-width: 44px;
+}
+.wm-edge__label {
+  margin-bottom: 5px;
+  padding: 0 4px;
+  color: var(--s-ink-3);
+  font-family: var(--cx-mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.wm-edge__line {
+  position: relative;
+  display: block;
+  height: 1px;
+  min-width: 24px;
+  background: var(--wm-line);
+}
+.wm-edge__line::before {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  border-left: 6px solid var(--wm-line);
+  border-top: 3.5px solid transparent;
+  border-bottom: 3.5px solid transparent;
+}
+.wm-edge.is-main .wm-edge__line {
+  background: var(--wm-main);
+}
+.wm-edge.is-main .wm-edge__line::before {
+  border-left-color: var(--wm-main);
+}
+.wm-edge.is-main .wm-edge__label {
+  color: var(--s-ink-2);
+}
+/* The packet. */
+.wm-edge__line::after {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--s-accent-ink);
+  box-shadow: 0 0 0 3px rgb(125 179 232 / 0.18);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wm.is-live .wm-edge.is-main .wm-edge__line::after {
+    animation: wm-packet-x 520ms ease-in-out calc(var(--i, 0) * 300ms + 150ms) 1 both;
+  }
+}
+@keyframes wm-packet-x {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+/* ---------- nodes ---------- */
+.wm-node {
+  padding: 11px 13px 12px;
+  border: 1px solid var(--s-line);
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface);
+}
+.wm-node__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.legacy .wm-node__icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin-top: 3px;
+  color: var(--s-ink-3);
+}
+.wm-node.is-ai .wm-node__icon,
+.wm-node.is-trigger .wm-node__icon {
+  color: var(--s-accent-ink);
+}
+.wm-node__title {
+  min-width: 0;
+  color: var(--s-ink);
+  font-family: var(--cx-sans, 'Geist', system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.wm-seq--branch .wm-node__title {
+  font-size: 13px;
+}
+.wm-node__sub {
+  margin-top: 5px;
+  color: var(--s-ink-3);
+  font-family: var(--cx-mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.wm-node.is-decision {
+  border-color: var(--s-line-strong);
+  background: var(--s-surface-2);
+}
+.wm-node.is-output {
+  border-color: var(--s-line-strong);
+}
+.wm-node.is-pending {
+  border: 1px dashed var(--s-line-strong);
+  background: transparent;
+}
+.wm-node.is-pending .wm-node__title {
+  color: var(--s-ink-2);
+}
+.wm-node__pending,
+.wm-exit__pending {
+  display: block;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--s-line-strong);
+  color: var(--s-ink-2);
+  font-family: var(--cx-mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Side exits under a node (dropped events, parked rows, not-live paths). */
+.wm-exits {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px !important;
+}
+.wm-exit {
+  position: relative;
+  margin-left: 14px;
+  padding: 6px 10px;
+  border: 1px dashed var(--s-line-strong);
+  border-radius: var(--s-radius-sm);
+  color: var(--s-ink-3);
+  font-family: var(--cx-mono, 'IBM Plex Mono', ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.wm-exit::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: -11px;
+  width: 9px;
+  height: calc(50% + 11px);
+  border-left: 1px solid var(--wm-line);
+  border-bottom: 1px solid var(--wm-line);
+  border-bottom-left-radius: 4px;
+}
+
+/* ---------- branches ---------- */
+.wm-branches {
+  position: relative;
+  display: flex;
+  flex: 2 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin-left: var(--wm-gap);
+}
+.wm-branches::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--wm-gap) * -1);
+  top: 50%;
+  width: var(--wm-gap);
+  height: 1px;
+  background: var(--wm-line);
+}
+.wm-item--group > .wm-branches {
+  flex: 1 1 auto;
+}
+.wm-item--group:first-child > .wm-branches {
+  margin-left: 0;
+}
+.wm-item--group:first-child > .wm-branches::before {
+  display: none;
+}
+.wm-branch {
+  position: relative;
+  min-width: 0;
+}
+.wm-branch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: -10px;
+  width: 1px;
+  background: var(--wm-line);
+}
+.wm-branch:first-child::before {
+  top: 50%;
+}
+.wm-branch:last-child::before {
+  bottom: 50%;
+}
+.wm-branch:only-child::before {
+  display: none;
+}
+.wm-item--group:first-child .wm-branch::before {
+  display: none;
+}
+.wm-item--group:first-child .wm-seq--branch > .wm-item:first-child > .wm-edge {
+  display: none;
+}
+/* Rejoin: a bar on the right gathers the branches back into the next step. */
+.wm-item:not(:last-child) > .wm-branches {
+  margin-right: var(--wm-gap);
+}
+.wm-item:not(:last-child) > .wm-branches > .wm-branch::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--wm-gap) * -1);
+  top: 0;
+  bottom: -10px;
+  width: 1px;
+  background: var(--wm-line);
+}
+.wm-item:not(:last-child) > .wm-branches > .wm-branch:first-child::after {
+  top: 50%;
+}
+.wm-item:not(:last-child) > .wm-branches > .wm-branch:last-child::after {
+  bottom: 50%;
+}
+.wm-item:not(:last-child) > .wm-branches > .wm-branch:only-child::after {
+  top: 50%;
+  bottom: auto;
+  height: 1px;
+}
+.wm-item:not(:last-child) > .wm-branches .wm-seq--branch::after {
+  content: '';
+  flex: 0 0 var(--wm-gap);
+  height: 1px;
+  margin-right: calc(var(--wm-gap) * -1);
+  background: var(--wm-line);
+}
+
+.wm-caption {
+  margin-top: 16px;
+}
+
+/* ---------- phones: one vertical run ---------- */
+@media (max-width: 639.98px) {
+  .wm-seq,
+  .wm-seq--main {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    row-gap: 0;
+  }
+  .wm-item,
+  .wm-seq--main > .wm-item,
+  .wm-item--split,
+  .wm-item--group,
+  .wm-seq--branch > .wm-item,
+  .wm-nodewrap,
+  .wm-item--split > .wm-nodewrap,
+  .wm-item--split > .wm-branches,
+  .wm-item--group > .wm-branches {
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .wm-edge,
+  .wm-edge.has-label {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 30px;
+    padding: 0 0 0 18px;
+  }
+  .wm-edge__label {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .wm-edge__line {
+    width: 1px;
+    height: 30px;
+    min-width: 0;
+    align-self: stretch;
+    min-height: 30px;
+  }
+  .wm-edge__line::before {
+    right: auto;
+    left: -3px;
+    top: auto;
+    bottom: -1px;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 6px solid var(--wm-line);
+    border-bottom: 0;
+  }
+  .wm-edge.is-main .wm-edge__line::before {
+    border-left-color: transparent;
+    border-top-color: var(--wm-main);
+  }
+  .wm-edge__line::after {
+    left: -2.5px;
+    top: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wm.is-live .wm-edge.is-main .wm-edge__line::after {
+      animation-name: wm-packet-y;
+    }
+  }
+  .wm-branches {
+    margin: 0 0 0 18px;
+    gap: 0;
+  }
+  .wm-branches::before,
+  .wm-item:not(:last-child) > .wm-branches > .wm-branch::after,
+  .wm-item:not(:last-child) > .wm-branches .wm-seq--branch::after {
+    display: none;
+  }
+  .wm-item:not(:last-child) > .wm-branches {
+    margin-right: 0;
+  }
+  .wm-item--group:first-child > .wm-branches {
+    margin-left: 0;
+  }
+  .wm-branch {
+    padding: 0 0 8px 14px;
+  }
+  .wm-branch::before,
+  .wm-branch:first-child::before,
+  .wm-branch:last-child::before {
+    top: 0;
+    bottom: 0;
+    display: block;
+  }
+  .wm-item--group:first-child .wm-branch {
+    padding-left: 0;
+  }
+  .wm-item--group:first-child .wm-seq--branch > .wm-item:first-child > .wm-edge {
+    display: none;
+  }
+  .wm-item--group:first-child .wm-branch + .wm-branch {
+    padding-top: 8px;
+  }
+}
+@keyframes wm-packet-y {
+  0% { top: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: calc(100% - 6px); opacity: 0; }
+}
