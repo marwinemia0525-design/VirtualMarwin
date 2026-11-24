@@ -75,6 +75,51 @@
   transform: translate(2px, -2px);
 }
 
+/* Solid accent button: the primary action (Book a call). 48px tall. */
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--s-radius-sm);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 10px 30px -12px rgb(45 120 194 / 0.7);
+  transition:
+    background-color 160ms ease,
+    box-shadow 200ms ease,
+    transform var(--s-dur-press) ease-out;
+}
+.btn-solid:hover {
+  background: #2668aa;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 14px 36px -12px rgb(45 120 194 / 0.85);
+}
+.btn-solid:active {
+  transform: scale(0.98);
+}
+.btn-solid:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 3px;
+}
+
+/* Visually hidden, still read (the Tailwind utility is not generated for src/site). */
+.app .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 html[data-scroll-locked='true'] {
   overflow: hidden;
 }

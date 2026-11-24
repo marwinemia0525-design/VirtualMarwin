@@ -38,6 +38,35 @@
   white-space: nowrap;
 }
 
+/* The primary action, always one tap away on phones. 40px tall; the hit area reaches 48. */
+.mb-bar__book {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--s-radius-sm);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.mb-bar__book::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+.mb-bar__book:active {
+  transform: scale(0.97);
+}
+.mb-bar__book:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+}
+
 .mb-bar__btn {
   display: grid;
   flex: none;

@@ -1,4 +1,5 @@
-import { ArrowUpRight } from '@/site/lib/icons'
+import { useState } from 'react'
+import { ArrowUpRight, CaretDown } from '@/site/lib/icons'
 import { aboutSection, roles } from '@/site/content/about'
 import { credentials, credentialsSection } from '@/site/content/credentials'
 import './about.css'
@@ -9,6 +10,7 @@ import './about.css'
  */
 export function AboutSection() {
   const s = aboutSection
+  const [allCreds, setAllCreds] = useState(false)
   return (
     <section id="about" className="ab" aria-labelledby="ab-title">
       <header>
@@ -41,9 +43,9 @@ export function AboutSection() {
 
       <h3 className="ab__cred-head">{credentialsSection.title}</h3>
       <p className="ab__cred-edu">{credentialsSection.education}</p>
-      <ul className="ab__creds">
-        {credentials.map((c) => (
-          <li key={c.title}>
+      <ul id="ab-creds" className="ab__creds" data-all={allCreds || undefined}>
+        {credentials.map((c, i) => (
+          <li key={c.title} className={i >= 4 ? 'ab__cred-more' : undefined}>
             {c.href ? (
               <a className="ab__cred" href={c.href} target="_blank" rel="noopener noreferrer">
                 <span className="ab__cred-copy">
@@ -63,6 +65,11 @@ export function AboutSection() {
           </li>
         ))}
       </ul>
+      {/* Phones show the first four; the rest wait behind this button. Wide screens show all 16. */}
+      <button type="button" className="ab__more" aria-expanded={allCreds} aria-controls="ab-creds" onClick={() => setAllCreds((v) => !v)}>
+        {allCreds ? 'Show fewer' : `Show all ${credentials.length}`}
+        <CaretDown size={16} aria-hidden />
+      </button>
     </section>
   )
 }

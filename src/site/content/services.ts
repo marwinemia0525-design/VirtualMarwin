@@ -1,64 +1,70 @@
 import type { Service } from './schema'
 
 /**
- * The Home Services section: a stack of cards dealt onto a pile as the page scrolls.
- * The service areas are the ones listed on the site and in the project notes. Every card points at
- * the case study that shows the work.
+ * The Home Services section: five compact cards (outcome first, service as the tag), each with a
+ * three-step flow, a link to the case study that shows the work and a link to book a call. Then the
+ * "How we work" strip. No pricing on purpose.
  */
 export const servicesSection = {
   eyebrow: 'Services',
   titleThin: 'Pick one',
   titleBold: 'or stack a few.',
+  lede: 'Five kinds of work I take on. Each one links to a build that shows it.',
   explore: 'See the work',
-  /** The case study each card opens, by service id. */
-  work: {
-    crm: '/case-studies/vapi-ghl-sync',
-    workflows: '/case-studies/content-pipeline',
-    agents: '/case-studies/ai-receptionist',
-    documents: '/case-studies/invoice-reconciliation',
-    cloud: '/case-studies/dwinvideo',
-  } as Record<string, string>,
+  book: 'Book a call',
+  help: {
+    title: 'Not sure where to start?',
+    body: 'Tell me which task eats your week. On a short call we map it and I tell you what to automate first.',
+    cta: 'Book a free 30 min call',
+  },
+  howTitle: 'How we work',
+  how: ['30 min call to map the manual work', 'Fixed quote and scope in writing', 'Build, test on real data, hand over with notes'],
 }
 
 export const services: Service[] = [
   {
     id: 'crm',
-    title: 'CRM automation',
-    summary: 'Pipelines, tags, forms and follow-up built in GoHighLevel, so every lead lands somewhere and gets a reply.',
-    outcome: 'Leads that do not slip',
-    bullets: ['Lead capture and routing', 'Duplicate-safe contact sync', 'Staff alerts that say what to do next'],
+    title: 'Leads that do not slip',
+    tag: 'CRM automation',
+    summary: 'Pipelines, tags, forms and follow-up in GoHighLevel, so every lead lands in one place and gets a reply.',
+    flow: ['Form or call', 'Dedupe in CRM', 'Staff alerted'],
     tools: [{ name: 'GoHighLevel' }, { name: 'n8n' }, { name: 'Vapi' }],
+    work: '/case-studies/vapi-ghl-sync',
   },
   {
     id: 'workflows',
-    title: 'End-to-end workflows',
-    summary: 'Workflows in n8n, Make.com and Zapier that connect the tools a team already uses.',
-    outcome: 'Less manual hand-off',
-    bullets: ['Approval steps where a person decides', 'Logs you can check', 'Documented so it can be maintained'],
+    title: 'Less manual hand-off',
+    tag: 'End-to-end workflows',
+    summary: 'Workflows in n8n, Make.com and Zapier that connect the tools your team already uses, with logs you can check.',
+    flow: ['Trigger', 'Person approves', 'Done + logged'],
     tools: [{ name: 'n8n' }, { name: 'Make.com' }, { name: 'Zapier' }],
+    work: '/case-studies/content-pipeline',
   },
   {
     id: 'agents',
-    title: 'Chatbots and AI agents',
-    summary: 'Voice and chat agents that answer, qualify and book, with a handoff to a person when needed.',
-    outcome: 'Answered at any hour',
-    bullets: ['Voice and chat intake', 'Real calendar booking', 'Escalation to a human'],
+    title: 'Answered at any hour',
+    tag: 'Chatbots and AI agents',
+    summary: 'Voice and chat agents that answer, qualify and book, then hand off to a person when it matters.',
+    flow: ['Call or chat', 'AI qualifies', 'Booked or transferred'],
     tools: [{ name: 'Vapi' }, { name: 'Claude' }, { name: 'OpenAI' }],
+    work: '/case-studies/ai-receptionist',
   },
   {
     id: 'documents',
-    title: 'Document extraction',
-    summary: 'AI that reads invoices, payment screenshots and forms, then writes clean rows to your sheets or CRM.',
-    outcome: 'Fewer typed-in numbers',
-    bullets: ['Matching against a ledger', 'Named exceptions, not vague errors', 'An audit log of what changed'],
+    title: 'Fewer typed-in numbers',
+    tag: 'Document extraction',
+    summary: 'AI reads invoices, payment screenshots and forms, then writes clean rows to your sheets or CRM.',
+    flow: ['Invoice in', 'Matched to ledger', 'Exception named'],
     tools: [{ name: 'n8n' }, { name: 'Google Sheets' }, { name: 'OpenAI' }],
+    work: '/case-studies/invoice-reconciliation',
   },
   {
-    id: 'cloud',
-    title: 'Cloud organization',
-    summary: 'Google Drive and Dropbox structures with naming rules and folder triggers that start the work.',
-    outcome: 'Files where they belong',
-    bullets: ['Folder and naming standards', 'Drop-a-file triggers', 'Handover notes'],
+    id: 'files',
+    title: 'Files where they belong',
+    tag: 'File and folder automation',
+    summary: 'Drop a file in a folder and the work starts: renamed, sorted, logged.',
+    flow: ['File dropped', 'Renamed + sorted', 'Logged'],
     tools: [{ name: 'Google Drive' }, { name: 'Dropbox' }, { name: 'n8n' }],
+    work: '/case-studies/dwinvideo',
   },
 ]

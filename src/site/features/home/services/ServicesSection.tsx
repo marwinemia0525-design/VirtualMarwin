@@ -1,71 +1,78 @@
-import { useRef, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from '@/site/lib/icons'
-import { services, servicesSection } from '@/site/content/services'
-import { useScrollScene } from '@/site/hooks/use-scroll-scene'
-import { servicesScene } from './services-scene'
+import { ArrowRight, ArrowUpRight, CalendarCheck } from '@/site/lib/icons'
+import { services, servicesSection as s } from '@/site/content/services'
+import { links } from '@/site/content/site'
 import './services.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /**
- * Services, "Card stack". The heading holds while the five service
- * cards are dealt onto a pile: each card slides up and settles a few pixels below the one before,
- * which sinks back (scale) and dims under it, so a thin edge of every earlier card stays in view.
- * Phones: the same pile on native CSS sticky, without the sink. Reduced motion: a plain stack.
- * Every card opens the Work chapter that shows that service.
+ * Services: five compact cards, outcome first, each with its three-step flow and two ways forward
+ * (the case study that shows the work, or a call). A sixth cell catches the unsure visitor. Then the
+ * "How we work" strip. A grid, not a scroll pile: it reads at a glance and stays short.
  */
 export function ServicesSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  useScrollScene(sectionRef, servicesScene)
-
   return (
-    <section ref={sectionRef} id="services" className="sv" aria-labelledby="services-title">
+    <section id="services" className="sv" aria-labelledby="services-title">
       <header className="sv__head">
-        <p className="sv__eyebrow">
-          {servicesSection.eyebrow}
-          <span className="sv__rule" aria-hidden>
-            <i data-sv-rule />
-          </span>
-        </p>
-        <h2 id="services-title" className="sv__title">
-          <span>{servicesSection.titleThin}</span> <b>{servicesSection.titleBold}</b>
+        <p className="wk-eyebrow">{s.eyebrow}</p>
+        <h2 id="services-title" className="wk-title">
+          <span>{s.titleThin}</span> <span className="wk-title__bold">{s.titleBold}</span>
         </h2>
+        <p className="sv__lede">{s.lede}</p>
       </header>
-      <ol className="sv__stack">
+
+      <ul className="sv__grid">
         {services.map((service, i) => (
-          <li key={service.id} className="sv__item" style={{ '--s-i': i } as CSSProperties}>
-            <Link
-              to={servicesSection.work[service.id] ?? '/#work'}
-              className="sv__card"
-              data-card
-            >
-              <span className="sv__top">
-                <span className="sv__index">
-                  {pad(i + 1)}
-                  <span>{service.outcome}</span>
-                </span>
-                <span className="sv__tags">
-                  {service.tools.map((tool) => (
-                    <span key={tool.name}>{tool.name}</span>
-                  ))}
-                </span>
-              </span>
-              <span className="sv__name">{service.title}</span>
-              <span className="sv__desc">
-                {service.summary} {service.bullets.join('. ')}.
-              </span>
-              <span className="sv__explore">
-                {servicesSection.explore}
+          <li key={service.id} className="sv__card">
+            <p className="sv__top">
+              <span className="sv__index">{pad(i + 1)}</span>
+              <span className="sv__tag">{service.tag}</span>
+            </p>
+            <h3 className="sv__name">{service.title}</h3>
+            <p className="sv__desc">{service.summary}</p>
+            <ol className="sv__flow" aria-label="How it runs">
+              {service.flow.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <p className="sv__tools">{service.tools.map((t) => t.name).join(' · ')}</p>
+            <div className="sv__links">
+              <Link to={service.work} className="sv__link">
+                {s.explore}
+                <span className="sr-only">: {service.tag}</span>
+                <ArrowRight size={14} weight="bold" aria-hidden />
+              </Link>
+              <a href={links.calendly} target="_blank" rel="noopener noreferrer" className="sv__link sv__link--quiet">
+                {s.book}
+                <span className="sr-only"> about {service.tag.toLowerCase()} (opens in a new tab)</span>
                 <ArrowUpRight size={14} weight="bold" aria-hidden />
-              </span>
-              <span className="sv__dim" aria-hidden />
-            </Link>
+              </a>
+            </div>
           </li>
         ))}
-        {/* Room for the finished pile to hold (services.css .sv__tail): sticky range ends at the list's content box. */}
-        <li className="sv__tail" aria-hidden />
-      </ol>
+        <li className="sv__card sv__card--help">
+          <h3 className="sv__name">{s.help.title}</h3>
+          <p className="sv__desc">{s.help.body}</p>
+          <a href={links.calendly} target="_blank" rel="noopener noreferrer" className="btn-solid sv__cta">
+            <CalendarCheck size={18} aria-hidden />
+            {s.help.cta}
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+
+      <div className="sv__how">
+        <h3 className="sv__how-title">{s.howTitle}</h3>
+        <ol className="sv__how-steps">
+          {s.how.map((step, i) => (
+            <li key={step}>
+              <span className="sv__how-num">{pad(i + 1)}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }

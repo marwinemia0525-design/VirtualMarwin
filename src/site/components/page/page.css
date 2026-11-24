@@ -16,6 +16,7 @@
    the other Home heads, no hairline after the eyebrow. The phone top bar is sticky, so a jump to
    the section lands below it. */
 .pg--section {
+  padding-block: clamp(56px, 8vh, 96px);
   scroll-margin-top: 56px;
 }
 .pg--section .pg-eyebrow {

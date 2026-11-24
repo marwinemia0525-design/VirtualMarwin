@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { List, X } from '@/site/lib/icons'
 import { useShell } from '@/site/app/shell-context'
 import { pages } from '@/site/app/routes'
-import { site } from '@/site/content/site'
+import { links, site } from '@/site/content/site'
 import { SidebarPanel } from '@/site/components/sidebar/SidebarPanel'
 import { BrandMark } from '@/site/components/brand/BrandMark'
 import { useSwipeToClose } from './use-swipe-to-close'
@@ -51,6 +51,10 @@ export function MobileNav() {
       <header className="mb-bar">
         <BrandMark className="mb-bar__mark" />
         <span className="mb-bar__title">{current?.label ?? site.brand}</span>
+        <a className="mb-bar__book" href={links.calendly} target="_blank" rel="noopener noreferrer">
+          Book a call
+          <span className="sr-only">(opens in a new tab)</span>
+        </a>
         <button
           ref={menuButtonRef}
           type="button"

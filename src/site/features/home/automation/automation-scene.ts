@@ -14,7 +14,8 @@ const SETTLE = 0.05 // after a build, its bright contour settles back over this 
  * shows the finished diagram and this scene does not run.
  */
 export const automationScene: ScrollScene = (root, { reduce }) => {
-  if (reduce) return
+  // Reduced motion: the finished diagram. Phones show the stage list instead of the diagram (automation.css).
+  if (reduce || window.matchMedia('(max-width: 767px)').matches) return
   root.setAttribute('data-live', '')
   const q = <T extends Element>(sel: string) => Array.from(root.querySelectorAll<T>(sel))
   const time = (el: Element) => ({ a: Number(el.getAttribute('data-a')), b: Number(el.getAttribute('data-b')) })
@@ -52,7 +53,7 @@ export const automationScene: ScrollScene = (root, { reduce }) => {
       const settle = clamp01((p - n.b) / SETTLE)
       n.contour.style.strokeDashoffset = String(1 - t)
       n.contour.style.opacity = String(t > 0 ? 1 - 0.7 * settle : 0)
-      for (const part of n.parts) part.style.opacity = String(0.3 + 0.7 * t)
+      for (const part of n.parts) part.style.opacity = String(0.5 + 0.5 * t)
     }
 
     const replay = clamp01((p - REPLAY[0]) / (REPLAY[1] - REPLAY[0]))

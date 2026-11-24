@@ -584,3 +584,36 @@
     transition-duration: 1ms;
   }
 }
+
+/* Book a Call: the one filled item in the menu (the primary action). The fill is a pseudo-element
+   inset like the hover tile, so the row keeps its height and the rail shows a filled square. */
+.sb-item--cta,
+.sb-item--cta[data-highlighted='true'],
+.sb-item--cta[data-active='true'] {
+  color: var(--s-on-accent);
+}
+.sb-item--cta::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 8px;
+  border-radius: 10px;
+  background: var(--s-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  transition: background-color 160ms ease;
+}
+.sb-item--cta:hover::before {
+  background: #2668aa;
+}
+.sb-item--cta:focus-visible::before {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+}
+.sb-item--cta .sb-item__ext {
+  opacity: 0.9;
+}
+.sb-panel[data-collapsed='true'] .sb-item--cta::before {
+  right: auto;
+  left: 12px;
+  width: 52px;
+}

@@ -8,7 +8,7 @@
   --s-gutter: clamp(16px, 3.5vw, 56px);
   --s-bar: 56px;
   position: relative;
-  height: 260svh;
+  height: 185svh;
   container-type: inline-size;
 }
 @media (min-width: 1024px) {
@@ -38,13 +38,8 @@
   gap: 20px;
   min-height: 0;
 }
-@media (min-width: 1024px) {
-  .fl__grid {
-    grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(24px, 3vw, 48px);
-  }
-}
+/* The rail sits above the diagram at every width, so the diagram gets the whole column and its
+   labels stay at 12px or more on screen (17 units x the ~0.72 scale at a 1280 window). */
 
 /* ---------- Rail: the method steps ---------- */
 
@@ -104,42 +99,13 @@
   grid-area: auto;
 }
 
-@media (min-width: 1024px) {
-  .fl__rail {
-    padding-left: 22px;
-  }
-  .fl__rule {
-    position: absolute;
-    inset: 0 auto 0 0;
-    display: block;
-    width: 1px;
-    background: var(--s-line);
-  }
-  .fl__rule > i {
-    position: absolute;
-    inset: 0;
-    background: var(--s-ink);
-    transform-origin: 50% 0;
-  }
-  .fl[data-live] .fl__rule > i {
-    transform: scaleY(0);
-  }
-  .fl__steps {
-    flex-direction: column;
-    gap: 10px;
-  }
-  .fl__details {
-    margin-top: 18px;
-  }
-}
-
 /* ---------- Panel ---------- */
 
 .fl__panel {
   position: relative;
   display: grid;
   min-width: 0;
-  padding: 20px clamp(16px, 2.4cqi, 28px) 16px;
+  padding: 18px clamp(10px, 1.2cqi, 16px) 14px;
   border-radius: var(--s-radius-lg);
   background-color: var(--s-surface);
   background-image: linear-gradient(var(--s-grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--s-grid-line) 1px, transparent 1px);
@@ -203,7 +169,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: calc(100svh - 420px);
+  max-height: calc(100svh - 360px);
   min-height: 150px;
   aspect-ratio: 1200 / 545;
   margin-top: 4px;
@@ -218,9 +184,9 @@
   vector-effect: non-scaling-stroke;
 }
 .fl__zone > text {
-  fill: var(--s-ink-3);
+  fill: var(--s-ink-2);
   font-family: var(--s-font-mono);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 2px;
   text-anchor: middle;
@@ -250,7 +216,8 @@
 }
 .fl__title {
   fill: var(--s-ink);
-  font-size: 18px;
+  font-size: 21px;
+  font-weight: 500;
   text-anchor: middle;
 }
 .fl__mark {
@@ -270,12 +237,9 @@
   vector-effect: non-scaling-stroke;
 }
 .fl__tag > text {
-  fill: var(--s-ink-3);
-  font-family: var(--s-font-mono);
-  font-size: 10.5px;
-  letter-spacing: 1.2px;
+  fill: var(--s-ink-2);
+  font-size: 17px;
   text-anchor: middle;
-  text-transform: uppercase;
 }
 
 .fl__signal {
@@ -326,7 +290,7 @@
   transition: opacity 450ms ease;
 }
 .fl__panel[data-focus] .fl__node:not([data-rel]) {
-  opacity: 0.3;
+  opacity: 0.45;
 }
 .fl__panel[data-focus] .fl__link:not([data-hi]) {
   opacity: 0.2;
@@ -491,4 +455,97 @@
 .fl__case:focus-visible {
   outline: 2px solid var(--s-accent);
   outline-offset: 3px;
+}
+
+/* ---------- Phones: a numbered list of the stages instead of the shrunken diagram ---------- */
+
+.fl__list {
+  display: none;
+}
+@media (max-width: 767px) {
+  .fl {
+    height: auto;
+  }
+  .fl__pin {
+    position: static;
+    height: auto;
+    padding-block: clamp(56px, 9vh, 88px);
+    overflow: visible;
+  }
+  .fl__panel {
+    display: none;
+  }
+  .fl__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--s-line);
+  }
+  .fl__list > li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 4px;
+    padding: 13px 0 13px 12px;
+    border-bottom: 1px solid var(--s-line);
+    border-left: 2px solid transparent;
+  }
+  .fl__list-num {
+    padding-top: 3px;
+    color: var(--s-ink-3);
+    font-family: var(--s-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .fl__list-body {
+    display: grid;
+    gap: 3px;
+  }
+  .fl__list-body > b {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .fl__list-tag {
+    color: var(--s-ink-3);
+    font-family: var(--s-font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .fl__list-about {
+    margin-top: 2px;
+    color: var(--s-ink-2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .fl__details,
+  .fl__steps {
+    display: none;
+  }
+}
+/* The stage in the middle of the screen lights: its edge turns ink and its text brightens. */
+@keyframes fl-li {
+  0%,
+  100% {
+    border-left-color: transparent;
+    background: transparent;
+  }
+  35%,
+  65% {
+    border-left-color: var(--s-ink);
+    background: rgb(255 255 255 / 0.03);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+    .fl__list > li {
+      animation: fl-li linear both;
+    }
+    .fl .fl__list > li {
+      animation-timeline: view();
+      animation-range: cover 30% cover 70%;
+    }
+  }
 }

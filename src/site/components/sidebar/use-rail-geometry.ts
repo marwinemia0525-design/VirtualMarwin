@@ -22,8 +22,10 @@ function offsetWithin(el: HTMLElement, root: HTMLElement): { left: number; top: 
  * --s-mark-x (logo mark slide), --s-pic-x / --s-pic-scale (picture slide + shrink), --s-dy (how far the
  * menu rides up and the card's bottom clips in). Collapse is then pure transform + clip-path.
  */
-export function useRailGeometry(panelRef: RefObject<HTMLDivElement | null>) {
+export function useRailGeometry(panelRef: RefObject<HTMLDivElement | null>, enabled = true) {
   useLayoutEffect(() => {
+    // Only the desktop float folds onto the rail; the phone drawer never collapses, so it never measures.
+    if (!enabled) return
     const panel = panelRef.current
     const head = panel?.querySelector<HTMLElement>('.sb-head')
     const mark = panel?.querySelector<HTMLElement>('.sb-logo__mark')
@@ -55,5 +57,5 @@ export function useRailGeometry(panelRef: RefObject<HTMLDivElement | null>) {
     observer.observe(panel)
     document.fonts.ready.then(measure)
     return () => observer.disconnect()
-  }, [panelRef])
+  }, [panelRef, enabled])
 }

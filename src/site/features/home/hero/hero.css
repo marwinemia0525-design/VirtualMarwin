@@ -1,80 +1,378 @@
 /*
- * Home hero. Type sizes use container units (cqi) so the bold line, "MAKE IT YOURS.",
- * always fits the content column whatever the sidebar is doing.
+ * Home hero. The two headline lines are sized in container units (cqi) so they fill the column
+ * whatever the sidebar is doing. Measured in the page (Geist, uppercase, -0.05em, range width / font
+ * size): "I AUTOMATE THE BUSYWORK" at 100 is 12.71em, "IN SERVICE BUSINESSES." at 700 is 12.21em.
+ * Each gets its own size so both end at ~96% of the column. Phones break each line in two
+ * (HeroSection phoneLines): "THE BUSYWORK" 7.17em, "BUSINESSES." 6.53em. Re-measure if the words change.
  */
 
 .hero {
+  --s-gutter: clamp(20px, 3.5vw, 56px);
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
   /* svh, not dvh: the hero must not resize while a phone's address bar slides away mid-scroll. */
-  min-height: 100svh;
-  padding: 96px 24px;
+  min-height: min(100svh, 1000px);
+  padding: clamp(56px, 9vh, 96px) var(--s-gutter) clamp(48px, 7vh, 80px);
   /* The parting lines travel sideways on scroll; clip them here so the page never scrolls sideways. */
   overflow-x: clip;
-  text-align: center;
 }
 
 .hero__title {
   display: flex;
   flex-direction: column;
-  align-items: center;
   margin: 0;
-  /* "MAKE IT YOURS." in Geist 700 at -0.05em is 7.20em wide: 13.05cqi fills ~94% of the column (7.20 x
-     13.05 = 94). The 2.3rem floor keeps the smallest phones' line readable (~265px at 320). To re-measure
-     for your own words: set the bold line in the browser, read its width in em (range width / font-size),
-     and use 94 / that width. Keep the thin line narrower than the bold one, or it overflows. */
-  font-size: clamp(1.6rem, 7.8cqi, 7rem);
-  line-height: 0.86;
+  line-height: 0.9;
   letter-spacing: -0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  transform-origin: 50% 0;
+  transform-origin: 0 0;
 }
-
 .hero__layer {
   display: block;
 }
-
 .hero__line {
   display: block;
   /* Rise and settle on load, thin line first (critically damped spring, no overshoot). */
   animation: hero-rise var(--s-dur-slow) var(--s-ease-spring) both;
 }
 .hero__line--thin {
+  font-size: 7.56cqi; /* 12.71em x 7.56 = 96.1% */
   font-weight: 100;
   color: var(--s-ink);
 }
 .hero__line--bold {
+  font-size: 7.87cqi; /* 12.21em x 7.87 = 96.1% */
   font-weight: 700;
   color: var(--s-ink);
   animation-delay: 90ms;
 }
 
-.hero__foot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+/* ---------- Pitch + log ---------- */
 
-.hero__sub {
-  max-width: 60ch; /* two lines on desktop */
-  margin: 40px 0 0;
-  color: var(--s-ink-2);
-  font-family: var(--s-font-mono);
-  font-size: 15px;
-  line-height: 1.7;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-wrap: balance;
+.hero__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    'pitch log';
+  align-items: end;
+  gap: clamp(28px, 4cqi, 64px);
+  margin-top: clamp(32px, 6vh, 64px);
+}
+.hero__pitch {
+  grid-area: pitch;
+  min-width: 0;
   animation: hero-rise var(--s-dur-slow) var(--s-ease-spring) 180ms both;
 }
+.hero__sub {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--s-ink-2);
+  font-size: clamp(18px, 1.9cqi, 22px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+.hero__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--s-ink-2);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--s-line-strong);
+  text-underline-offset: 5px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.hero__more:hover {
+  color: var(--s-ink);
+  text-decoration-color: var(--s-ink);
+}
+.hero__more svg {
+  transition: transform var(--s-dur-fast) var(--s-ease-spring);
+}
+.hero__more:hover svg {
+  transform: translateX(3px);
+}
+.hero__more:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
 
-.hero__cta {
-  margin-top: 40px;
+/* ---------- Proof strip ---------- */
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  border-top: 1px solid var(--s-line-strong);
+}
+.hero-stats__cell {
+  display: flex;
+  flex-direction: column-reverse; /* the number reads first, the label sits under it */
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 10px 0 20px;
+  border-left: 1px solid var(--s-line);
+}
+.hero-stats__cell:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.hero-stats dt {
+  color: var(--s-ink-3);
+  font-family: var(--s-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.hero-stats dd {
+  position: relative;
+  margin: 0;
+  font-size: clamp(30px, 3.6cqi, 44px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hero-stats__ghost {
+  visibility: hidden;
+}
+.hero-stats__num {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+/* ---------- The execution log ---------- */
+
+.trace {
+  grid-area: log;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--s-radius-lg);
+  background: var(--s-surface);
+  box-shadow: inset 0 0 0 1px var(--s-line-strong), var(--s-shadow-float);
+  color: var(--s-ink);
   animation: hero-rise var(--s-dur-slow) var(--s-ease-spring) 260ms both;
+  transition: box-shadow 220ms ease, transform var(--s-dur-slow) var(--s-ease-spring);
+}
+.trace:hover {
+  box-shadow: inset 0 0 0 1px var(--s-ink-3), var(--s-shadow-float);
+}
+.trace:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 4px;
+}
+.trace__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--s-line);
+  background: var(--s-surface-2);
+  color: var(--s-ink-2);
+  font-family: var(--s-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.trace__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--s-accent-ink);
+  font-weight: 600;
+}
+.trace__live > i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--s-accent);
+}
+.trace__live > i::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--s-accent);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trace__live > i::after {
+    animation: trace-ping 2.4s var(--s-ease-out) infinite;
+  }
+}
+@keyframes trace-ping {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.trace__src {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--s-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.trace__lines {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 18px 18px 16px;
+  list-style: none;
+  font-family: var(--s-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  transition: opacity 600ms ease;
+}
+.trace[data-fading] .trace__lines {
+  opacity: 0;
+}
+.trace__lines > li {
+  position: relative;
+}
+.trace__ghost {
+  visibility: hidden;
+  white-space: pre-wrap;
+}
+.trace__typed {
+  position: absolute;
+  inset: 0;
+  white-space: pre-wrap;
+  color: var(--s-ink);
+}
+.trace__typed > b {
+  color: var(--s-ink-3);
+  font-weight: 400;
+}
+.trace__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--s-accent);
+}
+.trace__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding: 14px 18px;
+  border-top: 1px solid var(--s-line);
+  font-size: 14px;
+}
+.trace__cap {
+  color: var(--s-ink);
+  font-weight: 500;
+}
+.trace__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--s-ink-2);
+  font-family: var(--s-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.trace:hover .trace__go {
+  color: var(--s-ink);
+}
+
+/* ---------- Narrow columns: one column, each headline line in two ---------- */
+
+@container (max-width: 860px) {
+  .hero__foot {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'pitch'
+      'log';
+    align-items: start;
+  }
+  .hero__sub {
+    max-width: 30ch;
+  }
+}
+@container (max-width: 640px) {
+  .hero__title {
+    line-height: 0.92;
+  }
+  .hero__half {
+    display: block;
+  }
+  .hero__line--thin {
+    font-size: 12.8cqi; /* THE BUSYWORK 7.17em = 91.8% */
+  }
+  .hero__line--bold {
+    font-size: 14.1cqi; /* BUSINESSES. 6.53em = 92% */
+  }
+  .hero__foot {
+    margin-top: 28px;
+  }
+  .hero__actions {
+    margin-top: 22px;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 28px;
+  }
+  .hero-stats__cell {
+    padding: 16px 0 16px 16px;
+  }
+  .hero-stats__cell:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .hero-stats__cell:nth-child(n + 3) {
+    border-top: 1px solid var(--s-line);
+  }
+  .hero-stats dd {
+    font-size: 38px;
+  }
+  .trace__lines {
+    padding: 16px 14px 14px;
+    font-size: 12px;
+  }
+  .trace__head,
+  .trace__foot {
+    padding-inline: 14px;
+  }
+  .trace__src {
+    display: none;
+  }
+  .hero .btn-solid {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* Starts at 0.1, not 0: Chrome never counts a fully transparent first paint as the Largest Contentful
@@ -85,65 +383,25 @@
     transform: translateY(14px);
   }
 }
-
 @keyframes hero-fade {
   from {
     opacity: 0;
   }
 }
 
-/* Phones: the bar above takes 56px, so the hero fills the rest of the first screen. */
+/* Phones: the bar above takes 56px. The hero runs taller than the screen there, so it starts at the top. */
 @media (max-width: 1023px) {
   .hero {
-    min-height: calc(100svh - 56px);
-    padding-block: 64px;
-  }
-}
-
-/*
- * Phones and tablets: the scroll exit runs as a CSS scroll timeline, on the compositor, in the same
- * frame as the thumb (a JS scrub trails it). Desktop with a fine pointer runs hero-scene.ts instead.
- * animation-timeline sits in its own, more specific rule: a minifier folds it into the `animation`
- * shorthand otherwise, and the browser drops the whole declaration.
- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (not ((min-width: 1024px) and (hover: hover) and (pointer: fine))) {
-    .hero {
-      view-timeline-name: --s-hero;
-    }
-    .hero .hero__title {
-      animation: hero-sink linear both;
-    }
-    .hero .hero__foot {
-      animation: hero-leave linear both;
-    }
-    .app .hero .hero__title,
-    .app .hero .hero__foot {
-      animation-timeline: --s-hero;
-      animation-range: exit 0% exit 100%;
-    }
-  }
-}
-
-@keyframes hero-sink {
-  to {
-    opacity: 0;
-    transform: translateY(30svh) scale(0.92);
-  }
-}
-
-@keyframes hero-leave {
-  40%,
-  to {
-    opacity: 0;
-    transform: translateY(-40px);
+    justify-content: flex-start;
+    min-height: 0;
+    padding-block: 36px 56px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__line,
-  .hero__sub,
-  .hero__cta {
+  .hero__pitch,
+  .trace {
     animation: hero-fade 200ms ease both;
   }
 }

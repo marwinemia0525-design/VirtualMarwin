@@ -241,15 +241,15 @@ export function AutomationSection() {
                     <rect className="fl__box" x={n.x} y={n.y} width={n.w} height={n.h} />
                     <path className="fl__contour" d={`M${n.x} ${n.y} h${n.w} v${n.h} h${-n.w} Z`} pathLength={1} />
                     <rect className="fl__mark" x={n.x + 9} y={n.y + 9} width={6} height={6} />
-                    <text id={`fl-t-${n.id}`} className="fl__title" x={n.x + n.w / 2} y={n.y + 33}>
+                    <text id={`fl-t-${n.id}`} className="fl__title" x={n.x + n.w / 2} y={n.y + 36}>
                       {n.title}
                     </text>
-                    <g className="fl__icon" transform={`translate(${n.x + n.w / 2 - 20} ${n.y + n.h / 2 - 18})`}>
-                      <Glyph size={40} weight="light" />
+                    <g className="fl__icon" transform={`translate(${n.x + n.w / 2 - 18} ${n.y + n.h / 2 - 18})`}>
+                      <Glyph size={36} weight="light" />
                     </g>
                     <g className="fl__tag">
-                      <rect x={n.x + 10} y={n.y + n.h - 32} width={n.w - 20} height={20} />
-                      <text id={`fl-g-${n.id}`} x={n.x + n.w / 2} y={n.y + n.h - 18.4}>
+                      <rect x={n.x + 6} y={n.y + n.h - 36} width={n.w - 12} height={28} />
+                      <text id={`fl-g-${n.id}`} x={n.x + n.w / 2} y={n.y + n.h - 16.5}>
                         {n.tag}
                       </text>
                     </g>
@@ -303,6 +303,22 @@ export function AutomationSection() {
             </span>
           </div>
         </div>
+
+        {/* Phones: the same stages as a numbered list; the one in the middle of the screen lights up. */}
+        <ol className="fl__list">
+          {[...placedNodes]
+            .sort((x, y) => x.a - y.a)
+            .map((n, i) => (
+              <li key={n.id} data-plane={n.plane}>
+                <span className="fl__list-num">{pad2(i + 1)}</span>
+                <span className="fl__list-body">
+                  <b>{n.title}</b>
+                  <span className="fl__list-tag">{n.tag}</span>
+                  <span className="fl__list-about">{n.about}</span>
+                </span>
+              </li>
+            ))}
+        </ol>
       </div>
     </section>
   )

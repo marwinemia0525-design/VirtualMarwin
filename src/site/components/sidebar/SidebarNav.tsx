@@ -78,7 +78,15 @@ export function SidebarNav({ collapsed, onNavigate, onHoverChange }: Props) {
 
     if (entry.kind === 'external') {
       return (
-        <a key={entry.id} href={entry.href} target="_blank" rel="noopener noreferrer" className="sb-item" {...itemState(entry.id)} {...handlers}>
+        <a
+          key={entry.id}
+          href={entry.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={entry.id === 'call' ? 'sb-item sb-item--cta' : 'sb-item'}
+          {...itemState(entry.id)}
+          {...handlers}
+        >
           {icon}
           <span className="sb-item__label sb-fade">{entry.label}</span>
           <ArrowUpRight className="sb-item__ext sb-fade" size={14} aria-hidden />

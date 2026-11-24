@@ -26,7 +26,7 @@ type Props = {
  */
 export function SidebarPanel({ variant, collapsed = false, onNavigate, onHoverChange, headerAction }: Props) {
   const panelRef = useRef<HTMLDivElement>(null)
-  useRailGeometry(panelRef)
+  useRailGeometry(panelRef, variant === 'floating')
   const time = useLocalTime(site.timeZone)
 
   const clearHover = () => onHoverChange?.(null)

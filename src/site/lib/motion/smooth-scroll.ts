@@ -11,6 +11,8 @@ declare global {
 
 /** The running Lenis instance, or null on phones / reduced motion (native scroll). */
 let active: Lenis | null = null
+/** Restarts Lenis's frame loop after it went idle (set while Lenis runs). */
+let wake = () => {}
 
 /**
  * Smooth wheel scrolling (Lenis) on its own frame loop. Desktop only: on touch Lenis smooths nothing and only adds a frame loop.
@@ -26,12 +28,23 @@ export function startSmoothScroll(): () => void {
   void import('lenis').then(({ default: LenisClass }) => {
     if (stopped) return
     const lenis = new LenisClass({ lerp: 0.14, anchors: true, stopInertiaOnNavigate: true })
+    // The frame loop runs only while Lenis is moving: it stops a few frames after a glide settles and
+    // any input (or a scrollTo below) wakes it, so an idle page costs no frames at all.
     let raf = 0
+    let idle = 0
     const tick = (time: number) => {
       lenis.raf(time)
-      raf = requestAnimationFrame(tick)
+      idle = lenis.isScrolling ? 0 : idle + 1
+      raf = idle > 30 ? 0 : requestAnimationFrame(tick)
     }
-    raf = requestAnimationFrame(tick)
+    const startLoop = () => {
+      idle = 0
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    const INPUTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+    INPUTS.forEach((type) => window.addEventListener(type, startLoop, { passive: true, capture: true }))
+    wake = startLoop
+    startLoop()
     lenis.on('scroll', ScrollTrigger.update)
     active = lenis
     if (document.documentElement.dataset.scrollLocked) lenis.stop() // a sheet opened before Lenis landed
@@ -39,6 +52,8 @@ export function startSmoothScroll(): () => void {
 
     stop = () => {
       cancelAnimationFrame(raf)
+      INPUTS.forEach((type) => window.removeEventListener(type, startLoop, { capture: true }))
+      wake = () => {}
       lenis.destroy()
       if (active === lenis) active = null
       if (import.meta.env.DEV) delete window.__lenis
@@ -64,6 +79,7 @@ export function scrollToSection(id: string, { instant = false } = {}) {
     return
   }
   if (active) {
+    wake()
     active.scrollTo(target, { duration: 1.1, force: true })
     return
   }
@@ -82,6 +98,7 @@ export function scrollToY(y: number, { instant = false } = {}) {
     // right after a route change it cut /#contact (y 18153) down to the old page's end (1270).
     // Re-measure first.
     if (instant) window.scrollTo({ top: y, behavior: 'instant' })
+    wake()
     active.resize()
     active.scrollTo(y, { duration: 0.9, immediate: instant, force: true })
     return

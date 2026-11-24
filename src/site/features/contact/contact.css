@@ -211,9 +211,9 @@
   gap: 10px;
   min-height: 48px;
   padding: 14px 22px;
-  border: 1px solid var(--s-accent);
-  background: var(--s-accent);
-  color: var(--s-on-accent);
+  border: 1px solid var(--s-ink);
+  background: var(--s-ink);
+  color: var(--s-bg);
   font-family: var(--s-font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -223,7 +223,7 @@
   transition: box-shadow 180ms ease;
 }
 .ct-send:hover {
-  box-shadow: 0 0 0 4px var(--s-accent-soft);
+  box-shadow: 0 0 0 4px var(--s-line-strong);
 }
 .ct-send:focus-visible {
   outline: 2px solid var(--s-accent);

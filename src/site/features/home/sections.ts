@@ -13,11 +13,11 @@ export type HomeSection = { id: string; Component: ComponentType }
 
 export const homeSectionList: HomeSection[] = [
   { id: 'hero', Component: HeroSection },
-  { id: 'manifesto', Component: ManifestoSection },
-  { id: 'automation', Component: AutomationSection },
   { id: 'work', Component: WorkSection },
+  { id: 'automation', Component: AutomationSection },
   { id: 'services', Component: ServicesSection },
-  { id: 'about', Component: AboutSection },
   { id: 'proof', Component: ProofSection },
+  { id: 'manifesto', Component: ManifestoSection },
+  { id: 'about', Component: AboutSection },
   { id: 'contact', Component: ContactSection },
 ]

@@ -31,7 +31,7 @@ export type FlowNode = {
 export type FlowLink = { from: string; to: string; style: 'solid' | 'dashed'; label?: string }
 
 const ROWS = [64, 376]
-const box = (col: number, row: number) => ({ x: 24 + col * 200, y: ROWS[row]!, w: 156, h: 136 })
+const box = (col: number, row: number) => ({ x: 8 + col * 200, y: ROWS[row]!, w: 184, h: 136 })
 
 const steps: MethodStep[] = [
   { name: 'Capture', body: 'A web form or a live chat feeds one pipeline. The CRM is checked first and consent is checked per channel.' },

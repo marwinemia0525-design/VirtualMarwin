@@ -1,17 +1,47 @@
 /**
- * Home page copy. The hero pairs a thin line with a bold one; the bold line is sized in `cqi` in
- * features/home/hero/hero.css so it fills the column: re-measure it when you change the words.
+ * Home page copy. The hero pairs a thin line with a bold one, each sized in `cqi` in
+ * features/home/hero/hero.css so it fills the column: re-measure both when you change the words.
  */
 export const homeHero = {
   headlineThin: 'I automate the busywork',
   headlineBold: 'in service businesses.',
-  subhead: 'Automation consultant for agencies and service businesses. 50+ workflows built, 2,600+ executions.',
-  cta: { label: 'Get in touch', to: '/#contact' },
+  /** Where each line breaks on phones (the words stay the same: these split the two lines above). */
+  phoneLines: { thin: ['I automate', 'the busywork'], bold: ['in service', 'businesses.'] },
+  subhead: 'Automation consultant for agencies and service businesses.',
+  cta: { label: 'Book a free 30 min call', note: 'Opens Calendly in a new tab' },
+  secondary: { label: 'or see the case studies', to: '/#work', section: 'work' },
+  /** Verified numbers only. `value` counts up once on load; `prefix` / `suffix` frame it. */
+  stats: [
+    { value: 50, suffix: '+', label: 'workflows built' },
+    { value: 2600, suffix: '+', label: 'executions' },
+    { value: 0.1, decimals: 1, suffix: '%', label: 'failure rate' },
+    { value: 7, label: 'case studies' },
+  ] as HeroStat[],
+  /** The signature panel: one real submission through the healthcare front desk, from its execution log. */
+  trace: {
+    live: 'Live',
+    title: 'execution log',
+    source: 'healthcare-front-desk',
+    caption: 'One real submission. No human touched it.',
+    link: 'See the case study',
+    to: '/case-studies/healthcare-front-desk',
+    lines: [
+      ['00.0s', 'patient submits form'],
+      ['00.4s', 'webhook > normalize > consent gate ✓'],
+      ['02.1s', 'CRM dedupe lookup ✓ contact resolved'],
+      ['06.8s', 'Claude triage ✓ urgency=high'],
+      ['09.3s', 'CRM updated ✓ tagged "Ready to Book"'],
+      ['24.6s', 'outreach email sent ✓'],
+      ['29.8s', 'front desk alerted ✓'],
+    ] as [string, string][],
+  },
 }
 
+export type HeroStat = { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }
+
 /**
- * The statement under the hero: words light up as the page scrolls, each keyword lands bold and
- * moves the tracker. A string is plain words; `{ key }` is a keyword. Keep four keywords.
+ * The statement before About: its words light up in reading order as the page scrolls.
+ * A string is plain words; `{ key }` is a keyword (kept for the data shape, set like the rest).
  * This is the validated "what sets me apart" line, word for word.
  */
 export type ManifestoPart = string | { key: string }
