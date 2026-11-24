@@ -109,7 +109,7 @@
   --s-grid-line: rgb(255 255 255 / 0.03);
   --s-cutout-rim: drop-shadow(0 0 0.8px rgb(255 255 255 / 0.5));
 
-  --s-drop-float: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.16)) drop-shadow(0 18px 32px rgb(0 0 0 / 0.55));
+  --s-drop-float: drop-shadow(0 10px 14px rgb(0 0 0 / 0.5));
   --s-line: rgb(255 255 255 / 0.08);
   --s-line-strong: rgb(255 255 255 / 0.14);
   --s-scrim: rgb(2 6 12 / 0.6);

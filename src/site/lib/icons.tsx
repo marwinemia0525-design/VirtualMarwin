@@ -7,7 +7,10 @@ import {
   Box,
   Briefcase as LBriefcase,
   AlertCircle,
+  Calculator as LCalculator,
   CalendarCheck as LCalendarCheck,
+  FileDown,
+  Workflow,
   CheckCircle as LCheckCircle,
   Send,
   ChevronDown,
@@ -53,7 +56,10 @@ export const ArrowRight = wrap(LArrowRight)
 export const ArrowUpRight = wrap(LArrowUpRight)
 export const BellRinging = wrap(BellRing)
 export const Briefcase = wrap(LBriefcase)
+export const Calculator = wrap(LCalculator)
 export const CalendarCheck = wrap(LCalendarCheck)
+export const FileArrowDown = wrap(FileDown)
+export const FlowArrow = wrap(Workflow)
 export const CheckCircle = wrap(LCheckCircle)
 export const CaretDown = wrap(ChevronDown)
 export const CaretLeft = wrap(ChevronLeft)

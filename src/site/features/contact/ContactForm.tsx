@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { CheckCircle, PaperPlaneTilt, WarningCircle } from '@/site/lib/icons'
 import { contactForm as f, FORMSPREE_ENDPOINT } from '@/site/content/contact'
+import { site } from '@/site/content/site'
 
 type Status = 'idle' | 'sending' | 'error' | 'sent'
 type Field = 'name' | 'email' | 'message'
@@ -12,6 +13,8 @@ const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
+  const [sendFailed, setSendFailed] = useState(false)
+  const failRef = useRef<HTMLParagraphElement>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const doneRef = useRef<HTMLHeadingElement>(null)
   const refocus = useRef<'done' | 'form' | null>(null)
@@ -32,6 +35,7 @@ export function ContactForm() {
     else if (!EMAIL_OK.test(values.email)) next.email = f.errors.emailBad
     if (!values.message) next.message = f.errors.message
     setErrors(next)
+    setSendFailed(false)
     const first = FIELDS.find((k) => next[k])
     if (first) {
       setStatus('error')
@@ -50,7 +54,8 @@ export function ContactForm() {
       setStatus('sent')
     } catch {
       setStatus('error')
-      setErrors({ message: f.failed })
+      setSendFailed(true)
+      requestAnimationFrame(() => failRef.current?.focus())
     }
   }
 
@@ -78,8 +83,20 @@ export function ContactForm() {
     )
   }
 
-  const field = (name: Field) => ({ name, 'aria-invalid': errors[name] ? (true as const) : undefined, 'aria-describedby': errors[name] ? 'ct-err' : undefined })
-  const firstError = FIELDS.map((k) => errors[k]).find(Boolean)
+  // One message per field; a field's error clears as soon as the visitor edits it.
+  const field = (name: Field) => ({
+    name,
+    'aria-invalid': errors[name] ? (true as const) : undefined,
+    'aria-describedby': errors[name] ? `ct-err-${name}` : undefined,
+    onInput: () => errors[name] && setErrors((e) => ({ ...e, [name]: undefined })),
+  })
+  const err = (name: Field) =>
+    errors[name] ? (
+      <span id={`ct-err-${name}`} className="ct-field-err">
+        <WarningCircle size={14} weight="fill" aria-hidden />
+        {errors[name]}
+      </span>
+    ) : null
   const busy = status === 'sending'
 
   return (
@@ -87,25 +104,30 @@ export function ContactForm() {
       <label className="ct-field">
         <span>{f.name}</span>
         <input type="text" {...field('name')} autoComplete="name" maxLength={120} placeholder={f.phName} />
+        {err('name')}
       </label>
       <label className="ct-field">
         <span>{f.email}</span>
         <input type="email" {...field('email')} autoComplete="email" maxLength={254} placeholder={f.phEmail} />
+        {err('email')}
       </label>
       <label className="ct-field">
         <span>{f.message}</span>
         <textarea {...field('message')} maxLength={2000} placeholder={f.phMessage} />
+        {err('message')}
       </label>
       <div className="ct-actions">
         <button type="submit" className="ct-send" disabled={busy}>
           <PaperPlaneTilt size={16} weight="fill" aria-hidden />
           {busy ? f.sending : f.send}
         </button>
-        {firstError ? (
-          <span id="ct-err" className="ct-err" role="alert">
+        {sendFailed ? (
+          <p ref={failRef} tabIndex={-1} className="ct-fail" role="alert">
             <WarningCircle size={16} weight="fill" aria-hidden />
-            {firstError}
-          </span>
+            <span>
+              {f.failed} <a href={`mailto:${site.email}`}>{f.failedLink}</a>
+            </span>
+          </p>
         ) : (
           <span className="ct-hint">{f.hint}</span>
         )}

@@ -3,8 +3,8 @@
  * features/home/hero/hero.css so it fills the column: re-measure it when you change the words.
  */
 export const homeHero = {
-  headlineThin: 'Automation judgment,',
-  headlineBold: 'earned on the floor.',
+  headlineThin: 'I automate the busywork',
+  headlineBold: 'in service businesses.',
   subhead: 'Automation consultant for agencies and service businesses. 50+ workflows built, 2,600+ executions.',
   cta: { label: 'Get in touch', to: '/#contact' },
 }
@@ -17,7 +17,7 @@ export const homeHero = {
 export type ManifestoPart = string | { key: string }
 
 export const homeManifesto = {
-  eyebrow: 'What sets me apart',
+  eyebrow: 'Judgment earned on the floor',
   parts: [
     'What sets me apart is where that',
     { key: 'instinct' },

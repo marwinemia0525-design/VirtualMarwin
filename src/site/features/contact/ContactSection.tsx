@@ -13,6 +13,7 @@ export function ContactSection() {
       <div className="ct-sheet">
         <div className="ct-plate">
           <p className="pg-mono">{c.directTitle}</p>
+          <p className="ct-avail">{c.availability}</p>
           <ul className="ct-lines">
             <li>
               <span className="pg-mono">Email</span>

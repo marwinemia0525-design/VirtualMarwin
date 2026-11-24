@@ -30,6 +30,9 @@ export function MobileNav() {
     const menuButton = menuButtonRef.current
     panel?.focus({ preventScroll: true })
     document.documentElement.dataset.scrollLocked = 'true'
+    // Keep Tab inside the drawer: everything behind it is inert while it is open.
+    const behind = [document.getElementById('main'), document.querySelector('.skip-link'), document.querySelector('.mb-bar')].filter(Boolean) as Element[]
+    behind.forEach((el) => el.setAttribute('inert', ''))
 
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setDrawerOpen(false)
@@ -38,6 +41,7 @@ export function MobileNav() {
     return () => {
       window.removeEventListener('keydown', onKey)
       delete document.documentElement.dataset.scrollLocked
+      behind.forEach((el) => el.removeAttribute('inert'))
       menuButton?.focus({ preventScroll: true })
     }
   }, [drawerOpen, panelRef, setDrawerOpen])

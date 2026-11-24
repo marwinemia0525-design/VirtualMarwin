@@ -17,10 +17,10 @@
   min-height: 100dvh;
   position: relative;
 }
-.app :where(h1, h2, h3, h4) {
+:where(.app) :where(h1, h2, h3, h4) {
   text-wrap: balance;
 }
-.app :where(a) {
+:where(.app) :where(a) {
   color: inherit;
   text-decoration: none;
 }
@@ -80,4 +80,9 @@ html[data-scroll-locked='true'] {
 }
 .only-light {
   display: none;
+}
+
+/* A lazy page holds the screen while its chunk loads, so the footer does not jump (CLS). */
+.app-main__inner > .legacy {
+  min-height: 100svh;
 }

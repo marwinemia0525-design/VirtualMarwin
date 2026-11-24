@@ -1,5 +1,5 @@
-import avatarSmall from '@/assets/marwin-emia.webp'
-import portrait from '@/assets/marwin-portrait.webp'
+import avatarSmall from '@/assets/marwin-avatar-224.webp'
+import portrait from '@/assets/marwin-about-600.webp'
 import type { SocialLink } from './schema'
 
 /** Who the site is about. The sidebar, the footer and the Contact section read these values. */

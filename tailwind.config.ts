@@ -2,7 +2,17 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  // Only the files the site actually renders. The old home-page components in src/components are
+  // unmounted and would add ~70 KB of unused CSS. If you start using a file from src/components
+  // (or src/components/ui) again, add its path here.
+  content: [
+    "./index.html",
+    "./src/main.tsx",
+    "./src/App.tsx",
+    "./src/site/**/*.{ts,tsx}",
+    "./src/pages/**/*.{ts,tsx}",
+    "./src/components/RouteProgress.tsx",
+  ],
   prefix: "",
   theme: {
     container: {

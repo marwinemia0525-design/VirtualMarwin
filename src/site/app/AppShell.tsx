@@ -5,6 +5,7 @@ import { MobileNav } from '@/site/components/drawer/MobileNav'
 import { SiteFooter } from '@/site/components/page/SiteFooter'
 import { DESKTOP_QUERY, useMediaQuery } from '@/site/hooks/use-media-query'
 import { useSmoothScroll } from '@/site/hooks/use-smooth-scroll'
+import { caseStudies } from '@/site/content/work'
 import { ShellProvider, useShell } from './shell-context'
 
 /** Ctrl/Cmd+B collapses the desktop sidebar. */
@@ -25,8 +26,21 @@ function useShortcuts(isDesktop: boolean) {
 function useScrollTopOnNavigate() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (!hash) window.scrollTo(0, 0)
+    if (!hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname, hash])
+}
+
+const HOME_TITLE = 'Automate With Marwin | AI Workflow & Automation Specialist'
+
+/** Each case study and the ROI page get their own tab title; Home keeps the one in index.html. */
+function usePageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const study = caseStudies.find((c) => c.to === pathname)
+    if (study) document.title = `${study.title} | Automate with Marwin`
+    else if (pathname === '/roi') document.title = 'Workflow ROI Estimator | Automate with Marwin'
+    else if (pathname === '/') document.title = HOME_TITLE
+  }, [pathname])
 }
 
 function Shell() {
@@ -34,6 +48,7 @@ function Shell() {
   const { collapsed } = useShell()
   useShortcuts(isDesktop)
   useScrollTopOnNavigate()
+  usePageTitle()
   useSmoothScroll()
 
   return (

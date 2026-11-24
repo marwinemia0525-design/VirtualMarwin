@@ -1,10 +1,6 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import RouteProgress from "@/components/RouteProgress";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { AppShell } from "@/site/app/AppShell";
 import { HomePage } from "@/site/features/home/HomePage";
 import NotFound from "./pages/NotFound";
@@ -17,32 +13,31 @@ const CaseStudyEcommerceReconciliation = lazy(() => import("./pages/CaseStudyEco
 const CaseStudyInvoiceReconciliation = lazy(() => import("./pages/CaseStudyInvoiceReconciliation"));
 const CaseStudyVapiGhlSync = lazy(() => import("./pages/CaseStudyVapiGhlSync"));
 
-const queryClient = new QueryClient();
+/** Old-style pages (case studies, ROI, 404): their Tailwind base rules are scoped to .legacy. */
+const Legacy = ({ children }: { children: ReactNode }) => (
+  <div className="legacy">
+    <Suspense fallback={<RouteProgress />}>{children}</Suspense>
+  </div>
+);
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
           <Routes>
             <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
-            <Route path="/roi" element={<Suspense fallback={<RouteProgress />}><RoiCalculator /></Suspense>} />
-            <Route path="/case-studies/dwinvideo" element={<Suspense fallback={<RouteProgress />}><CaseStudyDwinVideo /></Suspense>} />
-            <Route path="/case-studies/ai-receptionist" element={<Suspense fallback={<RouteProgress />}><CaseStudyReceptionist /></Suspense>} />
-            <Route path="/case-studies/healthcare-front-desk" element={<Suspense fallback={<RouteProgress />}><CaseStudyHealthcareFrontDesk /></Suspense>} />
-            <Route path="/case-studies/content-pipeline" element={<Suspense fallback={<RouteProgress />}><CaseStudyContentPipeline /></Suspense>} />
-            <Route path="/case-studies/ecommerce-reconciliation" element={<Suspense fallback={<RouteProgress />}><CaseStudyEcommerceReconciliation /></Suspense>} />
-            <Route path="/case-studies/invoice-reconciliation" element={<Suspense fallback={<RouteProgress />}><CaseStudyInvoiceReconciliation /></Suspense>} />
-            <Route path="/case-studies/vapi-ghl-sync" element={<Suspense fallback={<RouteProgress />}><CaseStudyVapiGhlSync /></Suspense>} />
-          </Route>
+            <Route path="/roi" element={<Legacy><RoiCalculator /></Legacy>} />
+            <Route path="/case-studies/dwinvideo" element={<Legacy><CaseStudyDwinVideo /></Legacy>} />
+            <Route path="/case-studies/ai-receptionist" element={<Legacy><CaseStudyReceptionist /></Legacy>} />
+            <Route path="/case-studies/healthcare-front-desk" element={<Legacy><CaseStudyHealthcareFrontDesk /></Legacy>} />
+            <Route path="/case-studies/content-pipeline" element={<Legacy><CaseStudyContentPipeline /></Legacy>} />
+            <Route path="/case-studies/ecommerce-reconciliation" element={<Legacy><CaseStudyEcommerceReconciliation /></Legacy>} />
+            <Route path="/case-studies/invoice-reconciliation" element={<Legacy><CaseStudyInvoiceReconciliation /></Legacy>} />
+            <Route path="/case-studies/vapi-ghl-sync" element={<Legacy><CaseStudyVapiGhlSync /></Legacy>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<Legacy><NotFound /></Legacy>} />
+          </Route>
           </Routes>
         </BrowserRouter>
-      </TooltipProvider>
-  </QueryClientProvider>
 );
 
 export default App;

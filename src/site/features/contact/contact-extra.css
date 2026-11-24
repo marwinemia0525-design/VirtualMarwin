@@ -38,3 +38,29 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.ct-avail {
+  margin: 10px 0 0;
+  color: var(--s-ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ct-field-err {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #ff8a80;
+  font-size: 13px;
+}
+.ct-fail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff8a80;
+  font-size: 14px;
+}
+.ct-fail a {
+  color: inherit;
+  text-decoration: underline;
+}

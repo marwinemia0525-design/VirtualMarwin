@@ -1,4 +1,4 @@
-import { Briefcase, Compass, Envelope, House, SealCheck, Stack, User, type Icon } from '@/site/lib/icons'
+import { Calculator, CalendarCheck, Envelope, FileArrowDown, FlowArrow, House, SealCheck, Stack, User, type Icon } from '@/site/lib/icons'
 import { caseStudies } from '@/site/content/work'
 import { links } from '@/site/content/site'
 
@@ -42,17 +42,17 @@ export type NavEntry = PageRoute | ExternalRoute
 
 export const pages: PageRoute[] = [
   { kind: 'page', id: 'home', path: '/', label: 'Home', icon: House, group: 'menu' },
-  { kind: 'page', id: 'work', path: '/#work', label: 'Systems', icon: Briefcase, group: 'menu', badge: caseStudies.length, section: 'work' },
+  { kind: 'page', id: 'work', path: '/#work', label: 'Case studies', icon: FlowArrow, group: 'menu', badge: caseStudies.length, section: 'work' },
   { kind: 'page', id: 'services', path: '/#services', label: 'Services', icon: Stack, group: 'menu', section: 'services' },
   { kind: 'page', id: 'about', path: '/#about', label: 'About', icon: User, group: 'menu', section: 'about' },
   { kind: 'page', id: 'proof', path: '/#proof', label: 'Proof', icon: SealCheck, group: 'discover', section: 'proof' },
-  { kind: 'page', id: 'roi', path: '/roi', label: 'ROI Calculator', icon: Compass, group: 'discover' },
+  { kind: 'page', id: 'roi', path: '/roi', label: 'ROI Calculator', icon: Calculator, group: 'discover' },
   { kind: 'page', id: 'contact', path: '/#contact', label: 'Contact', icon: Envelope, group: 'general', section: 'contact' },
 ]
 
 export const externals: ExternalRoute[] = [
-  { kind: 'external', id: 'cv', href: links.cv, label: 'Download CV', icon: Briefcase, group: 'discover' },
-  { kind: 'external', id: 'call', href: links.calendly, label: 'Book a Call', icon: Compass, group: 'general' },
+  { kind: 'external', id: 'cv', href: links.cv, label: 'Download CV', icon: FileArrowDown, group: 'discover' },
+  { kind: 'external', id: 'call', href: links.calendly, label: 'Book a Call', icon: CalendarCheck, group: 'general' },
 ]
 
 /** Sidebar entries per group, in registry order (pages first, then external links). */
