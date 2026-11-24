@@ -22,7 +22,8 @@ export const site = {
 
 export const links = {
   calendly: 'https://calendly.com/marwinemia0525/30min',
-  cv: 'https://drive.google.com/file/d/1NOHqD0ggnzztQSckx_rH-0Jvh3aC3yhU/view?usp=sharing',
+  /** Latest CV (Master Resume 2026 v5), served from public/. Replace the file to update it. */
+  cv: '/Marwin_Emia_Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/marwin-emia-74a8aa366',
   upwork: 'https://www.upwork.com/freelancers/~0176000d5826043a12',
 } as const
