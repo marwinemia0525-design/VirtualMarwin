@@ -353,7 +353,7 @@ const CaseStudyContentPipeline = () => {
         </div>
       </CaseSection>
 
-      <CaseCTA title="Want a review-gated pipeline for your business?" to="/#contact" label="Book a free call">
+      <CaseCTA title="Want a review-gated pipeline for your business?" to="/contact" label="Book a free call">
         The same architecture works for content, leads, invoices, or anything else where the
         work should be automatic but the decision to send it should not be. Swap the source,
         swap the destination, keep the gate.

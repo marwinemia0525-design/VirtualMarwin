@@ -9,7 +9,7 @@ export const homeHero = {
   phoneLines: { thin: ['I automate', 'the busywork'], bold: ['in service', 'businesses.'] },
   subhead: 'Automation consultant for agencies and service businesses.',
   cta: { label: 'Book a free 30 min call', note: 'Opens Calendly in a new tab' },
-  secondary: { label: 'or see the case studies', to: '/#work', section: 'work' },
+  secondary: { label: 'or see the case studies', to: '/case-studies' },
   /** Verified numbers only. `value` counts up once on load; `prefix` / `suffix` frame it. */
   stats: [
     { value: 50, suffix: '+', label: 'workflows built' },
@@ -35,6 +35,23 @@ export const homeHero = {
       ['29.8s', 'front desk alerted ✓'],
     ] as [string, string][],
   },
+}
+
+/** The "Tools I work with" strip under the hero: plain wordmarks, no logos. */
+export const homeTools = {
+  eyebrow: 'Stack',
+  title: 'Tools I work with',
+  items: ['n8n', 'Make.com', 'Zapier', 'GoHighLevel', 'Claude', 'OpenAI', 'Gemini', 'Vapi', 'Airtable', 'Supabase', 'Google Workspace', 'Slack'],
+}
+
+/** The five cards under the tools strip: one per page. The Services card lists the service tags. */
+export const homeCards = {
+  heading: 'Explore the site',
+  work: { title: 'Case studies', line: '7 automation builds, each with what is verified and what is not.', to: '/case-studies' },
+  services: { title: 'Services', to: '/services' },
+  about: { title: 'About', line: 'Nine years in branch operations before automation.', to: '/about' },
+  testimonials: { title: 'Testimonials', to: '/testimonials' },
+  roi: { title: 'ROI calculator', line: 'See what a manual task really costs you.', to: '/roi' },
 }
 
 export type HeroStat = { value: number; decimals?: number; prefix?: string; suffix?: string; label: string }

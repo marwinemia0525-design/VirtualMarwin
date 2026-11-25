@@ -197,7 +197,7 @@ const CaseStudyDwinVideo = () => {
         </ul>
       </CaseSection>
 
-      <CaseCTA title="Want this for your content?" to="/#contact" label="Let's talk">
+      <CaseCTA title="Want this for your content?" to="/contact" label="Let's talk">
         The same architecture generalizes to any creator or business: swap the brand spec,
         point the watcher at your folder, and the pipeline produces your shorts in your
         visual identity — with a human approval gate wherever you want one.

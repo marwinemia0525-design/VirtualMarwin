@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, CaretDown } from '@/site/lib/icons'
 import { aboutSection, roles } from '@/site/content/about'
 import { credentials, credentialsSection } from '@/site/content/credentials'
@@ -8,18 +8,28 @@ import './about.css'
  * About: the portrait stands on a hairline floor with the story set over its space,
  * then the two roles below the floor. Copy is the site's existing bio, word for word.
  */
-export function AboutSection() {
+type AboutSectionProps = {
+  /** 1 on the About page (its one H1); headings under it move up one level. */
+  level?: 2 | 1
+  /** Rendered right after the head (the About page puts the manifesto here). */
+  afterHead?: ReactNode
+}
+
+export function AboutSection({ level = 2, afterHead }: AboutSectionProps = {}) {
+  const Title = level === 1 ? 'h1' : 'h2'
+  const Sub = level === 1 ? 'h2' : 'h3'
   const s = aboutSection
   const [allCreds, setAllCreds] = useState(false)
   return (
     <section id="about" className="ab" aria-labelledby="ab-title">
       <header>
         <p className="wk-eyebrow">{s.eyebrow}</p>
-        <h2 id="ab-title" className="wk-title">
+        <Title id="ab-title" className="wk-title">
           <span>{s.titleThin}</span> <span className="wk-title__bold">{s.titleBold}</span>
-        </h2>
+        </Title>
         <p className="ab__lede">{s.sub}</p>
       </header>
+      {afterHead}
 
       <div className="ab__stage">
         <p className="ab__lead">
@@ -41,7 +51,7 @@ export function AboutSection() {
         ))}
       </ul>
 
-      <h3 className="ab__cred-head">{credentialsSection.title}</h3>
+      <Sub className="ab__cred-head">{credentialsSection.title}</Sub>
       <p className="ab__cred-edu">{credentialsSection.education}</p>
       <ul id="ab-creds" className="ab__creds" data-all={allCreds || undefined}>
         {credentials.map((c, i) => (

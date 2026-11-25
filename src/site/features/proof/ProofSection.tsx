@@ -27,11 +27,11 @@ function Who({ t }: { t: Testimonial }) {
 }
 
 /** Three testimonials, word for word: the first as a large pull quote, the other two beside it. */
-export function ProofSection() {
+export function ProofSection({ level = 2 }: { level?: 2 | 1 } = {}) {
   const [lead, ...rest] = testimonials
   return (
-    <section id="proof" className="pg pg--section" aria-labelledby="proof-title">
-      <PageHeader level={2} id="proof-title" {...proofSection} />
+    <section id="proof" className={level === 1 ? 'pg' : 'pg pg--section'} aria-labelledby="proof-title">
+      <PageHeader level={level} id="proof-title" {...proofSection} />
       <div className="pq">
         {lead ? (
           <figure className="pq__lead">

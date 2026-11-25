@@ -12,11 +12,12 @@ import './contact-extra.css'
  * one quiet row, then the form. On phones the form waits behind "Prefer to write?" so the call
  * stays the obvious next step.
  */
-export function ContactSection() {
+export function ContactSection({ level = 2 }: { level?: 2 | 1 } = {}) {
+  const Sub = level === 1 ? 'h2' : 'h3'
   const [open, setOpen] = useState(false)
   return (
-    <section id="contact" className="pg pg--section" aria-labelledby="contact-title">
-      <PageHeader level={2} id="contact-title" eyebrow={c.eyebrow} titleThin={c.titleThin} titleBold={c.titleBold} lede={c.lede} />
+    <section id="contact" className={level === 1 ? 'pg' : 'pg pg--section'} aria-labelledby="contact-title">
+      <PageHeader level={level} id="contact-title" eyebrow={c.eyebrow} titleThin={c.titleThin} titleBold={c.titleBold} lede={c.lede} />
       <div className="ct-sheet">
         <div className="ct-call">
           <a className="btn-solid ct-call__btn" href={links.calendly} target="_blank" rel="noopener noreferrer">
@@ -52,7 +53,7 @@ export function ContactSection() {
             <CaretDown size={18} aria-hidden />
           </button>
           <div id="ct-write" className="ct-write">
-            <h3 className="ct-panel__title">{c.cardTitle}</h3>
+            <Sub className="ct-panel__title">{c.cardTitle}</Sub>
             <p className="ct-panel__body">{c.cardBody}</p>
             <ContactForm />
           </div>

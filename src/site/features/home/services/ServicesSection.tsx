@@ -11,14 +11,17 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * (the case study that shows the work, or a call). A sixth cell catches the unsure visitor. Then the
  * "How we work" strip. A grid, not a scroll pile: it reads at a glance and stays short.
  */
-export function ServicesSection() {
+export function ServicesSection({ level = 2 }: { level?: 2 | 1 } = {}) {
+  // On its own page the section title is the page's one H1 and every heading under it moves up one level.
+  const Title = level === 1 ? 'h1' : 'h2'
+  const Sub = level === 1 ? 'h2' : 'h3'
   return (
     <section id="services" className="sv" aria-labelledby="services-title">
       <header className="sv__head">
         <p className="wk-eyebrow">{s.eyebrow}</p>
-        <h2 id="services-title" className="wk-title">
+        <Title id="services-title" className="wk-title">
           <span>{s.titleThin}</span> <span className="wk-title__bold">{s.titleBold}</span>
-        </h2>
+        </Title>
         <p className="sv__lede">{s.lede}</p>
       </header>
 
@@ -29,7 +32,7 @@ export function ServicesSection() {
               <span className="sv__index">{pad(i + 1)}</span>
               <span className="sv__tag">{service.tag}</span>
             </p>
-            <h3 className="sv__name">{service.title}</h3>
+            <Sub className="sv__name">{service.title}</Sub>
             <p className="sv__desc">{service.summary}</p>
             <ol className="sv__flow" aria-label="How it runs">
               {service.flow.map((step) => (
@@ -52,7 +55,7 @@ export function ServicesSection() {
           </li>
         ))}
         <li className="sv__card sv__card--help">
-          <h3 className="sv__name">{s.help.title}</h3>
+          <Sub className="sv__name">{s.help.title}</Sub>
           <p className="sv__desc">{s.help.body}</p>
           <a href={links.calendly} target="_blank" rel="noopener noreferrer" className="btn-solid sv__cta">
             <CalendarCheck size={18} aria-hidden />
@@ -63,7 +66,7 @@ export function ServicesSection() {
       </ul>
 
       <div className="sv__how">
-        <h3 className="sv__how-title">{s.howTitle}</h3>
+        <Sub className="sv__how-title">{s.howTitle}</Sub>
         <ol className="sv__how-steps">
           {s.how.map((step, i) => (
             <li key={step}>

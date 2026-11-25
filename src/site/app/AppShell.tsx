@@ -32,14 +32,26 @@ function useScrollTopOnNavigate() {
 
 const HOME_TITLE = 'Automate With Marwin | AI Workflow & Automation Specialist'
 
-/** Each case study and the ROI page get their own tab title; Home keeps the one in index.html. */
+/** Tab titles for the site pages (format "<Page> | Automate with Marwin"). */
+const PAGE_TITLES: Record<string, string> = {
+  '/case-studies': 'Case studies',
+  '/services': 'Services',
+  '/testimonials': 'Testimonials',
+  '/about': 'About',
+  '/contact': 'FAQs and contact',
+  '/roi': 'Workflow ROI Estimator',
+}
+
+/** Each page and case study gets its own tab title; Home keeps the one in index.html. */
 function usePageTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const study = caseStudies.find((c) => c.to === pathname)
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+    const study = caseStudies.find((c) => c.to === path)
+    const page = PAGE_TITLES[path]
     if (study) document.title = `${study.title} | Automate with Marwin`
-    else if (pathname === '/roi') document.title = 'Workflow ROI Estimator | Automate with Marwin'
-    else if (pathname === '/') document.title = HOME_TITLE
+    else if (page) document.title = `${page} | Automate with Marwin`
+    else if (path === '/') document.title = HOME_TITLE
   }, [pathname])
 }
 

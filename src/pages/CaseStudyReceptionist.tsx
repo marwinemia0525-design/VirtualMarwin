@@ -226,7 +226,7 @@ const CaseStudyReceptionist = () => {
 
       <CaseCTA
         title="Want a phone line that never loses a lead?"
-        to="/#contact"
+        to="/contact"
         label="Let's talk"
         note={
           <>

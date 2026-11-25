@@ -1,0 +1,315 @@
+/*
+ * Home cards: five whole-card links in a bento. Six columns on a wide column (Case studies 4 + Services 2,
+ * then three cards of 2), two columns on a medium one, a single column on phones.
+ */
+
+.hc {
+  --s-gutter: clamp(16px, 3.5vw, 56px);
+  container-type: inline-size;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vh, 24px) var(--s-gutter) clamp(64px, 10vh, 112px);
+}
+
+.hc__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hc__cell {
+  grid-column: span 2;
+  display: flex;
+  min-width: 0;
+}
+.hc__cell--work {
+  grid-column: span 4;
+}
+
+/* ---------- The card ---------- */
+
+.hc__card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 236px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: var(--s-radius-lg);
+  background: var(--s-surface);
+  box-shadow: inset 0 0 0 1px var(--s-line-strong), var(--s-shadow-sm);
+  color: var(--s-ink);
+  text-decoration: none;
+  transition:
+    box-shadow 220ms ease,
+    transform var(--s-dur-fast) var(--s-ease-spring);
+}
+.hc__card:hover {
+  box-shadow: inset 0 0 0 1px var(--s-ink-3), var(--s-shadow-md);
+}
+.hc__card:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hc__card:hover {
+    transform: translateY(-2px);
+  }
+  .hc__card:active {
+    transform: translateY(0);
+    transition-duration: var(--s-dur-press);
+  }
+}
+
+.hc__title {
+  margin: 0;
+  padding-right: 40px; /* clear of the corner arrow */
+  font-size: clamp(21px, 2.2cqi, 26px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.hc__line {
+  display: block;
+  max-width: 34ch;
+  color: var(--s-ink-2);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.hc__foot {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.hc__go {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--s-line-strong);
+  color: var(--s-ink-2);
+  background: var(--s-surface);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+.hc__card:hover .hc__go,
+.hc__card:focus-visible .hc__go {
+  background: var(--s-accent);
+  box-shadow: none;
+  color: var(--s-on-accent);
+}
+
+/* ---------- Case studies: copy left, the n8n canvas right ---------- */
+
+.hc__card--work {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 24px;
+  min-height: 300px;
+}
+.hc__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.hc__count {
+  margin-bottom: auto;
+  padding-bottom: 24px;
+  color: var(--s-ink);
+  font-size: clamp(64px, 9cqi, 104px);
+  font-weight: 100;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.hc__media {
+  position: relative;
+  min-width: 0;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: var(--s-radius-md);
+  background: var(--s-surface-2);
+  box-shadow: inset 0 0 0 1px var(--s-line);
+}
+.hc__media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 50%;
+  transition: transform var(--s-dur-slow) var(--s-ease-spring);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hc__card--work:hover .hc__media > img {
+    transform: scale(1.03);
+  }
+}
+.hc__card--work .hc__go {
+  top: 24px;
+  right: 24px;
+}
+.hc__card--work .hc__title {
+  padding-right: 0;
+}
+
+/* ---------- Services: the five service tags ---------- */
+
+.hc__services {
+  display: grid;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hc__services > li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--s-line);
+  font-size: 15.5px;
+  line-height: 1.35;
+}
+.hc__num {
+  color: var(--s-ink-3);
+  font-family: var(--s-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- About ---------- */
+
+.hc__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--s-line-strong);
+}
+
+/* ---------- Testimonials ---------- */
+
+.hc__quote {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+}
+.hc__quote-text {
+  color: var(--s-ink);
+  font-size: 16.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.hc__who {
+  display: grid;
+  gap: 2px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.hc__who > span {
+  color: var(--s-ink-3);
+}
+
+/* ---------- ROI ---------- */
+
+.hc__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--s-radius-md);
+  background: var(--s-accent-soft);
+  color: var(--s-accent-ink);
+}
+
+/* ---------- Narrower columns ---------- */
+
+@container (max-width: 900px) {
+  .hc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hc__cell,
+  .hc__cell--services {
+    grid-column: span 1;
+  }
+  .hc__cell--work {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 600px) {
+  .hc__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .hc__cell,
+  .hc__cell--work {
+    grid-column: auto;
+  }
+  .hc__card {
+    min-height: 0;
+    padding: 20px;
+  }
+  .hc__card--work {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .hc__media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .hc__count {
+    padding-bottom: 12px;
+    font-size: 64px;
+  }
+  .hc__card--work .hc__go {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+  }
+  .hc__card--work .hc__line {
+    padding-right: 44px;
+  }
+  .hc__go {
+    top: 16px;
+    right: 16px;
+  }
+  .hc__card--about,
+  .hc__card--roi {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-right: 64px;
+  }
+  .hc__card--about .hc__go,
+  .hc__card--roi .hc__go {
+    top: 50%;
+    margin-top: -18px;
+  }
+  .hc__card--about .hc__title,
+  .hc__card--roi .hc__title {
+    padding-right: 0;
+  }
+  .hc__foot {
+    margin-top: 0;
+  }
+  .hc__avatar,
+  .hc__icon {
+    flex: none;
+  }
+}

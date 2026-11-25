@@ -309,7 +309,7 @@ const CaseStudyVapiGhlSync = () => {
 
       <CaseCTA
         title="Running a voice agent that isn't talking to your CRM?"
-        to="/#contact"
+        to="/contact"
         label="Let's talk"
         note="Built on synthetic call payloads; no real caller's data was used."
       >

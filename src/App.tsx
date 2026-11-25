@@ -3,6 +3,11 @@ import RouteProgress from "@/components/RouteProgress";
 import { lazy, Suspense, type ReactNode } from "react";
 import { AppShell } from "@/site/app/AppShell";
 import { HomePage } from "@/site/features/home/HomePage";
+const CaseStudiesPage = lazy(() => import("@/site/features/pages/CaseStudiesPage"));
+const ServicesPage = lazy(() => import("@/site/features/pages/ServicesPage"));
+const TestimonialsPage = lazy(() => import("@/site/features/pages/TestimonialsPage"));
+const AboutPage = lazy(() => import("@/site/features/pages/AboutPage"));
+const ContactPage = lazy(() => import("@/site/features/pages/ContactPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const RoiCalculator = lazy(() => import("./pages/RoiCalculator"));
 const CaseStudyDwinVideo = lazy(() => import("./pages/CaseStudyDwinVideo"));
@@ -20,11 +25,19 @@ const Legacy = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
+/** The site pages that took over the old Home sections: lazy, so Home's bundle stays small. */
+const Page = ({ children }: { children: ReactNode }) => <Suspense fallback={<RouteProgress />}>{children}</Suspense>;
+
 const App = () => (
         <BrowserRouter>
           <Routes>
             <Route element={<AppShell />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/case-studies" element={<Page><CaseStudiesPage /></Page>} />
+            <Route path="/services" element={<Page><ServicesPage /></Page>} />
+            <Route path="/testimonials" element={<Page><TestimonialsPage /></Page>} />
+            <Route path="/about" element={<Page><AboutPage /></Page>} />
+            <Route path="/contact" element={<Page><ContactPage /></Page>} />
             <Route path="/roi" element={<Legacy><RoiCalculator /></Legacy>} />
             <Route path="/case-studies/dwinvideo" element={<Legacy><CaseStudyDwinVideo /></Legacy>} />
             <Route path="/case-studies/ai-receptionist" element={<Legacy><CaseStudyReceptionist /></Legacy>} />

@@ -1,8 +1,7 @@
 import type { FocusEvent, MouseEvent, PointerEvent } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { ArrowUpRight } from '@/site/lib/icons'
-import { NAV_GROUPS, navEntries, navTarget, pages, type NavEntry } from '@/site/app/routes'
-import { useSectionInView } from '@/site/hooks/use-section-in-view'
+import { NAV_GROUPS, navEntries, pageForPath, type NavEntry } from '@/site/app/routes'
 import { scrollToSection } from '@/site/lib/motion/smooth-scroll'
 import { useNavIndicator } from './use-nav-indicator'
 import type { HoverTarget } from './types'
@@ -15,22 +14,13 @@ type Props = {
   onHoverChange?: (target: HoverTarget | null) => void
 }
 
-function activePageId(pathname: string): string | null {
-  const match = pages.find((page) => (page.path === '/' ? pathname === '/' : pathname.startsWith(page.path)))
-  return match?.group ? match.id : null
-}
-
-/** The page entries that point at a Home section (Work, Services). The section on screen lights its entry on Home. */
-const sectionPages = pages.filter((page) => page.section)
-const sectionIds = sectionPages.map((page) => page.section!)
-
 export function SidebarNav({ collapsed, onNavigate, onHoverChange }: Props) {
   const { pathname } = useLocation()
   const onHome = pathname === '/'
-  const sectionInView = useSectionInView(sectionIds, onHome)
-  const activeId = sectionPages.find((page) => page.section === sectionInView)?.id ?? activePageId(pathname)
+  // The active entry follows the route: /case-studies/* still lights "Case studies".
+  const activeId = pageForPath(pathname)?.id ?? null
 
-  // On Home, Home and section entries glide instead of navigating (Home to the top, Work to its section).
+  // On Home, the Home entry glides back to the top instead of re-navigating.
   const glide = (event: MouseEvent, section: string) => {
     if (!onHome) return
     event.preventDefault()
@@ -106,27 +96,6 @@ export function SidebarNav({ collapsed, onNavigate, onHoverChange }: Props) {
         ) : null}
       </>
     )
-
-    // A section entry is a plain link to /#section; aria-current follows the scroll, not the path.
-    if (entry.section) {
-      const section = entry.section
-      return (
-        <Link
-          key={entry.id}
-          to={navTarget(entry)}
-          className="sb-item"
-          aria-current={entry.id === activeId ? 'location' : undefined}
-          {...itemState(entry.id)}
-          {...handlers}
-          onClick={(event) => {
-            glide(event, section)
-            onNavigate?.()
-          }}
-        >
-          {body}
-        </Link>
-      )
-    }
 
     return (
       <NavLink

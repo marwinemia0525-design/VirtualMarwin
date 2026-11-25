@@ -309,7 +309,7 @@ const CaseStudyEcommerceReconciliation = () => {
 
       <CaseCTA
         title="Want your monthly close to stop being a manual cross check?"
-        to="/#contact"
+        to="/contact"
         label="Let's talk"
         note="Built on synthetic order data; no real seller's financials were used."
       >

@@ -36,6 +36,8 @@ import {
   XCircle as LXCircle,
   Zap,
   Home,
+  MessageCircleQuestion,
+  Quote,
   type LucideProps,
 } from 'lucide-react'
 
@@ -80,6 +82,8 @@ export const List = wrap(Menu)
 export const MapPin = wrap(LMapPin)
 export const Moon = wrap(LMoon)
 export const PaperPlaneTilt = wrap(Send)
+export const Question = wrap(MessageCircleQuestion)
+export const Quotes = wrap(Quote)
 export const SealCheck = wrap(BadgeCheck)
 export const ShieldCheck = wrap(LShieldCheck)
 export const Stack = wrap(Layers)

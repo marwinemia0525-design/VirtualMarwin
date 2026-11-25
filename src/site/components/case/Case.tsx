@@ -11,7 +11,7 @@ export const CALENDLY = "https://calendly.com/marwinemia0525/30min";
 export function CasePage({
   children,
   back = "Back to portfolio",
-  backTo = "/#work",
+  backTo = "/case-studies",
   className = "",
 }: {
   children: ReactNode;
@@ -222,7 +222,7 @@ export function CaseFooter() {
         <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="cx-btn">
           Book a free 30 min call <ArrowUpRight aria-hidden="true" />
         </a>
-        <Link to="/#work" className="btn-line cx-btn-line">
+        <Link to="/case-studies" className="btn-line cx-btn-line">
           All case studies
         </Link>
       </div>

@@ -25,7 +25,7 @@ const NotFound = () => {
       <h1 className="nf__code">404</h1>
       <p className="nf__text">Page not found.</p>
       <div className="nf__actions">
-        <Link to="/#work" className="btn-line cx-btn-line">See the case studies</Link>
+        <Link to="/case-studies" className="btn-line cx-btn-line">See the case studies</Link>
         <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="cx-btn">
           Book a call <ArrowUpRight aria-hidden="true" />
         </a>

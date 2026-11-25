@@ -49,7 +49,7 @@ export function SidebarPanel({ variant, collapsed = false, onNavigate, onHoverCh
         </Link>
 
         <Link
-          to="/#about"
+          to="/about"
           className="sb-profile"
           onClick={onNavigate}
           onPointerEnter={(e: PointerEvent<HTMLAnchorElement>) => reportProfile(e.currentTarget)}

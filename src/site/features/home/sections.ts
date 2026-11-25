@@ -1,23 +1,17 @@
 import type { ComponentType } from 'react'
-import { AboutSection } from './about/AboutSection'
 import { HeroSection } from './hero/HeroSection'
-import { AutomationSection } from './automation/AutomationSection'
-import { ManifestoSection } from './manifesto/ManifestoSection'
-import { ServicesSection } from './services/ServicesSection'
-import { WorkSection } from './work/WorkSection'
-import { ProofSection } from '@/site/features/proof/ProofSection'
-import { ContactSection } from '@/site/features/contact/ContactSection'
+import { ToolsStrip } from './stack/ToolsStrip'
+import { HomeCards } from './cards/HomeCards'
 
-/** The Home page, in scroll order. Each section renders its own <section id> so /#<id> works. */
+/**
+ * The Home page, in scroll order: a minimal hero, the tools strip, the five page cards.
+ * The old long-page sections (Work, Automation, Services, Proof, Manifesto, About, Contact) now run as
+ * the bodies of their own pages in src/site/features/pages.
+ */
 export type HomeSection = { id: string; Component: ComponentType }
 
 export const homeSectionList: HomeSection[] = [
   { id: 'hero', Component: HeroSection },
-  { id: 'work', Component: WorkSection },
-  { id: 'automation', Component: AutomationSection },
-  { id: 'services', Component: ServicesSection },
-  { id: 'proof', Component: ProofSection },
-  { id: 'manifesto', Component: ManifestoSection },
-  { id: 'about', Component: AboutSection },
-  { id: 'contact', Component: ContactSection },
+  { id: 'stack', Component: ToolsStrip },
+  { id: 'cards', Component: HomeCards },
 ]

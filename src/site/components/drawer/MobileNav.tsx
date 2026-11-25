@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { List, X } from '@/site/lib/icons'
 import { useShell } from '@/site/app/shell-context'
-import { pages } from '@/site/app/routes'
+import { pageForPath } from '@/site/app/routes'
 import { links, site } from '@/site/content/site'
 import { SidebarPanel } from '@/site/components/sidebar/SidebarPanel'
 import { BrandMark } from '@/site/components/brand/BrandMark'
@@ -22,7 +22,7 @@ export function MobileNav() {
   const close = () => setDrawerOpen(false)
   const { panelRef, swipeHandlers } = useSwipeToClose(close)
 
-  const current = pages.find((page) => (page.path === '/' ? pathname === '/' : pathname.startsWith(page.path)))
+  const current = pageForPath(pathname)
 
   useEffect(() => {
     if (!drawerOpen) return

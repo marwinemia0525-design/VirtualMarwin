@@ -405,3 +405,25 @@
     animation: hero-fade 200ms ease both;
   }
 }
+
+/* ---------- Minimal hero (Home after the Nov 2026 split): headline, sub-line, one action ---------- */
+
+/* Centred in most of the first screen; the tools strip starts just under it. */
+.hero--calm {
+  min-height: min(76svh, 760px);
+  padding-block: clamp(48px, 8vh, 96px) clamp(24px, 4vh, 48px);
+}
+.hero--calm .hero__foot {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'pitch';
+  margin-top: clamp(36px, 7vh, 72px);
+}
+.hero--calm .hero__sub {
+  max-width: 40ch;
+}
+@media (max-width: 1023px) {
+  .hero--calm {
+    min-height: 0;
+    padding-block: 40px 16px;
+  }
+}

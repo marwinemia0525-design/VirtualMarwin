@@ -364,7 +364,7 @@ const CaseStudyHealthcareFrontDesk = () => {
 
       <CaseCTA
         title="Want your front desk to never miss a patient?"
-        to="/#contact"
+        to="/contact"
         label="Let's talk"
         note="Brightwell Health is a fictional demo clinic; no real patient data was used."
       >

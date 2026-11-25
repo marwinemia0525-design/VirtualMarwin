@@ -5,7 +5,8 @@ type Props = {
   eyebrow: string
   titleThin: string
   titleBold: string
-  lede: string
+  /** Optional: a page whose first block already explains it can leave the lede out. */
+  lede?: string
   /** 1 on a standalone page (its one H1); 2 when the page runs as a Home section. */
   level?: 1 | 2
   /** The title's id, for the section's aria-labelledby. */
@@ -25,7 +26,7 @@ export function PageHeader({ eyebrow, titleThin, titleBold, lede, level = 1, id,
       <Title id={id} className="pg-title">
         <span>{titleThin}</span> <b>{titleBold}</b>
       </Title>
-      <p className="pg-lede">{lede}</p>
+      {lede ? <p className="pg-lede">{lede}</p> : null}
       {children}
     </header>
   )

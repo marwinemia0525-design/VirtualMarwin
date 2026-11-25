@@ -1,0 +1,169 @@
+/*
+ * The standalone pages that took over the old Home sections: small joins between a page head and
+ * the section under it, the closing call strip, and the FAQ.
+ */
+
+/* ---------- Case studies: head + numbers, then the cards close under them ---------- */
+
+.page-top--cases {
+  padding-bottom: 0;
+}
+.page-top--cases .hero-stats {
+  margin-top: clamp(36px, 6vh, 56px);
+}
+.cs--page {
+  padding-top: clamp(32px, 6vh, 56px);
+}
+
+/* The section pages open a little lower than a Home section did, under the page's own top. */
+@media (min-width: 1024px) {
+  .page-top > .sv,
+  .page-top > .ab {
+    padding-top: clamp(64px, 11vh, 120px);
+  }
+}
+
+/* ---------- About: the statement sits in the About column, no second gutter ---------- */
+
+.page-about .ab > .ms {
+  max-width: none;
+  margin: clamp(32px, 6vh, 56px) 0 clamp(40px, 7vh, 72px);
+  padding: 0;
+}
+
+/* ---------- Closing call ---------- */
+
+.call-strip {
+  --s-gutter: clamp(16px, 3.5vw, 56px);
+  container-type: inline-size;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vh, 40px) var(--s-gutter) clamp(64px, 10vh, 112px);
+}
+.call-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: clamp(24px, 4cqi, 40px);
+  border-radius: var(--s-radius-lg);
+  background: var(--s-surface);
+  box-shadow: inset 0 0 0 1px var(--s-line-strong), var(--s-shadow-sm);
+}
+.call-strip__copy {
+  flex: 1 1 32ch;
+  min-width: 0;
+}
+.call-strip__title {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.6cqi, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.call-strip__body {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--s-ink-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+@container (max-width: 560px) {
+  .call-strip__btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  --s-gutter: clamp(16px, 3.5vw, 56px);
+  container-type: inline-size;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s-gutter) clamp(64px, 10vh, 120px);
+  color: var(--s-ink);
+}
+.faq__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px clamp(24px, 5cqi, 72px);
+  padding-top: clamp(32px, 5vh, 48px);
+  border-top: 1px solid var(--s-line-strong);
+}
+.faq__title {
+  margin: 0;
+  font-size: clamp(1.7rem, 4.4cqi, 3.2rem);
+  font-weight: 100;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.faq__list {
+  display: grid;
+}
+.faq__item {
+  border-bottom: 1px solid var(--s-line);
+}
+.faq__item:first-child {
+  border-top: 1px solid var(--s-line);
+}
+.faq__q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 4px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__q::-webkit-details-marker {
+  display: none;
+}
+.faq__q:hover {
+  color: var(--s-accent-ink);
+}
+.faq__q:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.faq__caret {
+  flex: none;
+  color: var(--s-ink-3);
+  transition: transform var(--s-dur-fast) var(--s-ease-spring);
+}
+.faq__item[open] .faq__caret {
+  transform: rotate(180deg);
+}
+.faq__a {
+  max-width: 62ch;
+  margin: 0;
+  padding: 0 4px 20px;
+  color: var(--s-ink-2);
+  font-size: 16px;
+  line-height: 1.6;
+}
+@container (max-width: 760px) {
+  .faq__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq__caret {
+    transition: none;
+  }
+}
+
+/* Services and About open with their section head: set it at page-title size, like the other pages. */
+.page-top > .sv .wk-title,
+.page-top > .ab > header .wk-title {
+  font-size: clamp(2rem, 6.2cqi, 5.4rem);
+  letter-spacing: -0.045em;
+}

@@ -70,19 +70,28 @@ function CardBody({ card, index }: { card: CaseStudyCard; index: number }) {
  * Slack alerts; the rest follow in a grid (a swipe row on phones). Title, text, steps and tags are the
  * site's existing copy, word for word.
  */
-export function WorkSection() {
+type WorkSectionProps = {
+  /** On the Case studies page the page head carries the title: the section keeps only its filters and labels itself by that head. */
+  labelledBy?: string
+}
+
+export function WorkSection({ labelledBy }: WorkSectionProps = {}) {
   const [filter, setFilter] = useState<FilterId>('all')
   const shown = caseStudies.filter((c) => filter === 'all' || c.audience.split(' ').includes(filter))
   const featured = shown.find((c) => c.to === FEATURED)
   const rest = shown.filter((c) => c !== featured)
 
   return (
-    <section id="work" className="wk cs" aria-labelledby="work-title">
+    <section id="work" className={labelledBy ? 'wk cs cs--page' : 'wk cs'} aria-labelledby={labelledBy ?? 'work-title'}>
       <header className="cs__head">
-        <p className="wk-eyebrow">Systems</p>
-        <h2 id="work-title" className="wk-title">
-          <span>Case studies,</span> <span className="wk-title__bold">built and verified.</span>
-        </h2>
+        {labelledBy ? null : (
+          <>
+            <p className="wk-eyebrow">Systems</p>
+            <h2 id="work-title" className="wk-title">
+              <span>Case studies,</span> <span className="wk-title__bold">built and verified.</span>
+            </h2>
+          </>
+        )}
         <div className="cs__filters" role="group" aria-label="Filter case studies">
           {FILTERS.map((f) => (
             <button key={f.id} type="button" className="cs__filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>

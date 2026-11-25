@@ -4,10 +4,7 @@ import { ArrowRight, CalendarCheck } from '@/site/lib/icons'
 import { homeHero } from '@/site/content/home'
 import { links } from '@/site/content/site'
 import { useScrollScene } from '@/site/hooks/use-scroll-scene'
-import { scrollToSection } from '@/site/lib/motion/smooth-scroll'
 import { heroScene } from './hero-scene'
-import { HeroStats } from './HeroStats'
-import { TraceLog } from './TraceLog'
 import './hero.css'
 
 /** One headline line: the whole line on desktop, two stacked halves on phones (hero.css). */
@@ -27,9 +24,9 @@ function Line({ kind, halves }: { kind: 'thin' | 'bold'; halves: string[] }) {
 }
 
 /**
- * Hero: the thin / bold headline across the column, then the pitch on the left (sub-line, the one
- * call to action, the verified numbers) and the live execution log on the right. On scroll the headline
- * parts and sinks while the next section rises (hero-scene.ts on desktop, a CSS scroll timeline on phones).
+ * Hero, kept minimal: the thin / bold headline across the column, then the sub-line, the one call to
+ * action and a quiet link to the case studies. The proof numbers and the execution log moved to the
+ * Case studies page (HeroStats, TraceLog). On scroll the headline parts and sinks (hero-scene.ts, desktop).
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null)
@@ -37,7 +34,7 @@ export function HeroSection() {
   const h = homeHero
 
   return (
-    <section ref={ref} id="top" className="hero" aria-labelledby="hero-title">
+    <section ref={ref} id="top" className="hero hero--calm" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero__title">
         <Line kind="thin" halves={h.phoneLines.thin} />{' '}
         <Line kind="bold" halves={h.phoneLines.bold} />
@@ -52,22 +49,12 @@ export function HeroSection() {
               {h.cta.label}
               <span className="sr-only">({h.cta.note})</span>
             </a>
-            <Link
-              to={h.secondary.to}
-              className="hero__more"
-              onClick={(event) => {
-                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return
-                event.preventDefault()
-                scrollToSection(h.secondary.section)
-              }}
-            >
+            <Link to={h.secondary.to} className="hero__more">
               {h.secondary.label}
               <ArrowRight size={15} weight="bold" aria-hidden />
             </Link>
           </div>
-          <HeroStats stats={h.stats} />
         </div>
-        <TraceLog />
       </div>
     </section>
   )

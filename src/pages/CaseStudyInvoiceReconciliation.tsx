@@ -377,7 +377,7 @@ const CaseStudyInvoiceReconciliation = () => {
 
       <CaseCTA
         title="Still matching payments to invoices by eye?"
-        to="/#contact"
+        to="/contact"
         label="Let's talk"
         note="Built on synthetic invoice and payment data; no real business's financials were used."
       >
