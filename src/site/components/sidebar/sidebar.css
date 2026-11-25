@@ -603,7 +603,7 @@
   transition: background-color 160ms ease;
 }
 .sb-item--cta:hover::before {
-  background: #2668aa;
+  background: #185a3d;
 }
 .sb-item--cta:focus-visible::before {
   outline: 2px solid var(--s-ink);

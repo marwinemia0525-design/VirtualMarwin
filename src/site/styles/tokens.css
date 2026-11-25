@@ -1,6 +1,6 @@
 /*
  * Design tokens. Every color, shadow, radius and motion value in the app comes from here.
- * Brand: #F0F8FF (Alice white) + #2D78C2 (French blue). One accent, no second hue.
+ * Brand (Nov 2026): warm off-white #F6F4EF, charcoal ink #1B1B18, ledger green #1F6B4A. One accent, no second hue.
  * Light is the live theme (Nov 2026); the dark Onyx block below is kept but unused.
  * Contrast (checked): on-accent/accent 4.6:1, accent-ink/bg 5.6:1, ink-3/bg 5.4:1 (4.6:1 on surface-3).
  */
@@ -9,21 +9,21 @@
   color-scheme: light;
 
   /* Surfaces */
-  --s-bg: #f0f8ff;
+  --s-bg: #f6f4ef;
   --s-surface: #ffffff;
-  --s-surface-2: #e6f0fa;
-  --s-surface-3: #d9e7f5;
+  --s-surface-2: #eeebe4;
+  --s-surface-3: #e4e0d7;
 
   /* Text */
-  --s-ink: #0e1b2a;
-  --s-ink-2: #44566b;
-  --s-ink-3: #566779; /* 4.6:1 even on --s-surface-3; #5e6f83 fell to 4.47 on --s-surface-2 (audit 2026-10-02) */
+  --s-ink: #1b1b18;
+  --s-ink-2: #4a4943;
+  --s-ink-3: #5f5d55; /* 4.6:1 even on --s-surface-3; #5e6f83 fell to 4.47 on --s-surface-2 (audit 2026-10-02) */
 
   /* Accent */
-  --s-accent: #2d78c2;
-  --s-accent-ink: #2566a6;
-  --s-accent-deep: #1b4f86; /* pulse heads in the signal-flow background */
-  --s-accent-soft: rgb(45 120 194 / 0.1);
+  --s-accent: #1f6b4a;
+  --s-accent-ink: #1a5c3f;
+  --s-accent-deep: #134631; /* pulse heads in the signal-flow background */
+  --s-accent-soft: rgb(31 107 74 / 0.1);
   --s-on-accent: #ffffff;
   /* Status text: errors and the green LIVE marker (AA on light surfaces). */
   --s-danger: #b42318;
@@ -40,15 +40,15 @@
   /* Paper: the light ground of the Work cards without a picture. The same in both themes, so they
      read as one set with the page captures beside them. */
   --s-paper: #ffffff;
-  --s-paper-2: #eef3f9; /* the lower end of the paper's fall of light */
+  --s-paper-2: #f2efe8; /* the lower end of the paper's fall of light */
   --s-paper-light: rgb(255 255 255 / 0.95); /* emboss highlight */
-  --s-paper-bevel: rgb(14 27 42 / 0.07); /* emboss shade */
-  --s-paper-ink: #0e1b2a;
+  --s-paper-bevel: rgb(27 27 24 / 0.07); /* emboss shade */
+  --s-paper-ink: #1b1b18;
 
-  --s-grid-line: rgb(14 27 42 / 0.035); /* the faint 40px grid behind the automation diagram */
-  --s-paper-ink-3: #5e6f83;
-  --s-paper-line: rgb(14 27 42 / 0.08);
-  --s-paper-tile-shadow: 0 1px 2px rgb(14 27 42 / 0.08), 0 14px 30px -10px rgb(20 60 110 / 0.28);
+  --s-grid-line: rgb(27 27 24 / 0.035); /* the faint 40px grid behind the automation diagram */
+  --s-paper-ink-3: #5f5d55;
+  --s-paper-line: rgb(27 27 24 / 0.08);
+  --s-paper-tile-shadow: 0 1px 2px rgb(27 27 24 / 0.08), 0 14px 30px -10px rgb(27 27 24 / 0.28);
 
   /* Controls laid over video and screenshots: the same in both themes, since the picture decides the ground. */
   --s-media-scrim: rgb(10 10 10 / 0.72);
@@ -57,13 +57,13 @@
   --s-cutout-rim: none;
 
   /* Lines and depth */
-  --s-drop-float: drop-shadow(0 1px 1.5px rgb(14 27 42 / 0.06)) drop-shadow(0 16px 28px rgb(20 60 110 / 0.13));
-  --s-line: rgb(14 27 42 / 0.08);
-  --s-line-strong: rgb(14 27 42 / 0.14);
-  --s-scrim: rgb(14 27 42 / 0.32);
-  --s-shadow-sm: 0 1px 2px rgb(14 27 42 / 0.05);
-  --s-shadow-md: 0 1px 2px rgb(14 27 42 / 0.04), 0 10px 28px -12px rgb(14 27 42 / 0.14);
-  --s-shadow-float: 0 2px 6px rgb(14 27 42 / 0.05), 0 24px 56px -20px rgb(20 60 110 / 0.22);
+  --s-drop-float: drop-shadow(0 1px 1.5px rgb(27 27 24 / 0.06)) drop-shadow(0 16px 28px rgb(27 27 24 / 0.13));
+  --s-line: rgb(27 27 24 / 0.08);
+  --s-line-strong: rgb(27 27 24 / 0.14);
+  --s-scrim: rgb(27 27 24 / 0.32);
+  --s-shadow-sm: 0 1px 2px rgb(27 27 24 / 0.05);
+  --s-shadow-md: 0 1px 2px rgb(27 27 24 / 0.04), 0 10px 28px -12px rgb(27 27 24 / 0.14);
+  --s-shadow-float: 0 2px 6px rgb(27 27 24 / 0.05), 0 24px 56px -20px rgb(27 27 24 / 0.22);
 
   /* Shape */
   --s-radius-sm: 8px;
@@ -104,10 +104,10 @@
   --s-ink-2: #a1a1a1;
   --s-ink-3: #878787;
 
-  --s-accent: #2d78c2;
-  --s-accent-ink: #7db3e8;
-  --s-accent-deep: #7db3e8;
-  --s-accent-soft: rgb(45 120 194 / 0.18);
+  --s-accent: #2f8a62;
+  --s-accent-ink: #7fd1a8;
+  --s-accent-deep: #7fd1a8;
+  --s-accent-soft: rgb(47 138 98 / 0.18);
   --s-on-accent: #ffffff;
   --s-danger: #ff8a80;
   --s-ok: #6ee7a0;
@@ -126,10 +126,10 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --s-ink-2: #22354a;
-    --s-ink-3: #2f4257;
-    --s-line: rgb(14 27 42 / 0.3);
-    --s-line-strong: rgb(14 27 42 / 0.5);
+    --s-ink-2: #33322d;
+    --s-ink-3: #403f39;
+    --s-line: rgb(27 27 24 / 0.3);
+    --s-line-strong: rgb(27 27 24 / 0.5);
   }
   :root[data-theme='dark'] {
     --s-ink-2: #d4d4d4;
