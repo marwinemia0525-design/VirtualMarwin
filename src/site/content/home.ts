@@ -41,7 +41,29 @@ export const homeHero = {
 export const homeTools = {
   eyebrow: 'Stack',
   title: 'Tools I work with',
-  items: ['n8n', 'Make.com', 'Zapier', 'GoHighLevel', 'Claude', 'OpenAI', 'Gemini', 'Vapi', 'Airtable', 'Supabase', 'Google Workspace', 'Slack'],
+  /** Logos scroll right to left. `icon` is a file in public/icons/ (Simple Icons, CC0); GoHighLevel uses its own image. */
+  items: [
+    { name: 'n8n', icon: 'n8n' },
+    { name: 'Make.com', icon: 'make' },
+    { name: 'Zapier', icon: 'zapier' },
+    { name: 'GoHighLevel', icon: 'ghl' },
+    { name: 'Claude', icon: 'claude' },
+    { name: 'OpenAI', icon: 'openai' },
+    { name: 'Gemini', icon: 'googlegemini' },
+    { name: 'Vapi', icon: 'vapi' },
+    { name: 'ElevenLabs', icon: 'elevenlabs' },
+    { name: 'Airtable', icon: 'airtable' },
+    { name: 'Supabase', icon: 'supabase' },
+    { name: 'Google Workspace', icon: 'google' },
+    { name: 'Google Sheets', icon: 'googlesheets' },
+    { name: 'Slack', icon: 'slack' },
+    { name: 'Telegram', icon: 'telegram' },
+    { name: 'WhatsApp', icon: 'whatsapp' },
+    { name: 'Stripe', icon: 'stripe' },
+    { name: 'Calendly', icon: 'calendly' },
+    { name: 'Twilio', icon: 'twilio' },
+    { name: 'WordPress', icon: 'wordpress' },
+  ],
 }
 
 /** The five cards under the tools strip: one per page. The Services card lists the service tags. */

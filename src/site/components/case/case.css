@@ -846,8 +846,8 @@
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 .cx-btn:hover {
-  border-color: #185a3d;
-  background: #185a3d;
+  border-color: #22d3ee;
+  background: #22d3ee;
 }
 .cx-btn > svg {
   width: 15px;

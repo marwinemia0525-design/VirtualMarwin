@@ -1,6 +1,6 @@
 /*
  * Design tokens. Every color, shadow, radius and motion value in the app comes from here.
- * Brand (Nov 2026): warm off-white #F6F4EF, charcoal ink #1B1B18, ledger green #1F6B4A. One accent, no second hue.
+ * Brand (Nov 2026): cool off-white #F4F8FA, ink #0B1A22, cyan #06B6D4 (fills, dark text on it) and #0E7490 (cyan text).
  * Light is the live theme (Nov 2026); the dark Onyx block below is kept but unused.
  * Contrast (checked): on-accent/accent 4.6:1, accent-ink/bg 5.6:1, ink-3/bg 5.4:1 (4.6:1 on surface-3).
  */
@@ -9,22 +9,22 @@
   color-scheme: light;
 
   /* Surfaces */
-  --s-bg: #f6f4ef;
+  --s-bg: #f4f8fa;
   --s-surface: #ffffff;
-  --s-surface-2: #eeebe4;
-  --s-surface-3: #e4e0d7;
+  --s-surface-2: #e9f1f4;
+  --s-surface-3: #dde8ec;
 
   /* Text */
-  --s-ink: #1b1b18;
-  --s-ink-2: #4a4943;
-  --s-ink-3: #5f5d55; /* 4.6:1 even on --s-surface-3; #5e6f83 fell to 4.47 on --s-surface-2 (audit 2026-10-02) */
+  --s-ink: #0b1a22;
+  --s-ink-2: #3d5059;
+  --s-ink-3: #52646d; /* 4.6:1 even on --s-surface-3; #5e6f83 fell to 4.47 on --s-surface-2 (audit 2026-10-02) */
 
   /* Accent */
-  --s-accent: #1f6b4a;
-  --s-accent-ink: #1a5c3f;
-  --s-accent-deep: #134631; /* pulse heads in the signal-flow background */
-  --s-accent-soft: rgb(31 107 74 / 0.1);
-  --s-on-accent: #ffffff;
+  --s-accent: #06b6d4;
+  --s-accent-ink: #0e7490;
+  --s-accent-deep: #0e7490; /* pulse heads in the signal-flow background */
+  --s-accent-soft: rgb(6 182 212 / 0.12);
+  --s-on-accent: #04202a;
   /* Status text: errors and the green LIVE marker (AA on light surfaces). */
   --s-danger: #b42318;
   --s-ok: #137333;
@@ -40,15 +40,15 @@
   /* Paper: the light ground of the Work cards without a picture. The same in both themes, so they
      read as one set with the page captures beside them. */
   --s-paper: #ffffff;
-  --s-paper-2: #f2efe8; /* the lower end of the paper's fall of light */
+  --s-paper-2: #eef4f6; /* the lower end of the paper's fall of light */
   --s-paper-light: rgb(255 255 255 / 0.95); /* emboss highlight */
-  --s-paper-bevel: rgb(27 27 24 / 0.07); /* emboss shade */
-  --s-paper-ink: #1b1b18;
+  --s-paper-bevel: rgb(11 26 34 / 0.07); /* emboss shade */
+  --s-paper-ink: #0b1a22;
 
-  --s-grid-line: rgb(27 27 24 / 0.035); /* the faint 40px grid behind the automation diagram */
-  --s-paper-ink-3: #5f5d55;
-  --s-paper-line: rgb(27 27 24 / 0.08);
-  --s-paper-tile-shadow: 0 1px 2px rgb(27 27 24 / 0.08), 0 14px 30px -10px rgb(27 27 24 / 0.28);
+  --s-grid-line: rgb(11 26 34 / 0.035); /* the faint 40px grid behind the automation diagram */
+  --s-paper-ink-3: #52646d;
+  --s-paper-line: rgb(11 26 34 / 0.08);
+  --s-paper-tile-shadow: 0 1px 2px rgb(11 26 34 / 0.08), 0 14px 30px -10px rgb(11 26 34 / 0.28);
 
   /* Controls laid over video and screenshots: the same in both themes, since the picture decides the ground. */
   --s-media-scrim: rgb(10 10 10 / 0.72);
@@ -57,13 +57,13 @@
   --s-cutout-rim: none;
 
   /* Lines and depth */
-  --s-drop-float: drop-shadow(0 1px 1.5px rgb(27 27 24 / 0.06)) drop-shadow(0 16px 28px rgb(27 27 24 / 0.13));
-  --s-line: rgb(27 27 24 / 0.08);
-  --s-line-strong: rgb(27 27 24 / 0.14);
-  --s-scrim: rgb(27 27 24 / 0.32);
-  --s-shadow-sm: 0 1px 2px rgb(27 27 24 / 0.05);
-  --s-shadow-md: 0 1px 2px rgb(27 27 24 / 0.04), 0 10px 28px -12px rgb(27 27 24 / 0.14);
-  --s-shadow-float: 0 2px 6px rgb(27 27 24 / 0.05), 0 24px 56px -20px rgb(27 27 24 / 0.22);
+  --s-drop-float: drop-shadow(0 1px 1.5px rgb(11 26 34 / 0.06)) drop-shadow(0 16px 28px rgb(11 26 34 / 0.13));
+  --s-line: rgb(11 26 34 / 0.08);
+  --s-line-strong: rgb(11 26 34 / 0.14);
+  --s-scrim: rgb(11 26 34 / 0.32);
+  --s-shadow-sm: 0 1px 2px rgb(11 26 34 / 0.05);
+  --s-shadow-md: 0 1px 2px rgb(11 26 34 / 0.04), 0 10px 28px -12px rgb(11 26 34 / 0.14);
+  --s-shadow-float: 0 2px 6px rgb(11 26 34 / 0.05), 0 24px 56px -20px rgb(11 26 34 / 0.22);
 
   /* Shape */
   --s-radius-sm: 8px;
@@ -126,8 +126,8 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --s-ink-2: #33322d;
-    --s-ink-3: #403f39;
+    --s-ink-2: #22363f;
+    --s-ink-3: #2c414a;
     --s-line: rgb(27 27 24 / 0.3);
     --s-line-strong: rgb(27 27 24 / 0.5);
   }
