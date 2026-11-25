@@ -433,38 +433,38 @@
 
 
 /*
- * Template port: the legacy shadcn tokens, retuned to the new palette so the ROI calculator and
- * the case study pages sit naturally inside the new shell. Dark only. Flat fills, no gradients.
+ * Template port: the legacy shadcn tokens, matched to the light brand palette
+ * (Alice white #f0f8ff, ink #0e1b2a, French blue #2d78c2). Flat fills, no gradients.
  */
 :root,
 .dark {
-  --background: 0 0% 4%;
-  --foreground: 0 0% 93%;
-  --card: 0 0% 8%;
-  --card-foreground: 0 0% 93%;
-  --popover: 0 0% 8%;
-  --popover-foreground: 0 0% 93%;
-  --primary: 209 65% 40%;
+  --background: 208 100% 97%;
+  --foreground: 212 50% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 212 50% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 212 50% 11%;
+  --primary: 210 62% 47%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 0 0% 11%;
-  --secondary-foreground: 0 0% 93%;
-  --muted: 0 0% 11%;
-  --muted-foreground: 0 0% 72%;
-  --accent: 209 65% 40%;
+  --secondary: 210 56% 94%;
+  --secondary-foreground: 212 50% 11%;
+  --muted: 210 56% 94%;
+  --muted-foreground: 212 22% 34%;
+  --accent: 210 62% 47%;
   --accent-foreground: 0 0% 100%;
-  --cta: 209 65% 40%;
+  --cta: 210 62% 47%;
   --cta-foreground: 0 0% 100%;
-  --border: 0 0% 17%;
-  --input: 0 0% 17%;
-  --ring: 209 68% 55%;
+  --border: 212 30% 87%;
+  --input: 212 30% 87%;
+  --ring: 210 62% 47%;
   --radius: 0.75rem;
   --gradient-hero: none;
-  --gradient-accent: linear-gradient(hsl(209 65% 40%), hsl(209 65% 40%));
-  --gradient-cta: linear-gradient(hsl(209 65% 40%), hsl(209 65% 40%));
+  --gradient-accent: linear-gradient(hsl(210 62% 47%), hsl(210 62% 47%));
+  --gradient-cta: linear-gradient(hsl(210 62% 47%), hsl(210 62% 47%));
   --gradient-glow: none;
   --gradient-mesh: none;
-  --shadow-card: 0 1px 2px hsl(0 0% 0% / 0.4);
-  --shadow-elevated: 0 8px 24px -8px hsl(0 0% 0% / 0.6);
+  --shadow-card: 0 1px 2px hsl(212 50% 11% / 0.06);
+  --shadow-elevated: 0 10px 28px -12px hsl(212 50% 11% / 0.18);
   --shadow-glow: none;
 }
 body {
@@ -484,5 +484,5 @@ body {
 /* Accent as text on the dark surfaces: the lighter ink (about 8:1 on the page background). Fills keep the base blue. */
 .text-accent,
 .text-primary {
-  color: hsl(209 68% 70%);
+  color: #2566a6;
 }

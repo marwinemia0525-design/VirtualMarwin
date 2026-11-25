@@ -50,14 +50,14 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  color: #ff8a80;
+  color: var(--s-danger);
   font-size: 13px;
 }
 .ct-fail {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #ff8a80;
+  color: var(--s-danger);
   font-size: 14px;
 }
 .ct-fail a {

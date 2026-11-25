@@ -505,14 +505,14 @@
   color: var(--s-ink-3);
 }
 .cx-hot {
-  color: #ff8a80;
+  color: var(--s-danger);
   font-weight: 600;
 }
 .cx-live {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #6ee7a0;
+  color: var(--s-ok);
   font-weight: 600;
   letter-spacing: 0.14em;
 }
@@ -1218,7 +1218,7 @@
   color: var(--s-accent-ink);
 }
 .roi-result__value.is-down {
-  color: #ff8a80;
+  color: var(--s-danger);
 }
 .roi-result__foot {
   margin-top: 12px;

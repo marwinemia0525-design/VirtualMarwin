@@ -1,6 +1,7 @@
 /*
  * Design tokens. Every color, shadow, radius and motion value in the app comes from here.
  * Brand: #F0F8FF (Alice white) + #2D78C2 (French blue). One accent, no second hue.
+ * Light is the live theme (Nov 2026); the dark Onyx block below is kept but unused.
  * Contrast (checked): on-accent/accent 4.6:1, accent-ink/bg 5.6:1, ink-3/bg 5.4:1 (4.6:1 on surface-3).
  */
 
@@ -24,6 +25,9 @@
   --s-accent-deep: #1b4f86; /* pulse heads in the signal-flow background */
   --s-accent-soft: rgb(45 120 194 / 0.1);
   --s-on-accent: #ffffff;
+  /* Status text: errors and the green LIVE marker (AA on light surfaces). */
+  --s-danger: #b42318;
+  --s-ok: #137333;
   /* Third-party marks: the social keys take these on hover. */
   --s-brand-facebook: #0866ff;
   --s-brand-linkedin: #0a66c2;
@@ -105,6 +109,8 @@
   --s-accent-deep: #7db3e8;
   --s-accent-soft: rgb(45 120 194 / 0.18);
   --s-on-accent: #ffffff;
+  --s-danger: #ff8a80;
+  --s-ok: #6ee7a0;
   --s-band: rgb(255 255 255 / 0.05);
   --s-grid-line: rgb(255 255 255 / 0.03);
   --s-cutout-rim: drop-shadow(0 0 0.8px rgb(255 255 255 / 0.5));

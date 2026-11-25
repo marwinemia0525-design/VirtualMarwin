@@ -134,7 +134,7 @@
   border-radius: 50%;
   background: var(--s-media-scrim);
   color: var(--s-on-media);
-  box-shadow: 0 10px 30px -8px rgb(0 0 0 / 0.6);
+  box-shadow: var(--s-shadow-float);
   cursor: pointer;
   transition: transform var(--s-dur-fast) var(--s-ease-spring);
 }
