@@ -106,7 +106,7 @@ const About = () => {
                 I'm Marwin Emia, an AI & Workflow Automation Specialist building multi-step pipelines with n8n, Make.com, Zapier, GoHighLevel, and AI integrations (ChatGPT, Claude, Gemini, Grok), from lead capture flows and CRM automations to full operational systems.
               </p>
               <p>
-                That judgment is already running in production. At Desmark Digos, I built and maintain a live payment monitoring system: five interconnected n8n workflows that classify incoming payment screenshots with AI, cross-check them against a Google Sheets aging ledger, and alert collectors in real time. It's not a demo, it's the system my own branch runs on every day.
+                That judgment has run in production. At Desmark Digos, I built a payment monitoring system: five connected n8n workflows that classify payment screenshots with AI, check them against a Google Sheets ledger, and alert collectors in real time. It ran my own branch's collections every day.
               </p>
             </div>
 
