@@ -159,7 +159,7 @@ const CaseStudyContentPipeline = () => {
               </span>
               <h3 className="cx-h3">Images: cloud vision</h3>
             </div>
-            <p className="cx-card__meta">Runs daily in n8n</p>
+            <p className="cx-card__meta">Ran daily in n8n</p>
             <p className="cx-p">
               Claude looks at the actual image and writes copy plus hashtags in a fixed voice.
               The prompt carries explicit rules against overclaiming: describe only what is
